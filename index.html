@@ -8,7 +8,7 @@
 <title>AIVISTA · 工作台</title>
 <link rel="manifest" href="./manifest.json"/>
 <script>
-var VER = '20261213-005';
+var VER = '20261213-006';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -127,12 +127,15 @@ button{cursor:pointer}
 .fbtn.on{background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(212,175,55,.08));color:#e8c766;border-color:rgba(212,175,55,.35);font-weight:700}
 
 /* list item */
-.item{padding:13px 14px;background:rgba(255,255,255,.035);border:1px solid var(--border2);border-radius:12px;margin-bottom:8px}
+.item{padding:14px 15px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--border2);border-radius:14px;margin-bottom:9px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.item:hover{border-color:rgba(212,175,55,.25);box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.item:active{transform:scale(.995)}
+.item-past{opacity:.62}
 .item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .item-title{font-size:13px;font-weight:700;line-height:1.4}
 .item-meta{font-size:11px;color:var(--sub);margin-top:4px;line-height:1.6}
 .item-note{font-size:11px;color:var(--hint);margin-top:6px;line-height:1.5}
-.badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap}
+.badge{display:inline-block;padding:3px 9px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap;letter-spacing:.2px;line-height:1.5}
 .badge.gray{background:rgba(148,163,184,.15);color:#94a3b8}
 .badge.blue{background:rgba(37,99,235,.15);color:#60a5fa}
 .badge.green{background:rgba(22,163,74,.15);color:#4ade80}
@@ -144,7 +147,8 @@ button{cursor:pointer}
 .mini-btn{padding:5px 11px;border-radius:9px;font-size:11px;background:rgba(255,255,255,.06);color:var(--sub);border:1px solid var(--border)}
 .mini-btn.p{background:rgba(37,99,235,.15);color:#60a5fa;border-color:rgba(37,99,235,.25)}
 .mini-btn.d{background:rgba(220,38,38,.1);color:#f87171;border-color:rgba(220,38,38,.2)}
-.empty{text-align:center;color:var(--hint);font-size:12px;padding:26px 10px;line-height:1.7}
+.empty{text-align:center;color:var(--hint);font-size:12px;padding:28px 12px;line-height:1.75}
+.empty-ico{display:block;font-size:30px;opacity:.25;margin-bottom:8px;line-height:1}
 
 /* orders nested */
 .orders{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)}
@@ -207,7 +211,9 @@ button{cursor:pointer}
 .team-hero::after{content:'✦';position:absolute;right:10px;top:0;font-size:80px;opacity:.08}
 .team-name{font-size:24px;font-weight:800;letter-spacing:2px;background:linear-gradient(135deg,#e8c766,#b8860b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .team-tagline{font-size:12px;color:#cbd5e1;margin-top:8px;line-height:1.5}
-.team-sec{font-size:13px;font-weight:800;color:var(--gold);margin:16px 0 8px;letter-spacing:.5px}
+.team-sec{font-size:13px;font-weight:800;color:var(--gold);margin:18px 0 10px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.team-sec::before{content:'';width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,#e8c766,#c9971a);flex-shrink:0}
+.team-sec .cm{margin-left:auto}
 .team-p{font-size:12px;color:var(--sub);line-height:1.85;margin-bottom:10px}
 .team-list{list-style:none;padding:0;margin:0}
 .team-list li{font-size:12px;color:var(--sub);line-height:1.7;padding-left:18px;position:relative;margin-bottom:5px}
@@ -280,6 +286,16 @@ button{cursor:pointer}
 .frow input:focus,.frow textarea:focus,.frow select:focus{border-color:rgba(212,175,55,.5)}
 .frow textarea{resize:vertical;min-height:70px;line-height:1.5}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* 开关行（会议提醒） */
+.remind-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;margin:4px 0 15px;background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(212,175,55,.02));border:1px solid rgba(212,175,55,.18);border-radius:12px;cursor:pointer}
+.remind-row>span{display:flex;flex-direction:column;gap:3px}
+.remind-row b{font-size:13px;color:#e8c766}
+.remind-row small{font-size:10.5px;color:var(--sub)}
+.remind-row input{position:absolute;opacity:0;pointer-events:none}
+.toggle-sw{flex-shrink:0;width:44px;height:26px;border-radius:20px;background:rgba(255,255,255,.15);position:relative;transition:background .2s}
+.toggle-sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.remind-row input:checked+.toggle-sw{background:linear-gradient(135deg,#e8c766,#c9971a)}
+.remind-row input:checked+.toggle-sw::after{transform:translateX(18px)}
 .btn{width:100%;padding:13px;border-radius:12px;border:none;font-size:14px;font-weight:700;margin-top:6px}
 .btn-p{background:linear-gradient(135deg,#e8c766,#c9971a);color:#1a1204}
 .btn-o{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--border)}
@@ -499,6 +515,7 @@ button{cursor:pointer}
   <div class="pg" id="pg-tasks">
     <div class="sub-back" onclick="goPage('profile')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>返回我的</div>
     <div class="page-hdr"><div class="page-hdr-title">任务中心</div><button class="page-hdr-action" id="assignBtn" onclick="openAssignTask()" style="display:none">＋ 派发</button></div>
+    <div class="team-sec" style="justify-content:space-between"><span>⏰ 即将开始的会议</span><span class="cm" onclick="goPage('meetings')">全部 →</span></div><div id="upcomingMeetings"></div>
     <div class="team-sec">派发给我的</div><div id="assignedToMe"></div>
     <div id="assignedByMeWrap" style="display:none"><div class="team-sec">我派发的</div><div id="assignedByMe"></div></div>
     <div class="team-sec">我的待办</div><div id="myTodos"></div><button class="btn btn-o" onclick="openAddTask()">＋ 添加待办</button>
@@ -608,6 +625,12 @@ function defaultRoadmap(){return [
   {id:'r2',dot:'o',label:'公司化',text:'注册公司 + 建 SOP + 官网案例包'},
   {id:'r3',dot:'p',label:'自建产能',text:'招 AI 视频/剪辑/提示词/后期，沉淀工作流'}
 ];}
+function defaultPubAccounts(){return [
+  {id:'pa-cw',site:'クラウドワークス (CrowdWorks)',category:'接单平台 · 日本',url:'https://crowdworks.jp/employee',user:'osakasu0210@gmail.com',pwd:'',note:'通过 Gmail 登录',by:'jiashuo'},
+  {id:'pa-up',site:'Upwork',category:'接单平台 · 海外',url:'https://www.upwork.com/nx/find-work/best-match',user:'osakasu0210@gmail.com',pwd:'QWEqwe123',note:'密码登录',by:'jiashuo'},
+  {id:'pa-gm',site:'Gmail',category:'邮箱',url:'https://mail.google.com',user:'aivista.team@gmail.com',pwd:'QWEqwe123',note:'绑定 4973 号码',by:'jiashuo'},
+  {id:'pa-yt',site:'YouTube',category:'内容平台',url:'https://www.youtube.com',user:'',pwd:'',note:'通过 Gmail 登录',by:'jiashuo'}
+];}
 function defaultData(){return {
   users:{
     jiashuo:{name:'张佳硕',enName:'Jasper Zhang',nick:'佳硕',role:'创始人 · CEO',bio:'Connecting AI creativity with global business.',av:'硕',pwd:'123456',isOwner:true,color:'#1a1f2e'},
@@ -615,7 +638,7 @@ function defaultData(){return {
     lingling:{name:'张灵灵',enName:'Lingling Zhang',nick:'灵灵',role:'联合创始人',bio:'专注交付与品质。',av:'灵',pwd:'123456',color:'#1a1f2e'}
   },
   stage:1,clients:[],vendors:[],samples:[],quotes:[],checklist:defaultChecklist(),
-  roadmap:defaultRoadmap(),meetings:[],tasks:[],assignedTasks:[],memos:{},publicAccounts:[],customModules:[],
+  roadmap:defaultRoadmap(),meetings:[],tasks:[],assignedTasks:[],memos:{},publicAccounts:defaultPubAccounts(),customModules:[],
   activities:[],gameAccounts:[],incomeRecords:[],notifications:[],
   settings:{goalMargin:25,goalRounds:2,goalRepurchase:3}
 };}
@@ -625,6 +648,8 @@ function getLocal(){try{
   ['jiashuo','suqiao','lingling'].forEach(k=>{if(!d.users[k]){d.users[k]=def.users[k];dirty=true;}else{['enName','nick','bio','av'].forEach(f=>{if(d.users[k][f]===undefined){d.users[k][f]=def.users[k][f];dirty=true;}});}});
   if(d.stage===undefined){d.stage=1;dirty=true;}
   ['clients','vendors','samples','quotes','tasks','assignedTasks','activities','gameAccounts','incomeRecords','publicAccounts','customModules','roadmap','meetings','notifications'].forEach(k=>{if(!Array.isArray(d[k])){d[k]=def[k]||[];dirty=true;}});
+  // 一次性迁移：补入团队默认公用账号（仅当从未初始化过）
+  if(!d._paSeeded){d.publicAccounts=(d.publicAccounts&&d.publicAccounts.length)?d.publicAccounts:def.publicAccounts;d._paSeeded=true;dirty=true;}
   if(!d.memos||typeof d.memos!=='object'){d.memos={};dirty=true;}
   if(!Array.isArray(d.checklist)||!d.checklist.length){d.checklist=def.checklist;dirty=true;}
   if(!d.settings){d.settings=def.settings;dirty=true;}
@@ -714,7 +739,10 @@ async function pollCloud(){
     else toast('数据已更新');
   }else if(!lastSha){localStorage.setItem(GH_SHA_KEY,r.sha);}
 }
-function startRealtime(){if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(pollCloud,8000);} // 8秒轮询
+function startRealtime(){if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(pollCloud,8000); // 8秒云端轮询
+  if(window._meetTimer)clearInterval(window._meetTimer);window._meetTimer=setInterval(checkMeetingReminders,30000); // 30秒会议提醒检查
+  setTimeout(checkMeetingReminders,3000); // 登录后立即检查一次
+}
 function _send(){}function schedReconn(){}
 async function onRemote(){pollCloud();}
 window.addEventListener('offline',()=>{isOnline=false;$('offlineTip').classList.add('show');setSyncBar('offline');});
@@ -928,18 +956,80 @@ function saveProfile(){const s=getLocal(),u=s.users[CU];
   setLocal(s);pushLater();renderProfileStatic();toast('资料已保存');goPage('profile');
 }
 /* ═══ MEETINGS ═══ */
-function renderMeetings(){const s=getLocal(),ms=s.meetings.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  $('meetingList').innerHTML=ms.length?ms.map(m=>'<div class="item"><div class="item-top"><div><div class="item-title">'+esc(m.title)+'</div><div class="item-meta">'+esc(m.date||'')+(m.platform?' · '+esc(m.platform):'')+(m.duration?' · '+esc(m.duration):'')+'</div></div></div>'+
+function renderMeetings(){const s=getLocal(),ms=s.meetings.slice().sort((a,b)=>{
+    const sa=parseMeetingStart(a),sb=parseMeetingStart(b);return (sa?sa.getTime():0)-(sb?sb.getTime():0);
+  });
+  $('meetingList').innerHTML=ms.length?ms.map(m=>{
+    const c=meetingCountdown(m),past=c.secs<0;
+    return '<div class="item'+(past?' item-past':'')+'"><div class="item-top"><div><div class="item-title">'+esc(m.title)+'</div><div class="item-meta">'+esc(m.date||'')+(m.duration?' · '+esc(m.duration):'')+(m.platform?' · '+esc(m.platform):'')+'</div></div><span class="badge '+(past?'gray':c.secs<=30*60*1000?'gold':'blue')+'">'+(past?'已结束':c.label)+'</span></div>'+
+    (m.remind===false?'':'<div class="item-note" style="color:var(--gold)">⏰ 会前 30 分钟提醒</div>')+
     ((m.topics&&m.topics.length)?'<div class="item-note"><b>议题：</b>'+m.topics.map(esc).join(' / ')+'</div>':'')+
     (m.conclusion?'<div class="item-note"><b>结论：</b>'+esc(m.conclusion)+'</div>':'')+
-    '<div class="row-actions"><button class="mini-btn" onclick="openEditMeeting(\''+m.id+'\')">编辑</button><button class="mini-btn d" onclick="delMeeting(\''+m.id+'\')">删除</button></div></div>').join(''):'<div class="empty">暂无会议记录<br/>点右上角 ＋ 新增</div>';
+    '<div class="row-actions"><button class="mini-btn" onclick="openEditMeeting(\''+m.id+'\')">编辑</button><button class="mini-btn d" onclick="delMeeting(\''+m.id+'\')">删除</button></div></div>';
+  }).join(''):'<div class="empty"><div class="empty-ico">◷</div>暂无会议记录<br/>点右上角 ＋ 新增，可开启会前提醒</div>';
 }
 /* ═══ ROADMAP ═══ */
 function renderRoadmap(){const s=getLocal();const color={g:'green',o:'gold',p:'purple'};
   $('roadmapList').innerHTML=s.roadmap.length?s.roadmap.map(r=>'<div class="item"><div style="display:flex;gap:10px;align-items:flex-start"><span class="badge '+(color[r.dot]||'gold')+'">'+esc(r.label)+'</span><div style="flex:1"><div style="font-size:13px;line-height:1.5">'+esc(r.text)+'</div></div></div><div class="row-actions"><button class="mini-btn" onclick="openEditRoadmap(\''+r.id+'\')">编辑</button><button class="mini-btn d" onclick="delRoadmap(\''+r.id+'\')">删除</button></div></div>').join(''):'<div class="empty">暂无创业路线节点</div>';
 }
+/* ═══ MEETING REMINDER ═══ */
+const MNOTIFIED_KEY='av_mnotified';
+function parseMeetingStart(m){
+  if(!m||!m.date)return null;
+  let hhmm='09:00';
+  if(m.duration){const mm=String(m.duration).match(/(\d{1,2}):(\d{2})/);if(mm)hhmm=mm[1].padStart(2,'0')+':'+mm[2];}
+  const t=new Date(m.date+'T'+hhmm+':00');return isNaN(t.getTime())?null:t;
+}
+function getMNotified(){try{return JSON.parse(localStorage.getItem(MNOTIFIED_KEY)||'{}');}catch(e){return {};}}
+function markMNotified(id){const o=getMNotified();o[id]=true;localStorage.setItem(MNOTIFIED_KEY,JSON.stringify(o));}
+// 检查：会议开始前30分钟内提醒一次（对所有成员）
+function checkMeetingReminders(){
+  const s=getLocal(),now=Date.now(),notified=getMNotified();let changed=false;
+  (s.meetings||[]).forEach(m=>{
+    if(m.remind===false||notified[m.id])return;
+    const st=parseMeetingStart(m);if(!st)return;
+    const diff=st.getTime()-now;
+    // 已进入30分钟窗口且会议还没开始太久（延后5分钟内也算）
+    if(diff<=30*60*1000&&diff>-5*60*1000){
+      if(!s.notifications)s.notifications=[];
+      const title='会议提醒 · '+m.title;
+      const text='会议将在 '+m.duration+' 开始'+(m.platform?'（'+m.platform+'）':'')+'，请提前准备。';
+      s.users && Object.keys(s.users).forEach(u=>{
+        s.notifications.unshift({id:uid('n'),to:u,from:CU,title,text,type:'meeting',refId:m.id,read:false,createdAt:nowStr()});
+      });
+      markMNotified(m.id);changed=true;
+    }
+  });
+  if(changed){setLocal(s);pushLater();renderAll();checkNotifications();}
+}
+// 距离会议开始的时间描述
+function meetingCountdown(m){
+  const st=parseMeetingStart(m);if(!st)return{label:'',secs:Infinity};
+  const diff=st.getTime()-Date.now(),mins=Math.round(diff/60000);
+  let label;
+  if(diff<0)label='已结束';
+  else if(mins<60)label=mins<=0?'即将开始':mins+' 分钟后';
+  else if(mins<1440)label=Math.floor(mins/60)+' 小时 '+(mins%60)+' 分后';
+  else label=Math.floor(mins/1440)+' 天后';
+  return{label,secs:diff};
+}
+function renderUpcomingMeetings(){
+  const el=$('upcomingMeetings');if(!el)return;
+  const s=getLocal();
+  const list=s.meetings.map(m=>({m,c:meetingCountdown(m)}))
+    .filter(x=>x.c.secs>-3600*1000) // 未开始或刚结束1小时内
+    .sort((a,b)=>a.c.secs-b.c.secs).slice(0,4);
+  if(!list.length){el.innerHTML='<div class="empty" style="padding:14px">近期没有会议安排<br/>在「会议」页新增并设置提醒</div>';return;}
+  el.innerHTML=list.map(({m,c})=>{
+    const urgent=c.secs<=30*60*1000&&c.secs>0;
+    return '<div class="item" style="'+(urgent?'border-color:rgba(212,175,55,.4);background:rgba(212,175,55,.06)':'')+'"><div class="item-top"><div><div class="item-title">'+esc(m.title)+'</div><div class="item-meta">'+esc(m.date)+(m.duration?' · '+esc(m.duration):'')+(m.platform?' · '+esc(m.platform):'')+'</div></div><span class="badge '+(c.secs<0?'gray':urgent?'gold':'blue')+'">'+(c.secs<0?'已结束':c.label)+'</span></div>'+
+      (m.remind===false?'':'<div class="item-note" style="color:var(--gold)">⏰ 已开启提前 30 分钟提醒</div>')+'</div>';
+  }).join('');
+}
+
 /* ═══ TASKS ═══ */
 function renderTasks(){const s=getLocal();
+  renderUpcomingMeetings();
   $('assignBtn').style.display=isOwner()?'':'none';
   const toMe=s.assignedTasks.filter(t=>t.to===CU);
   $('assignedToMe').innerHTML=toMe.length?toMe.map(t=>'<div class="item"><div class="item-top"><div><div class="item-title" style="'+(t.done?'text-decoration:line-through;color:var(--hint)':'')+'">'+esc(t.title)+'</div><div class="item-meta">来自 '+esc(s.users[t.from]?s.users[t.from].nick:'CEO')+' · 派发 '+esc(t.createdAt||'')+(t.due?' · 截止 '+esc(t.due):'')+'</div></div><span class="badge '+(t.done?'green':'blue')+'">'+(t.done?'已完成':'待办')+'</span></div>'+(t.note?'<div class="item-note">'+esc(t.note)+'</div>':'')+'<div class="row-actions">'+(t.done?'':'<button class="mini-btn p" onclick="doneTask(\''+t.id+'\')">标记完成</button>')+'</div></div>').join(''):'<div class="empty">还没有指派给你的任务</div>';
@@ -1076,9 +1166,12 @@ function saveGoals(){const s=getLocal();s.settings={goalMargin:Number($('setMarg
 
 /* ═══ CRUD: MEETINGS / ROADMAP ═══ */
 function openAddMeeting(){openMeetingForm();}function openEditMeeting(id){const m=getLocal().meetings.find(x=>x.id===id);if(m)openMeetingForm(m);}
-function openMeetingForm(m){openSheet(m?'编辑会议':'新增会议','<div class="frow"><label>会议主题 *</label><input id="mt-title" value="'+esc(m&&m.title)+'"/></div><div class="fgrid"><div class="frow"><label>日期</label><input id="mt-date" type="date" value="'+(m&&m.date||todayStr())+'"/></div><div class="frow"><label>平台</label><input id="mt-platform" value="'+esc(m&&m.platform)+'"/></div></div><div class="frow"><label>时段</label><input id="mt-duration" value="'+esc(m&&m.duration)+'" placeholder="09:00 - 10:30"/></div><div class="frow"><label>议题（用 / 分隔）</label><input id="mt-topics" value="'+esc(m&&m.topics?m.topics.join(' / '):'')+'"/></div><div class="frow"><label>结论</label><textarea id="mt-conclusion">'+esc(m&&m.conclusion)+'</textarea></div><button class="btn btn-p" onclick="saveMeeting(\''+(m&&m.id||'')+'\')">保存</button>');}
-function saveMeeting(id){const title=$('mt-title').value.trim();if(!title){toast('请填主题');return;}const s=getLocal(),data={title,date:$('mt-date').value,platform:$('mt-platform').value.trim(),duration:$('mt-duration').value.trim(),topics:$('mt-topics').value.split('/').map(x=>x.trim()).filter(Boolean),conclusion:$('mt-conclusion').value.trim(),by:CU};
-  if(id){Object.assign(s.meetings.find(x=>x.id===id),data);}else{s.meetings.unshift({id:uid('m'),...data});addActivity('新增会议「'+title+'」');}setLocal(s);pushLater();closeModal();renderMeetings();toast('已保存');}
+function openMeetingForm(m){openSheet(m?'编辑会议':'新增会议','<div class="frow"><label>会议主题 *</label><input id="mt-title" value="'+esc(m&&m.title)+'"/></div><div class="fgrid"><div class="frow"><label>日期</label><input id="mt-date" type="date" value="'+(m&&m.date||todayStr())+'"/></div><div class="frow"><label>平台</label><input id="mt-platform" value="'+esc(m&&m.platform)+'"/></div></div><div class="frow"><label>时段（开始时间用于提醒）</label><input id="mt-duration" value="'+esc(m&&m.duration)+'" placeholder="09:00 - 10:30"/></div>'+
+  '<label class="remind-row"><span><b>⏰ 会前提醒</b><small>提前 30 分钟通知全体成员</small></span><input type="checkbox" id="mt-remind" '+(m&&m.remind===false?'':'checked')+'/><i class="toggle-sw"></i></label>'+
+  '<div class="frow"><label>议题（用 / 分隔）</label><input id="mt-topics" value="'+esc(m&&m.topics?m.topics.join(' / '):'')+'"/></div><div class="frow"><label>结论</label><textarea id="mt-conclusion">'+esc(m&&m.conclusion)+'</textarea></div><button class="btn btn-p" onclick="saveMeeting(\''+(m&&m.id||'')+'\')">保存</button>');}
+function saveMeeting(id){const title=$('mt-title').value.trim();if(!title){toast('请填主题');return;}const s=getLocal(),data={title,date:$('mt-date').value,platform:$('mt-platform').value.trim(),duration:$('mt-duration').value.trim(),remind:$('mt-remind').checked,topics:$('mt-topics').value.split('/').map(x=>x.trim()).filter(Boolean),conclusion:$('mt-conclusion').value.trim(),by:CU};
+  if(id){Object.assign(s.meetings.find(x=>x.id===id),data);unmarkMNotified(id);}else{const nid=uid('m');s.meetings.unshift({id:nid,...data});addActivity('新增会议「'+title+'」');}setLocal(s);pushLater();closeModal();renderMeetings();renderUpcomingMeetings();toast(data.remind?'已保存，将在会前30分钟提醒':'已保存');}
+function unmarkMNotified(id){const o=getMNotified();delete o[id];localStorage.setItem(MNOTIFIED_KEY,JSON.stringify(o));}
 function delMeeting(id){showConfirm('删除会议','确定删除？').then(ok=>{if(!ok)return;const s=getLocal();s.meetings=s.meetings.filter(x=>x.id!==id);setLocal(s);pushLater();renderMeetings();});}
 function openAddRoadmap(){openRoadmapForm();}function openEditRoadmap(id){const r=getLocal().roadmap.find(x=>x.id===id);if(r)openRoadmapForm(r);}
 function openRoadmapForm(r){openSheet(r?'编辑路线节点':'新增路线节点','<div class="fgrid"><div class="frow"><label>标签</label><input id="rd-label" value="'+esc(r&&r.label)+'" placeholder="验证期"/></div><div class="frow"><label>颜色</label><select id="rd-dot">'+[['g','绿'],['o','金'],['p','紫']].map(x=>'<option value="'+x[0]+'" '+(r&&r.dot===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></div></div><div class="frow"><label>内容 *</label><textarea id="rd-text">'+esc(r&&r.text)+'</textarea></div><button class="btn btn-p" onclick="saveRoadmap(\''+(r&&r.id||'')+'\')">保存</button>');}
