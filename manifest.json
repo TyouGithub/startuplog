@@ -11,19 +11,19 @@
   "lang": "zh-CN",
   "icons": [
     {
-      "src": "icon192.png?v=002",
+      "src": "icon192.png?v=003",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon512.png?v=002",
+      "src": "icon512.png?v=003",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon512.png?v=002",
+      "src": "icon512.png?v=003",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
