@@ -2,8 +2,8 @@
 // 每次发版时同步更新 CACHE_VERSION（与 index.html 里的 VER 保持一致）
 // 版本号变化 → 浏览器自动检测 → 后台下载新版 → 下次打开生效
 
-const CACHE_VERSION = '20260314-070';
-const CACHE_NAME = `startuplog-${CACHE_VERSION}`;
+const CACHE_VERSION = '20261213-004';
+const CACHE_NAME = `aivideo-${CACHE_VERSION}`;
 
 // 需要缓存的核心资源（离线也能打开）
 const CORE_ASSETS = [
@@ -32,7 +32,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key.startsWith('startuplog-') && key !== CACHE_NAME)
+          .filter(key => (key.startsWith('aivideo-') || key.startsWith('startuplog-')) && key !== CACHE_NAME)
           .map(key => {
             console.log('[SW] 删除旧缓存:', key);
             return caches.delete(key);
