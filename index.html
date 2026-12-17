@@ -13,7 +13,7 @@
 <title>AIVISTA · 工作台</title>
 <link rel="manifest" href="./manifest.json?v=003"/>
 <script>
-var VER = '20261217-002';
+var VER = '20261217-003';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -461,6 +461,24 @@ a{color:inherit;text-decoration:none}
 .sp-meta{font-size:11px;color:var(--text-3)}
 .sp-empty{padding:30px;text-align:center;color:var(--text-3);font-size:12.5px}
 
+/* ═══ 增强：汇总卡 / 风险 / 快改 ═══ */
+.dv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.dv-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.dv-kpi>div{background:var(--gray-50);border:1px solid var(--border);border-radius:8px;padding:12px 13px}
+.dv-kpi-v{font-size:18px;font-weight:750;letter-spacing:-.03em;line-height:1.1}
+.dv-kpi-l{font-size:10.5px;color:var(--text-3);margin-top:5px}
+.dv-sec{padding:14px 0;border-top:1px solid var(--border2)}
+.dv-sec-t{font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:11px;letter-spacing:.2px}
+.dv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;font-size:12px}
+.dv-row>span:first-child{color:var(--text-3);flex-shrink:0}
+.dv-row>b{font-weight:600;text-align:right}
+.m-ok{color:var(--green)}.m-low{color:var(--red)}
+.risk-row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--gray-100)}
+.risk-row:last-child{border-bottom:none}
+.q-sel,.q-inp{width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:6px;font-size:12.5px;background:#fff;color:var(--text);outline:none}
+.q-sel:focus,.q-inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)}
+.cust-lnk:hover,.lead-lnk:hover{text-decoration:underline}
+
 @media(max-width:900px){
   .sidebar{width:var(--rail-w)}
   .sidebar .sb-txt,.sidebar .sb-group-lbl,.sidebar .sb-brand-txt,.sidebar .sb-user-info{display:none}
@@ -518,6 +536,7 @@ a{color:inherit;text-decoration:none}
       <div class="sb-group-lbl">工作区</div>
       <div class="sb-item on" data-page="home" onclick="goPage('home')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sb-txt">工作台首页</span></div>
       <div class="sb-item" data-page="clients" onclick="goPage('clients')"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="sb-txt">客户管理</span></div>
+      <div class="sb-item" data-page="leads" onclick="goPage('leads')"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span class="sb-txt">获客线索</span><span class="sb-badge" id="sbLeadBadge" style="display:none">0</span></div>
       <div class="sb-item" data-page="vendors" onclick="goPage('vendors')"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><span class="sb-txt">分包商</span></div>
       <div class="sb-item" data-page="portfolio" onclick="goPage('portfolio')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span class="sb-txt">作品与报价</span></div>
       <div class="sb-item" data-page="compliance" onclick="goPage('compliance')"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span class="sb-txt">合规风控</span></div>
@@ -612,12 +631,28 @@ a{color:inherit;text-decoration:none}
         </div>
       </div>
     </div>
+    <div class="dash-grid-3" style="margin-top:16px">
+      <div class="panel">
+        <div class="panel-hd"><div class="panel-title">⚠ 风险清单 <span class="badge red" id="riskCount" style="margin-left:4px">0</span></div><div class="panel-action" onclick="goPage('compliance')">全部 →</div></div>
+        <div class="panel-body" style="padding:6px 18px 12px"><div id="homeRiskList"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-hd"><div class="panel-title">→ 下一步行动</div><div class="panel-action" onclick="goPage('tasks')">任务中心 →</div></div>
+        <div class="panel-body" style="padding:6px 18px 12px"><div id="nextActions"></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-hd"><div class="panel-title">★ 重点客户</div><div class="panel-action" onclick="goPage('clients')">全部 →</div></div>
+        <div class="panel-body" style="padding:6px 18px 12px"><div id="keyClients"></div></div>
+      </div>
+    </div>
     <div class="hidden"><div id="bnrSoup"></div><div id="homeQuickStats"></div></div>
   </div>
 
   <!-- CLIENTS -->
   <div class="pg" id="pg-clients">
-    <div class="page-hdr"><div><div class="page-hdr-title">客户 · 订单</div><div class="page-hdr-sub">统一管理客户档案与订单交付，跟踪报价、成本与毛利</div></div></div>
+    <div class="page-hdr"><div><div class="page-hdr-title">客户 · 订单</div><div class="page-hdr-sub">统一管理客户档案与订单交付，跟踪报价、成本与毛利</div></div>
+      <div class="btn-row"><button class="mini-btn" onclick="exportClientsExcel()">⤓ Excel</button><button class="mini-btn" onclick="printView()">⤓ PDF</button></div>
+    </div>
     <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
       <div class="fbar" id="clientFilter" style="margin-bottom:0;flex:1">
         <button class="fbtn on" data-f="all">全部</button><button class="fbtn" data-f="触达">触达</button><button class="fbtn" data-f="已回复">已回复</button><button class="fbtn" data-f="试单">试单</button><button class="fbtn" data-f="付费">付费</button><button class="fbtn" data-f="复购">复购</button><button class="fbtn" data-f="流失">流失</button>
@@ -625,6 +660,16 @@ a{color:inherit;text-decoration:none}
       <input id="clientSearch" placeholder="搜索客户/联系人..." oninput="renderClients()" style="padding:8px 12px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;width:190px;outline:none;background:#fff"/>
     </div>
     <div id="clientList"></div>
+  </div>
+
+  <!-- LEADS 获客线索 -->
+  <div class="pg" id="pg-leads">
+    <div class="page-hdr"><div><div class="page-hdr-title">获客线索</div><div class="page-hdr-sub">Meta 广告库筛选 · 在投1-3条 / 跑1-2个月 / 独立站优先 · 推进到客户</div></div>
+      <div class="btn-row"><button class="mini-btn" onclick="exportLeadsExcel()">⤓ Excel</button><button class="mini-btn" onclick="printView()">⤓ PDF</button><button class="page-hdr-action" onclick="openLeadForm()">＋ 新增线索</button></div>
+    </div>
+    <div class="quick-stats" id="leadStats" style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:16px"></div>
+    <div style="margin-bottom:14px"><input id="leadSearch" placeholder="搜索品牌/官网/品类..." oninput="renderLeads()" style="padding:8px 12px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;width:260px;outline:none;background:#fff"/></div>
+    <div id="leadList"></div>
   </div>
 
   <!-- VENDORS -->
@@ -799,6 +844,7 @@ a{color:inherit;text-decoration:none}
 <!-- 全局搜索结果 -->
 <div class="search-panel" id="searchPanel"><div class="sp-hd">搜索结果</div><div id="searchResults"></div></div>
 
+<script src="./xlsx.full.min.js"></script>
 <script>
 /* ═══ CONFIG ═══ */
 // GitHub 云存储 —— 专用私有数据仓库，与网站源码隔离
@@ -844,7 +890,7 @@ function defaultData(){return {
     suqiao:{name:'苏巧',enName:'Su Qiao',nick:'苏巧',role:'联合创始人',bio:'让每一个好创意被看见。',av:'巧',pwd:'123456',color:'#141820'},
     lingling:{name:'张灵灵',enName:'Lingling Zhang',nick:'灵灵',role:'联合创始人',bio:'专注交付与品质。',av:'灵',pwd:'123456',color:'#1a1f2e'}
   },
-  stage:1,clients:[],vendors:[],samples:[],quotes:[],checklist:defaultChecklist(),
+  stage:1,clients:[],leads:[],vendors:[],samples:[],quotes:[],checklist:defaultChecklist(),
   roadmap:defaultRoadmap(),meetings:[],tasks:[],assignedTasks:[],memos:{},publicAccounts:defaultPubAccounts(),customModules:[],
   activities:[],gameAccounts:[],incomeRecords:[],notifications:[],
   settings:{goalMargin:25,goalRounds:2,goalRepurchase:3}
@@ -854,7 +900,7 @@ function getLocal(){try{
   if(!d.users){d.users=def.users;dirty=true;}
   ['jiashuo','suqiao','lingling'].forEach(k=>{if(!d.users[k]){d.users[k]=def.users[k];dirty=true;}else{['enName','nick','bio','av'].forEach(f=>{if(d.users[k][f]===undefined){d.users[k][f]=def.users[k][f];dirty=true;}});}});
   if(d.stage===undefined){d.stage=1;dirty=true;}
-  ['clients','vendors','samples','quotes','tasks','assignedTasks','activities','gameAccounts','incomeRecords','publicAccounts','customModules','roadmap','meetings','notifications'].forEach(k=>{if(!Array.isArray(d[k])){d[k]=def[k]||[];dirty=true;}});
+  ['clients','leads','vendors','samples','quotes','tasks','assignedTasks','activities','gameAccounts','incomeRecords','publicAccounts','customModules','roadmap','meetings','notifications'].forEach(k=>{if(!Array.isArray(d[k])){d[k]=def[k]||[];dirty=true;}});
   // 一次性迁移：补入团队默认公用账号（仅当从未初始化过）
   if(!d._paSeeded){d.publicAccounts=(d.publicAccounts&&d.publicAccounts.length)?d.publicAccounts:def.publicAccounts;d._paSeeded=true;dirty=true;}
   if(!d.memos||typeof d.memos!=='object'){d.memos={};dirty=true;}
@@ -1005,12 +1051,12 @@ function renderNotifications(){const list=myNotifications();
   $('notifList').innerHTML=list.length?list.map(n=>'<div class="item" style="'+(n.read?'opacity:.7':'')+'" onclick="markRead(\''+n.id+'\')"><div class="item-top"><div><div class="item-title">'+esc(n.title||'新消息')+(!n.read?' <span class="badge red" style="font-size:9px">未读</span>':'')+'</div><div class="item-meta">来自 '+esc(getLocal().users[n.from]?getLocal().users[n.from].nick:'系统')+' · '+esc(n.createdAt||'')+'</div></div></div><div class="item-note" style="font-size:12px;color:var(--sub)">'+esc(n.text||'')+'</div></div>').join(''):'<div class="empty">暂无消息<br/>CEO 派发任务后会在这里收到通知</div>';
   updateBadges();}
 
-const FAB_MENU={home:[['✓','添加待办','openAddTask']],clients:[['👤','新增客户','openAddClient'],['＋','加订单','openAddOrder']],vendors:[['＋','新增分包商','openAddVendor']],portfolio:[['▣','新增样片','openAddSample'],['¥','新增报价套餐','openAddQuote']],compliance:[['✓','新增合规项','openAddChk']],profile:[],gameacc:[['＋','新增游戏账号','openAddGameAcc']]};
+const FAB_MENU={home:[['✓','添加待办','openAddTask']],clients:[['👤','新增客户','openAddClient'],['＋','加订单','openAddOrder']],leads:[['◌','新增线索','openLeadForm']],vendors:[['＋','新增分包商','openAddVendor']],portfolio:[['▣','新增样片','openAddSample'],['¥','新增报价套餐','openAddQuote']],compliance:[['✓','新增合规项','openAddChk']],profile:[],gameacc:[['＋','新增游戏账号','openAddGameAcc']]};
 let curPage='home';
 function toggleFab(force){const m=$('fabMenu'),o=$('fabOverlay');const show=force===undefined?!m.classList.contains('show'):force;
   if(show){const items=FAB_MENU[curPage]||[];if(!items.length){toast('当前页面无添加项');return;}m.innerHTML=items.map(i=>'<div class="fab-item" onclick="'+i[2]+'()"><span class="fi">'+i[0]+'</span>'+i[1]+'</div>').join('');m.classList.add('show');o.classList.add('show');}
   else{m.classList.remove('show');o.classList.remove('show');}}
-const SUB_PAGES=['profileEdit','meetings','roadmap','tasks','publicAccounts','memo','team','gameacc','notifications'];
+const SUB_PAGES=['profileEdit','meetings','roadmap','tasks','publicAccounts','memo','team','gameacc','notifications','leads'];
 function goPage(p){
   if((p==='gameacc')&&CU!==OWNER){toast('无权访问');return;}
   curPage=p;
@@ -1027,7 +1073,7 @@ function goPage(p){
   toggleFab(false);window.scrollTo(0,0);renderPage(p);
 }
 const PAGE_TITLES={home:'工作台首页',clients:'客户 · 订单',vendors:'分包商',portfolio:'作品 · 报价',compliance:'合规风控',
-  tasks:'任务中心',meetings:'会议记录',notifications:'消息通知',publicAccounts:'公用账号',memo:'我的备忘录',
+  tasks:'任务中心',leads:'获客线索',meetings:'会议记录',notifications:'消息通知',publicAccounts:'公用账号',memo:'我的备忘录',
   roadmap:'创业路线',team:'团队介绍',profile:'个人设置',profileEdit:'编辑资料',gameacc:'游戏账号'};
 
 /* ═══ LOGIN / PERM ═══ */
@@ -1066,13 +1112,13 @@ function initApp(){
   $('bnrTag').textContent=['验证期','公司化期','自建期'][s.stage-1]||'验证期';
   $('bnrSoup').textContent=soupOfDay();$('verTxt').textContent=VER.split('-')[1];
   $('memberCard').style.display=isOwner()?'':'none';
-  renderProfileStatic();goPage('home');checkNotifications();initPC();
+  renderProfileStatic();goPage('home');checkNotifications();initPC();initEnhanced();
 }
 function soupOfDay(){const a=['你卖的不是「生成视频」，而是策略、合规与稳定交付 —— 工具会被替代，流程与客户信任不会。','按「成片 + 包月」报价，不按小时、不按生成次数。预付 30–50%，绝不垫资。','免费改稿控制在 2 轮以内，超出按轮另收费 —— 改稿是毛利最大的敌人。','低价没有护城河。打包服务 + 垂直场景才能守住毛利。','拿到 10 单真实数据前，不注册公司、不租办公室、不招全职。','每一单都记录：报价、分包成本、改稿轮数、回款时间、客户反馈。数据说了算。'];const d=new Date();return a[Math.floor(d.getTime()/86400000)%a.length];}
 /* ═══ RENDER CORE ═══ */
-function renderAll(){['home','clients','vendors','portfolio','compliance','profile','profileEdit','meetings','roadmap','tasks','publicAccounts','memo','team','notifications'].forEach(p=>renderPage(p));if(CU===OWNER)renderPage('gameacc');updateBadges();}
+function renderAll(){['home','clients','leads','vendors','portfolio','compliance','profile','profileEdit','meetings','roadmap','tasks','publicAccounts','memo','team','notifications'].forEach(p=>renderPage(p));if(CU===OWNER)renderPage('gameacc');updateBadges();}
 function renderPage(p){
-  const fn={home:renderHome,clients:renderClients,vendors:renderVendors,portfolio:renderPortfolio,compliance:renderCompliance,
+  const fn={home:renderHome,clients:renderClients,leads:renderLeads,vendors:renderVendors,portfolio:renderPortfolio,compliance:renderCompliance,
     profile:renderProfileDynamic,profileEdit:renderProfileEdit,meetings:renderMeetings,roadmap:renderRoadmap,
     tasks:renderTasks,publicAccounts:renderPubAcc,memo:renderMemo,team:renderTeam,gameacc:renderGameAcc,notifications:renderNotifications}[p];
   if(fn)fn();
@@ -1095,7 +1141,8 @@ function renderHome(){
     ['付费试单',m.paid,'复购 '+m.repurchase+' 家','var(--violet)','var(--violet-50)',icoMoney],
     ['平均毛利率',m.margin+'%','门槛 ≥'+s.settings.goalMargin+'%',m.margin>=s.settings.goalMargin?'var(--green)':'var(--red)','var(--green-50)',icoChart],
     ['平均改稿',m.rounds+' 轮','门槛 ≤'+s.settings.goalRounds+' 轮',m.rounds<=s.settings.goalRounds?'var(--green)':'var(--red)','var(--amber-50)',icoCheck]];
-  $('homeKpi').innerHTML=ks.map(k=>'<div class="stat"><div class="stat-top"><span class="stat-label">'+k[0]+'</span><span class="stat-ico" style="background:'+k[4]+';color:'+k[3]+'">'+k[5]+'</span></div><div class="stat-val" style="color:'+k[3]+'">'+k[1]+'</div><div class="stat-foot">'+k[2]+'</div></div>').join('');
+  const drill=['all','paid','risk','all'];
+  $('homeKpi').innerHTML=ks.map((k,i)=>'<div class="stat" style="cursor:pointer" onclick="kpiDrill(\''+drill[i]+'\')" title="点击下钻"><div class="stat-top"><span class="stat-label">'+k[0]+'</span><span class="stat-ico" style="background:'+k[4]+';color:'+k[3]+'">'+k[5]+'</span></div><div class="stat-val" style="color:'+k[3]+'">'+k[1]+'</div><div class="stat-foot">'+k[2]+' · 点击下钻 →</div></div>').join('');
   // 客户漏斗
   const stages=[['触达',s.clients.filter(c=>['触达'].includes(c.status)).length,'var(--gray-400)'],['已回复',s.clients.filter(c=>c.status==='已回复').length,'var(--blue)'],['试单',s.clients.filter(c=>c.status==='试单').length,'var(--cyan)'],['付费',s.clients.filter(c=>c.status==='付费').length,'var(--violet)'],['复购',s.clients.filter(c=>c.status==='复购').length,'var(--green)']];
   const maxF=Math.max(1,...stages.map(x=>x[1]));
@@ -1108,7 +1155,7 @@ function renderHome(){
   const mineTasks=s.assignedTasks.filter(t=>t.to===CU&&!t.done);
   $('homeTasks').innerHTML=mineTasks.length?mineTasks.slice(0,5).map(t=>'<div class="item" style="margin-bottom:7px"><div class="item-title" style="font-size:12px">'+esc(t.title)+'</div><div class="item-meta">来自 '+esc(s.users[t.from]?s.users[t.from].nick:'CEO')+' · '+esc(t.createdAt||'')+'</div></div>').join(''):'<div class="empty">暂无指派给你的任务</div>';
   $('homeActs').innerHTML=s.activities.length?s.activities.slice(0,6).map(a=>'<div style="display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border2)"><span style="font-size:10px;color:var(--hint);white-space:nowrap">'+esc(a.time||'')+'</span><span style="font-size:12px;color:var(--sub);line-height:1.5">'+esc(a.text||'')+'</span></div>').join(''):'<div class="empty">暂无动态</div>';
-  renderQuickStats(m);
+  renderQuickStats(m);renderRisk();renderNextActions();renderKeyClients();
 }
 function renderQuickStats(m){const s=getLocal(),el=$('homeQuickStats');if(!el)return;
   const mine=s.assignedTasks.filter(t=>t.to===CU&&!t.done).length;
@@ -1130,7 +1177,7 @@ function stageDesc(st){return [
 function setStage(n){const s=getLocal();s.stage=n;setLocal(s);pushLater();renderHome();toast('已切换到'+['验证期','公司化期','自建期'][n-1]);}
 
 function renderClients(){const s=getLocal();let cs=s.clients;
-  if(clientFilterVal!=='all')cs=cs.filter(c=>c.status===clientFilterVal);
+  if(clientFilterVal!=='all')cs=cs.filter(c=>c.status===clientFilterVal);if(window._clientStatusFilter)cs=cs.filter(c=>c.status===window._clientStatusFilter);
   const se=$('clientSearch');const q=se?se.value.trim().toLowerCase():'';
   if(q)cs=cs.filter(c=>(c.name||'').toLowerCase().includes(q)||(c.contact||'').toLowerCase().includes(q)||(c.platform||'').toLowerCase().includes(q));
   if(!cs.length){$('clientList').innerHTML='<div class="panel"><div class="empty"><span class="empty-ico">◌</span>暂无客户'+(q?'匹配「'+esc(q)+'」':'')+'<br/>点右下角 ＋ 添加第一个客户</div></div>';return;}
@@ -1139,7 +1186,7 @@ function renderClients(){const s=getLocal();let cs=s.clients;
   cs.forEach(c=>{const orders=c.orders||[],paid=orders.filter(o=>o.payStatus==='结清').length;
     const tq=orders.reduce((a,o)=>a+Number(o.quote||0),0),tc=orders.reduce((a,o)=>a+Number(o.cost||0),0);
     const mg=tq>0?Math.round((tq-tc)/tq*100):0;
-    html+='<tr><td><div class="cell-strong">'+esc(c.name)+'</div><div class="cell-sub">'+esc(c.platform||'')+(c.country?' · '+esc(c.country):'')+(c.contact?' · '+esc(c.contact):'')+'</div>'+(c.note?'<div class="cell-sub">'+esc(c.note)+'</div>':'')+'</td>'+
+    html+='<tr><td><div class="cell-strong cust-lnk" style="cursor:pointer;color:var(--blue)" onclick="openClientView(\''+c.id+'\')">'+esc(c.name)+'</div><div class="cell-sub">'+esc(c.platform||'')+(c.country?' · '+esc(c.country):'')+(c.contact?' · '+esc(c.contact):'')+'</div>'+(c.note?'<div class="cell-sub">'+esc(c.note)+'</div>':'')+'</td>'+
       '<td><span class="badge '+(cm[c.status]||'gray')+'">'+esc(c.status)+'</span></td>'+
       '<td class="mono">'+orders.length+' <span style="color:var(--text-3);font-weight:400">/ 结清 '+paid+'</span></td>'+
       '<td class="mono">'+fmtMoney(tq)+'</td>'+
@@ -1358,13 +1405,19 @@ function setGaStatus(id,v){const s=getLocal();const g=s.gameAccounts.find(x=>x.i
 /* ═══ CRUD: CLIENTS & ORDERS ═══ */
 function openAddClient(){openClientForm();}
 function openEditClient(id){const c=getLocal().clients.find(x=>x.id===id);if(c)openClientForm(c);}
-function openClientForm(c){const st=['触达','已回复','试单','付费','复购','流失'];
-  openSheet(c?'编辑客户':'新增客户','<div class="frow"><label>客户名称 *</label><input id="f-name" value="'+esc(c&&c.name)+'" placeholder="品牌 / 公司名"/></div>'+
-    '<div class="fgrid"><div class="frow"><label>平台 / 渠道</label><input id="f-platform" value="'+esc(c&&c.platform)+'" placeholder="TikTok / 独立站"/></div><div class="frow"><label>国家 / 地区</label><input id="f-country" value="'+esc(c&&c.country)+'"/></div></div>'+
-    '<div class="frow"><label>联系方式</label><input id="f-contact" value="'+esc(c&&c.contact)+'"/></div>'+
-    '<div class="frow"><label>当前状态</label><select id="f-status">'+st.map(s=>'<option '+(c&&c.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></div>'+
-    '<div class="frow"><label>备注</label><textarea id="f-note">'+esc(c&&c.note)+'</textarea></div><button class="btn btn-p" onclick="saveClient(\''+(c&&c.id||'')+'\')">保存</button>');}
-function saveClient(id){const name=$('f-name').value.trim();if(!name){toast('请填客户名称');return;}const s=getLocal(),data={name,platform:$('f-platform').value.trim(),country:$('f-country').value.trim(),contact:$('f-contact').value.trim(),status:$('f-status').value,note:$('f-note').value.trim(),by:CU,updatedAt:nowStr()};
+const CLIENT_STATUS=['触达','已回复','试单','付费','复购','流失'];
+const CLIENT_LEVELS=['A · 头部客户','B · 成长客户','C · 推动客户','D · 淘汰客户'];
+const CLIENT_SOURCES=['自我开发','展会','市场部线索','客户推荐','Meta广告库','其他'];
+const DEV_STAGES=['初步接触','需求确认','方案演示','已转化','搁置'];
+function openClientForm(c){const sel=(arr,cur)=>arr.map(s=>'<option '+(cur===s?'selected':'')+'>'+s+'</option>').join('');
+  openSheet(c?'编辑客户':'新增客户','<div class="frow"><label>客户名称 *</label><input id="f-name" value="'+esc(c&&c.name)+'" placeholder="例：日本 · 九州户外品牌"/></div>'+
+    '<div class="fgrid"><div class="frow"><label>平台 / 渠道</label><input id="f-platform" value="'+esc(c&&c.platform)+'" placeholder="TikTok / 独立站"/></div><div class="frow"><label>国家 / 地区</label><input id="f-country" value="'+esc(c&&c.country)+'" placeholder="日本"/></div></div>'+
+    '<div class="fgrid"><div class="frow"><label>当前状态</label><select id="f-status">'+sel(CLIENT_STATUS,c&&c.status||'触达')+'</select></div><div class="frow"><label>客户类别</label><select id="f-level">'+sel(CLIENT_LEVELS,c&&c.level||'B · 成长客户')+'</select></div></div>'+
+    '<div class="fgrid"><div class="frow"><label>客户来源</label><select id="f-source">'+sel(CLIENT_SOURCES,c&&c.source||'自我开发')+'</select></div><div class="frow"><label>开发阶段</label><select id="f-devstage">'+sel(DEV_STAGES,c&&c.devStage||'初步接触')+'</select></div></div>'+
+    '<div class="frow"><label>联系方式</label><input id="f-contact" value="'+esc(c&&c.contact)+'" placeholder="邮箱 / 表单 / 联系人"/></div>'+
+    '<div class="fgrid"><div class="frow"><label>下次回访</label><input id="f-next" type="date" value="'+esc(c&&c.nextFollow||'')+'"/></div><div class="frow"><label>负责人</label><input id="f-owner" value="'+esc(c&&c.owner||'')+'"/></div></div>'+
+    '<div class="frow"><label>切入点 / 痛点</label><textarea id="f-note" placeholder="例：在投3条广告已跑2个月、素材以商品图为主，缺视频">'+esc(c&&c.note)+'</textarea></div><button class="btn btn-p" onclick="saveClient(\''+(c&&c.id||'')+'\')">保存</button>');}
+function saveClient(id){const name=$('f-name').value.trim();if(!name){toast('请填客户名称');return;}const s=getLocal(),data={name,platform:$('f-platform').value.trim(),country:$('f-country').value.trim(),contact:$('f-contact').value.trim(),status:$('f-status').value,level:$('f-level').value,source:$('f-source').value,devStage:$('f-devstage').value,nextFollow:$('f-next').value,owner:$('f-owner').value.trim(),note:$('f-note').value.trim(),by:CU,updatedAt:nowStr()};
   if(id){Object.assign(s.clients.find(x=>x.id===id),data);}else{s.clients.unshift({id:uid('c'),...data,orders:[],createdAt:nowStr()});addActivity('新增客户「'+name+'」');}
   setLocal(s);pushLater();closeModal();renderClients();renderHome();toast('已保存');}
 function delClient(id){showConfirm('删除客户','删除后该客户及所有订单无法恢复。').then(ok=>{if(!ok)return;const s=getLocal();s.clients=s.clients.filter(x=>x.id!==id);setLocal(s);pushLater();renderClients();renderHome();toast('已删除');});}
@@ -1548,6 +1601,178 @@ function doGlobalSearch(q){
   }).join(''):'<div class="sp-empty">没有找到「'+esc(q)+'」相关内容</div>';
   panel.classList.add('show');
 }
+
+
+/* ═══════════ AIVISTA 增强：获客 / 汇总卡 / 风险 / 导出 ═══════════ */
+const LEAD_STAGES=['待筛选','已联系','有回复','发样片','报价中','已转化','搁置'];
+const LEAD_STAGE_COLOR={'待筛选':'gray','已联系':'blue','有回复':'cyan','发样片':'purple','报价中':'gold','已转化':'green','搁置':'gray'};
+function daysBetween(dateStr){if(!dateStr)return null;const d=new Date(dateStr+'T00:00:00');if(isNaN(d.getTime()))return null;const today=new Date();today.setHours(0,0,0,0);return Math.round((d-today)/86400000);}
+function levelShort(l){return (l||'').split(' · ')[0]||'—';}
+function levelRate(l){const k=levelShort(l);return k==='A'?1:k==='B'?0.8:k==='C'?0.6:0.4;}
+
+/* ── 获客线索 ── */
+function renderLeads(){
+  const el=$('leadList');if(!el)return;const s=getLocal(),ls=s.leads||[];
+  const cnt={};LEAD_STAGES.forEach(x=>cnt[x]=0);ls.forEach(l=>{if(cnt[l.stage]!==undefined)cnt[l.stage]++;else cnt['待筛选']++;});
+  if($('leadStats'))$('leadStats').innerHTML=LEAD_STAGES.map((x,i)=>'<div class="qstat" style="cursor:pointer" onclick="filterLead(\''+x+'\')"><span class="qstat-ico" style="background:var(--gray-100);color:var(--text-2)">'+(i+1)+'</span><div><div class="qstat-val">'+cnt[x]+'</div><div class="qstat-lbl">'+x+'</div></div></div>').join('');
+  const q=($('leadSearch')&&$('leadSearch').value||'').trim().toLowerCase();
+  const filter=window._leadFilter||'all';
+  let rows=ls.filter(l=>filter==='all'||l.stage===filter);
+  if(q)rows=rows.filter(l=>(l.brand||'').toLowerCase().includes(q)||(l.site||'').toLowerCase().includes(q)||(l.category||'').toLowerCase().includes(q));
+  if(!rows.length){el.innerHTML='<div class="panel"><div class="empty"><span class="empty-ico">◌</span>暂无获客线索<br/>用 Meta 广告库筛选日本品牌，点右下角 ＋ 记录</div></div>';return;}
+  el.innerHTML='<div class="panel"><table class="dtable"><thead><tr><th>品牌 / 官网</th><th>品类</th><th>广告现状</th><th>阶段</th><th>下一步行动</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
+    rows.map(l=>{
+      const stageSel=LEAD_STAGES.map(x=>'<option '+(l.stage===x?'selected':'')+'>'+x+'</option>').join('');
+      return '<tr><td><div class="cell-strong lead-lnk" style="cursor:pointer;color:var(--blue)" onclick="openLeadView(\''+l.id+'\')">'+esc(l.brand)+'</div><div class="cell-sub">'+(l.site?'<a href="'+esc(l.site)+'" target="_blank" style="color:var(--blue)">'+esc(l.site)+' ↗</a>':'')+'</div></td>'+
+      '<td>'+esc(l.category||'—')+'</td><td class="mono" style="font-size:11.5px">'+(l.adsCount?l.adsCount+' 条':'—')+(l.adsDays?' · '+l.adsDays+'天':'')+'</td>'+
+      '<td><select class="q-sel" data-qset="leads" data-qid="'+l.id+'" data-qf="stage" style="padding:4px 7px;border:1px solid var(--border);border-radius:6px;font-size:11.5px">'+stageSel+'</select></td>'+
+      '<td style="font-size:11.5px">'+(l.nextAction?esc(l.nextAction):'<span style="color:var(--text-3)">未填</span>')+(l.nextDate?'<div class="cell-sub">'+esc(l.nextDate)+'</div>':'')+'</td>'+
+      '<td style="text-align:right">'+(l.stage==='已转化'?'<span class="badge green">已转化</span> ':'<button class="mini-btn p" onclick="convertLead(\''+l.id+'\')">转客户</button> ')+'<button class="mini-btn" onclick="openLeadForm(\''+l.id+'\')">编辑</button> <button class="mini-btn d" onclick="delLead(\''+l.id+'\')">删</button></td></tr>';
+    }).join('')+'</tbody></table></div>';
+}
+function filterLead(stage){window._leadFilter=(window._leadFilter===stage?'all':stage);renderLeads();toast('筛选：'+(window._leadFilter==='all'?'全部':window._leadFilter));}
+function openLeadForm(l){const sel=(arr,cur)=>arr.map(x=>'<option '+(cur===x?'selected':'')+'>'+x+'</option>').join('');
+  openSheet(l?'编辑获客线索':'新增获客线索','<div class="frow"><label>品牌名 *</label><input id="l-name" value="'+esc(l&&l.brand)+'" placeholder="例：九州アウトドア"/></div>'+
+    '<div class="fgrid"><div class="frow"><label>官网</label><input id="l-site" value="'+esc(l&&l.site)+'" placeholder="https://"/></div><div class="frow"><label>品类</label><input id="l-cat" value="'+esc(l&&l.category)+'" placeholder="露营 / 香薰 / 茶..."/></div></div>'+
+    '<div class="fgrid"><div class="frow"><label>在投广告数</label><input id="l-count" type="number" value="'+esc(l&&l.adsCount||'')+'" placeholder="1-3 条为宜"/></div><div class="frow"><label>已投放天数</label><input id="l-days" type="number" value="'+esc(l&&l.adsDays||'')+'" placeholder="跑1-2个月优先"/></div></div>'+
+    '<div class="fgrid"><div class="frow"><label>阶段</label><select id="l-stage">'+sel(LEAD_STAGES,l&&l.stage||'待筛选')+'</select></div><div class="frow"><label>素材类型</label><select id="l-mat">'+sel(['商品图为主','有少量视频','视频已成熟'],l&&l.material||'商品图为主')+'</select></div></div>'+
+    '<div class="frow"><label>联系渠道</label><input id="l-contact" value="'+esc(l&&l.contact)+'" placeholder="邮箱 / 官网表单"/></div>'+
+    '<div class="fgrid"><div class="frow"><label>下一步行动</label><input id="l-action" value="'+esc(l&&l.nextAction)+'" placeholder="发样片 / 报价 / 跟进"/></div><div class="frow"><label>行动日期</label><input id="l-date" type="date" value="'+esc(l&&l.nextDate||'')+'"/></div></div>'+
+    '<div class="frow"><label>切入点 / 备注</label><textarea id="l-note" placeholder="例：独立站、广告跑2个月素材疲劳、无视频">'+esc(l&&l.note)+'</textarea></div><button class="btn btn-p" onclick="saveLead(\''+(l&&l.id||'')+'\')">保存</button>');}
+function saveLead(id){const brand=$('l-name').value.trim();if(!brand){toast('请填品牌名');return;}
+  const s=getLocal(),data={brand,site:$('l-site').value.trim(),category:$('l-cat').value.trim(),adsCount:$('l-count').value,adsDays:$('l-days').value,material:$('l-mat').value,stage:$('l-stage').value,contact:$('l-contact').value.trim(),nextAction:$('l-action').value.trim(),nextDate:$('l-date').value,note:$('l-note').value.trim(),by:CU,updatedAt:nowStr()};
+  if(id){Object.assign(s.leads.find(x=>x.id===id),data);}else{s.leads.unshift({id:uid('l'),...data,createdAt:nowStr()});addActivity('新增获客线索「'+brand+'」');}
+  setLocal(s);pushLater();closeModal();renderLeads();renderHome();toast('已保存');}
+function delLead(id){showConfirm('删除线索','确定删除这条获客线索？').then(ok=>{if(!ok)return;const s=getLocal();s.leads=s.leads.filter(x=>x.id!==id);setLocal(s);pushLater();renderLeads();toast('已删除');});}
+function convertLead(id){const s=getLocal(),l=s.leads.find(x=>x.id===id);if(!l)return;
+  showConfirm('转为客户','把「'+l.brand+'」转入客户档案？').then(ok=>{if(!ok)return;
+    s.clients.unshift({id:uid('c'),name:l.brand,platform:l.site||'',country:'日本',contact:l.contact||'',status:'触达',level:'B · 成长客户',source:'Meta广告库',devStage:'初步接触',nextFollow:l.nextDate||'',owner:CU,note:l.note||'',orders:[],createdAt:nowStr()});
+    l.stage='已转化';l.updatedAt=nowStr();setLocal(s);pushLater();closeModal();renderLeads();renderClients();renderHome();addActivity('线索「'+l.brand+'」转为客户');toast('已转入客户档案');});}
+function openLeadView(id){const s=getLocal(),l=s.leads.find(x=>x.id===id);if(!l)return;
+  const sel=(arr,cur)=>arr.map(x=>'<option '+(cur===x?'selected':'')+'>'+x+'</option>').join('');
+  openSheet('线索 · '+l.brand,
+    '<div class="dv-kpi"><div><div class="dv-kpi-v">'+esc(l.stage)+'</div><div class="dv-kpi-l">阶段</div></div><div><div class="dv-kpi-v">'+(l.adsCount||'—')+'</div><div class="dv-kpi-l">在投广告</div></div><div><div class="dv-kpi-v">'+esc(l.material||'—')+'</div><div class="dv-kpi-l">素材</div></div></div>'+
+    '<div class="dv-sec"><div class="dv-sec-t">快速更新</div><div class="fgrid"><div class="frow"><label>阶段</label><select class="q-sel" data-qset="leads" data-qid="'+l.id+'" data-qf="stage">'+sel(LEAD_STAGES,l.stage)+'</select></div><div class="frow"><label>行动日期</label><input type="date" class="q-inp" data-qset="leads" data-qid="'+l.id+'" data-qf="nextDate" value="'+esc(l.nextDate||'')+'"/></div></div><div class="frow"><label>下一步行动</label><input class="q-inp" data-qset="leads" data-qid="'+l.id+'" data-qf="nextAction" value="'+esc(l.nextAction||'')+'"/></div></div>'+
+    '<div class="dv-sec"><div class="dv-sec-t">基本信息</div><div class="dv-row"><span>官网</span><b>'+(l.site?'<a href="'+esc(l.site)+'" target="_blank" style="color:var(--blue)">'+esc(l.site)+' ↗</a>':'—')+'</b></div><div class="dv-row"><span>品类</span><b>'+esc(l.category||'—')+'</b></div><div class="dv-row"><span>投放天数</span><b>'+esc(l.adsDays||'—')+'</b></div><div class="dv-row"><span>联系渠道</span><b>'+esc(l.contact||'—')+'</b></div></div>'+
+    (l.note?'<div class="dv-sec"><div class="dv-sec-t">切入点 / 备注</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.7">'+esc(l.note)+'</div></div>':'')+
+    '<div class="row-actions">'+(l.stage==='已转化'?'':'<button class="mini-btn p" onclick="convertLead(\''+l.id+'\')">转为客户</button>')+'<button class="mini-btn" onclick="openLeadForm(\''+l.id+'\')">✎ 完整编辑</button></div>');
+}
+
+/* ── 客户汇总卡 + 卡内快改 ── */
+function openClientView(id){const s=getLocal(),c=s.clients.find(x=>x.id===id);if(!c)return;
+  const orders=c.orders||[],tq=orders.reduce((a,o)=>a+Number(o.quote||0),0),tc=orders.reduce((a,o)=>a+Number(o.cost||0),0);
+  const paid=orders.filter(o=>o.payStatus==='结清').length,mg=tq>0?Math.round((tq-tc)/tq*100):0;
+  const sel=(arr,cur)=>arr.map(x=>'<option '+(cur===x?'selected':'')+'>'+x+'</option>').join('');
+  const nextDays=daysBetween(c.nextFollow);
+  openSheet('客户 · '+c.name,
+    '<div class="dv-head"><div><div style="font-size:17px;font-weight:750">'+esc(c.name)+'</div><div style="font-size:11.5px;color:var(--text-3);margin-top:4px">'+esc(c.platform||'')+(c.country?' · '+esc(c.country):'')+'</div></div><span class="badge '+(cmStatus(c.status))+'">'+esc(c.status||'—')+'</span></div>'+
+    '<div class="dv-kpi"><div><div class="dv-kpi-v">'+fmtMoney(tq)+'</div><div class="dv-kpi-l">累计报价</div></div><div><div class="dv-kpi-v">'+orders.length+'</div><div class="dv-kpi-l">订单 · 结清'+paid+'</div></div><div><div class="dv-kpi-v '+(mg>=s.settings.goalMargin?'m-ok':'m-low')+'">'+mg+'%</div><div class="dv-kpi-l">综合毛利</div></div></div>'+
+    '<div class="dv-sec"><div class="dv-sec-t">快速更新 <span style="font-size:10px;color:var(--text-3);font-weight:400">（改动即时保存）</span></div><div class="fgrid"><div class="frow"><label>状态</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="status">'+sel(CLIENT_STATUS,c.status||'触达')+'</select></div><div class="frow"><label>客户类别</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="level">'+sel(CLIENT_LEVELS,c.level||'B · 成长客户')+'</select></div></div><div class="fgrid"><div class="frow"><label>开发阶段</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="devStage">'+sel(DEV_STAGES,c.devStage||'初步接触')+'</select></div><div class="frow"><label>下次回访</label><input type="date" class="q-inp" data-qset="clients" data-qid="'+c.id+'" data-qf="nextFollow" value="'+esc(c.nextFollow||'')+'"/></div></div>'+(nextDays!==null&&nextDays<0?'<div style="font-size:11px;color:var(--red);margin-top:2px">⚠ 回访已逾期 '+Math.abs(nextDays)+' 天</div>':'')+'</div>'+
+    (orders.length?'<div class="dv-sec"><div class="dv-sec-t">订单明细</div>'+orders.map(o=>{const om=o.quote>0?Math.round((o.quote-o.cost)/o.quote*100):0;
+      return '<div class="dv-row"><span>'+esc(o.title)+'</span><b>'+fmtMoney(o.quote)+' <span class="'+(om>=s.settings.goalMargin?'m-ok':'m-low')+'" style="font-size:11px">'+om+'%</span></b></div>'+
+      '<div class="dv-row"><span style="color:var(--text-3)">分包 '+fmtMoney(o.cost)+' · 改稿 '+(o.rounds||0)+' 轮</span><span class="badge '+(o.payStatus==='结清'?'green':'gold')+'">'+esc(o.payStatus||'未结清')+'</span></div>';}).join('')+'</div>':'')+
+    '<div class="dv-sec"><div class="dv-sec-t">基本信息</div><div class="dv-row"><span>来源</span><b>'+esc(c.source||'—')+'</b></div><div class="dv-row"><span>负责人</span><b>'+esc(c.owner||'—')+'</b></div><div class="dv-row"><span>联系方式</span><b>'+esc(c.contact||'—')+'</b></div></div>'+
+    (c.note?'<div class="dv-sec"><div class="dv-sec-t">切入点 / 痛点</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.7">'+esc(c.note)+'</div></div>':'')+
+    '<div class="row-actions"><button class="mini-btn p" onclick="openAddOrder(\''+c.id+'\')">＋ 订单</button><button class="mini-btn" onclick="openEditClient(\''+c.id+'\')">✎ 完整编辑</button><button class="mini-btn d" onclick="delClient(\''+c.id+'\')">删除</button></div>');
+}
+function cmStatus(st){return {'触达':'gray','已回复':'blue','试单':'cyan','付费':'green','复购':'gold','流失':'red'}[st]||'gray';}
+
+/* 卡内快速更新：事件委托统一处理 */
+function initQuickSet(){
+  document.addEventListener('change',e=>{const t=e.target;
+    if(t.classList&&(t.classList.contains('q-sel')||t.classList.contains('q-inp'))&&t.dataset.qset){
+      quickSet(t.dataset.qset,t.dataset.qid,t.dataset.qf,t.value);
+    }});
+  document.addEventListener('blur',e=>{const t=e.target;
+    if(t.classList&&t.classList.contains('q-inp')&&t.dataset.qset&&t.tagName==='INPUT'&&t.type!=='date'){
+      if(t._qLast!==t.value){t._qLast=t.value;quickSet(t.dataset.qset,t.dataset.qid,t.dataset.qf,t.value);}
+    }},true);
+}
+function quickSet(set,id,field,val){const s=getLocal();let arr=null,name='';
+  if(set==='clients'){arr=s.clients;name=(arr.find(x=>x.id===id)||{}).name||'客户';}
+  else if(set==='leads'){arr=s.leads;name=(arr.find(x=>x.id===id)||{}).brand||'线索';}
+  if(!arr)return;const row=arr.find(x=>x.id===id);if(!row)return;
+  row[field]=val;row.updatedAt=nowStr();setLocal(s);pushLater();
+  addActivity('快改「'+name+'」'+field+' → '+val);
+  toast('已更新：'+field);
+  renderClients();renderLeads();renderHome();renderRisk();
+  // 重开汇总卡刷新数字
+  if(set==='clients'){setTimeout(()=>{if($('modal').classList.contains('show'))openClientView(id);},50);}
+}
+
+/* ── 风险清单 / 重点跟进 / 下一步行动 ── */
+function computeRisk(){const s=getLocal(),list=[];const today=new Date();today.setHours(0,0,0,0);
+  (s.clients||[]).forEach(c=>{
+    const d=daysBetween(c.nextFollow);
+    if(d!==null&&d<0)list.push({level:'高',type:'回访逾期',name:c.name,issue:'下次回访已逾期 '+Math.abs(d)+' 天',fix:'尽快联系并记录跟进',act:"openClientView('"+c.id+"')"});
+    if(d!==null&&d>=0&&d<=3)list.push({level:'中',type:'回访临近',name:c.name,issue:'回访在 '+d+' 天后',fix:'提前准备提案/样片',act:"openClientView('"+c.id+"')"});
+    (c.orders||[]).forEach(o=>{if(o.payStatus!=='结清'&&o.date){const dd=daysBetween(o.date);if(dd!==null&&dd<-15)list.push({level:'高',type:'回款逾期',name:c.name+' · '+o.title,issue:'订单已 '+Math.abs(dd)+' 天未结清',fix:'确认尾款节点并催收',act:"goPage('clients')"});}});
+    if(['试单','付费'].includes(c.status)&&!c.note)list.push({level:'低',type:'缺切入点',name:c.name,issue:'未记录痛点/切入点',fix:'补充客户背景，便于提案',act:"openClientView('"+c.id+"')"});
+  });
+  (s.leads||[]).forEach(l=>{const d=daysBetween(l.nextDate);
+    if(d!==null&&d<0)list.push({level:'中',type:'线索逾期',name:l.brand,issue:'下一步行动逾期 '+Math.abs(d)+' 天',fix:'推进或标记搁置',act:"openLeadView('"+l.id+"')"});
+    if(l.stage==='待筛选')list.push({level:'低',type:'待筛选',name:l.brand,issue:'线索尚未评估',fix:'按广告现状判断是否值得联系',act:"openLeadView('"+l.id+"')"});
+  });
+  const order={'高':0,'中':1,'低':2};list.sort((a,b)=>order[a.level]-order[b.level]);return list;
+}
+function renderRisk(){const el=$('riskList');if(!el)return;const list=computeRisk();
+  if(!list.length){el.innerHTML='<div class="empty" style="padding:20px"><span class="empty-ico">✓</span>暂无风险项，节奏良好</div>';return;}
+  el.innerHTML=list.slice(0,12).map(r=>'<div class="risk-row"><span class="badge '+(r.level==='高'?'red':r.level==='中'?'gold':'gray')+'">'+r.level+'</span><div style="flex:1"><div style="font-size:12.5px;font-weight:650">'+esc(r.type)+' · '+esc(r.name)+'</div><div style="font-size:11.5px;color:var(--text-3);margin-top:3px">'+esc(r.issue)+' → '+esc(r.fix)+'</div></div><button class="mini-btn" onclick="'+r.act+'">处理</button></div>').join('');
+  if($('riskCount'))$('riskCount').textContent=list.length;
+}
+function renderNextActions(){const el=$('nextActions');if(!el)return;const s=getLocal(),arr=[];
+  (s.clients||[]).forEach(c=>{if(c.nextFollow)arr.push({date:c.nextFollow,text:c.name+' · '+(c.nextAction||'回访跟进'),act:"openClientView('"+c.id+"')"});});
+  (s.leads||[]).forEach(l=>{if(l.nextDate&&l.stage!=='已转化')arr.push({date:l.nextDate,text:l.brand+' · '+(l.nextAction||'推进线索'),act:"openLeadView('"+l.id+"')"});});
+  (s.assignedTasks||[]).forEach(t=>{if(!t.done&&t.due)arr.push({date:t.due,text:t.title,act:"goPage('tasks')"});});
+  arr.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  if(!arr.length){el.innerHTML='<div class="empty" style="padding:20px">暂无待办行动</div>';return;}
+  el.innerHTML=arr.slice(0,10).map(x=>{const d=daysBetween(x.date);
+    return '<div class="feed-item" style="cursor:pointer" onclick="'+x.act+'"><span class="feed-dot" style="background:'+(d<0?'var(--red)':'var(--blue)')+'"></span><div class="feed-body"><div class="feed-text">'+esc(x.text)+'</div><div class="feed-time">'+esc(x.date)+(d<0?' · 逾期'+Math.abs(d)+'天':d===0?' · 今天':' · '+d+'天后')+'</div></div></div>';
+  }).join('');
+}
+function renderKeyClients(){const el=$('keyClients');if(!el)return;const s=getLocal();
+  const arr=(s.clients||[]).filter(c=>['试单','付费','复购'].includes(c.status)).slice(0,6);
+  if(!arr.length){el.innerHTML='<div class="empty" style="padding:20px">暂无重点客户</div>';return;}
+  el.innerHTML=arr.map(c=>{const tq=(c.orders||[]).reduce((a,o)=>a+Number(o.quote||0),0);
+    return '<div class="feed-item" style="cursor:pointer" onclick="openClientView(\''+c.id+'\')"><span class="feed-dot" style="background:'+(levelShort(c.level)==='A'?'var(--green)':'var(--blue)')+'"></span><div class="feed-body"><div class="feed-text">'+esc(c.name)+' <span class="badge '+cmStatus(c.status)+'" style="margin-left:5px">'+esc(c.status)+'</span></div><div class="feed-time">'+esc(levelShort(c.level))+' 类 · 累计 '+fmtMoney(tq)+'</div></div></div>';
+  }).join('');
+}
+
+/* ── 统计卡下钻 ── */
+function kpiDrill(type){const s=getLocal();
+  if(type==='all'){goPage('clients');return;}
+  if(type==='paid'){window._clientStatusFilter='付费';goPage('clients');toast('已筛选：付费客户');return;}
+  if(type==='risk'){goPage('compliance');return;}
+  if(type==='leads'){goPage('leads');return;}
+  if(type==='tasks'){goPage('tasks');return;}
+}
+function applyKpiFilter(){const f=window._clientStatusFilter;if(f&&$('clientSearch')){$('clientSearch').value='';}window._clientStatusFilter=null;}
+
+/* ── 导出 Excel / PDF ── */
+function exportClientsExcel(){const s=getLocal();
+  if(typeof XLSX==='undefined'){toast('Excel 组件未加载，请用打印导出 PDF');return;}
+  const head=['客户','平台/官网','国家','状态','类别','来源','开发阶段','负责人','下次回访','对接人','累计报价','综合毛利','切入点'];
+  const rows=(s.clients||[]).map(c=>{const tq=(c.orders||[]).reduce((a,o)=>a+Number(o.quote||0),0),tc=(c.orders||[]).reduce((a,o)=>a+Number(o.cost||0),0);const mg=tq>0?Math.round((tq-tc)/tq*100):0;
+    return [c.name,c.platform||'',c.country||'',c.status||'',c.level||'',c.source||'',c.devStage||'',c.owner||'',c.nextFollow||'',c.contact||'',tq,mg+'%',c.note||''];});
+  const ws=XLSX.utils.aoa_to_sheet([head,...rows]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'客户');
+  XLSX.writeFile(wb,'AIVISTA_客户_'+todayStr()+'.xlsx');toast('已导出 Excel');addActivity('导出客户 Excel');
+}
+function exportLeadsExcel(){const s=getLocal();
+  if(typeof XLSX==='undefined'){toast('Excel 组件未加载');return;}
+  const head=['品牌','官网','品类','在投广告','投放天数','素材类型','阶段','联系渠道','下一步行动','行动日期','切入点'];
+  const rows=(s.leads||[]).map(l=>[l.brand,l.site||'',l.category||'',l.adsCount||'',l.adsDays||'',l.material||'',l.stage||'',l.contact||'',l.nextAction||'',l.nextDate||'',l.note||'']);
+  const ws=XLSX.utils.aoa_to_sheet([head,...rows]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'获客线索');
+  XLSX.writeFile(wb,'AIVISTA_获客线索_'+todayStr()+'.xlsx');toast('已导出 Excel');
+}
+function printView(){const w=window.open('','_blank');if(!w){toast('请允许弹窗后重试');return;}
+  const css=Array.from(document.querySelectorAll('style')).map(s=>s.textContent).join('\n');
+  const clone=document.querySelector('.pg.on');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>AIVISTA 导出</title><style>'+css+'@media print{@page{size:A4 landscape;margin:10mm}.sidebar,.topbar,.fab,.row-actions,.mini-btn,.q-sel{display:none!important}.main{margin:0}.content{padding:0;max-width:none}.badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+(clone?clone.innerHTML:'')+'</body></html>');
+  w.document.close();setTimeout(()=>{w.focus();w.print();},400);
+}
+
+/* 初始化增强模块 */
+function initEnhanced(){initQuickSet();renderRisk();renderNextActions();renderKeyClients();renderLeads();}
 </script>
 </body>
 </html>
