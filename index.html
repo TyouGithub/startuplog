@@ -18,7 +18,7 @@
 <meta property="og:image" content="./icon512.png?v=004"/>
 <link rel="manifest" href="./manifest.json?v=004"/>
 <script>
-var VER = '20261218-005';
+var VER = '20261218-006';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -212,6 +212,8 @@ a{color:inherit;text-decoration:none}
 .dtable tbody tr:hover{background:var(--gray-50)}
 .dtable .mono{font-variant-numeric:tabular-nums;font-weight:600}
 .cell-strong{font-weight:650;color:var(--text)}
+.owner-cell{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px}
+.owner-av{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
 .cell-sub{font-size:11px;color:var(--text-3);margin-top:2px}
 
 /* activity feed */
@@ -716,6 +718,7 @@ a{color:inherit;text-decoration:none}
       <div class="fbar" id="clientFilter" style="margin-bottom:0;flex:1">
         <button class="fbtn on" data-f="all">全部</button><button class="fbtn" data-f="触达">触达</button><button class="fbtn" data-f="已回复">已回复</button><button class="fbtn" data-f="试单">试单</button><button class="fbtn" data-f="付费">付费</button><button class="fbtn" data-f="复购">复购</button><button class="fbtn" data-f="流失">流失</button>
       </div>
+      <select id="clientOwnerFilter" onchange="renderClients()" style="padding:8px 12px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;outline:none;background:#fff"></select>
       <input id="clientSearch" placeholder="搜索客户/联系人..." oninput="renderClients()" style="padding:8px 12px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;width:190px;outline:none;background:#fff"/>
     </div>
     <div id="clientList"></div>
@@ -1255,13 +1258,17 @@ function renderClients(){const s=getLocal();let cs=s.clients;
   if(clientFilterVal!=='all')cs=cs.filter(c=>c.status===clientFilterVal);if(window._clientStatusFilter)cs=cs.filter(c=>c.status===window._clientStatusFilter);
   const se=$('clientSearch');const q=se?se.value.trim().toLowerCase():'';
   if(q)cs=cs.filter(c=>(c.name||'').toLowerCase().includes(q)||(c.contact||'').toLowerCase().includes(q)||(c.platform||'').toLowerCase().includes(q));
+  const of=$('clientOwnerFilter');if(of){if(of.options.length<=1){of.innerHTML='<option value="">全部归属</option>'+Object.entries(s.users).map(function(x){return '<option value="'+esc(x[0])+'">'+esc(x[1].nick||x[1].name)+'</option>';}).join('')+'<option value="__none__">未分配</option>';of.value=window._ownerFilter||'';}
+    const ov=of.value;if(ov==='__none__')cs=cs.filter(c=>!c.owner);else if(ov)cs=cs.filter(c=>c.owner===ov);}
   if(!cs.length){$('clientList').innerHTML='<div class="panel"><div class="empty"><span class="empty-ico">◌</span>暂无客户'+(q?'匹配「'+esc(q)+'」':'')+'<br/>点右下角 ＋ 添加第一个客户</div></div>';return;}
   const cm={'触达':'gray','已回复':'blue','试单':'cyan','付费':'green','复购':'gold','流失':'red'};
-  let html='<div class="panel"><table class="dtable"><thead><tr><th>客户</th><th>状态</th><th>订单</th><th>累计报价</th><th>综合毛利</th><th style="text-align:right">操作</th></tr></thead><tbody>';
+  let html='<div class="panel"><table class="dtable"><thead><tr><th>客户</th><th>归属</th><th>状态</th><th>订单</th><th>累计报价</th><th>综合毛利</th><th style="text-align:right">操作</th></tr></thead><tbody>';
   cs.forEach(c=>{const orders=c.orders||[],paid=orders.filter(o=>o.payStatus==='结清').length;
     const tq=orders.reduce((a,o)=>a+Number(o.quote||0),0),tc=orders.reduce((a,o)=>a+Number(o.cost||0),0);
     const mg=tq>0?Math.round((tq-tc)/tq*100):0;
     html+='<tr><td><div class="cell-strong cust-lnk" style="cursor:pointer;color:var(--blue)" onclick="openClientView(\''+c.id+'\')">'+esc(c.name)+'</div><div class="cell-sub">'+esc(c.platform||'')+(c.country?' · '+esc(c.country):'')+(c.contact?' · '+esc(c.contact):'')+'</div>'+(c.note?'<div class="cell-sub">'+esc(c.note)+'</div>':'')+'</td>'+
+      (function(){const oi=ownerInfo(c),fi=founderInfo(c);
+        return '<td><div class="owner-cell" title="发现人：'+esc(fi)+'"><span class="owner-av" style="background:'+esc(oi.color)+'">'+esc(oi.av)+'</span><span>'+esc(oi.label)+'</span>'+(fi&&fi!==oi.label?'<div class="cell-sub" style="margin-top:2px">发现 '+esc(fi)+'</div>':'')+'</div></td>';})()+
       '<td><span class="badge '+(cm[c.status]||'gray')+'">'+esc(c.status)+'</span></td>'+
       '<td class="mono">'+orders.length+' <span style="color:var(--text-3);font-weight:400">/ 结清 '+paid+'</span></td>'+
       '<td class="mono">'+fmtMoney(tq)+'</td>'+
@@ -1269,7 +1276,7 @@ function renderClients(){const s=getLocal();let cs=s.clients;
       '<td style="text-align:right"><button class="mini-btn p" onclick="openAddOrder(\''+c.id+'\')">＋订单</button> <button class="mini-btn" onclick="openEditClient(\''+c.id+'\')">编辑</button> <button class="mini-btn d" onclick="delClient(\''+c.id+'\')">删除</button></td></tr>';
     if(orders.length){orders.forEach(o=>{const om=o.quote>0?Math.round((o.quote-o.cost)/o.quote*100):0;
       html+='<tr style="background:var(--gray-50)"><td style="padding-left:32px"><div style="font-size:12px;color:var(--text-2)">└ '+esc(o.title)+'</div>'+(o.feedback?'<div class="cell-sub">反馈：'+esc(o.feedback)+'</div>':'')+'</td>'+
-        '<td><span class="badge '+(o.payStatus==='结清'?'green':'gold')+'">'+esc(o.payStatus)+'</span></td>'+
+        '<td></td><td><span class="badge '+(o.payStatus==='结清'?'green':'gold')+'">'+esc(o.payStatus)+'</span></td>'+
         '<td class="mono">改稿 '+(o.rounds||0)+' 轮</td>'+
         '<td class="mono">'+fmtMoney(o.quote)+' <span style="color:var(--text-3)">/ '+fmtMoney(o.cost)+'</span></td>'+
         '<td class="mono '+(om>=s.settings.goalMargin?'margin-ok':'margin-low')+'">'+om+'%</td>'+
@@ -1483,6 +1490,19 @@ function setGaStatus(id,v){const s=getLocal();const g=s.gameAccounts.find(x=>x.i
 /* ═══ CRUD: CLIENTS & ORDERS ═══ */
 function openAddClient(){openClientForm();}
 function openEditClient(id){const c=getLocal().clients.find(x=>x.id===id);if(c)openClientForm(c);}
+// 归属人显示：owner 存 uid，兼容旧的字符串；founder 记录最初发现人
+function ownerInfo(c){const s=getLocal();const uid=c.owner||'';
+  const u=s.users[uid];
+  if(u)return{uid,label:u.nick||u.name,av:u.av||u.name.slice(-1),color:u.color||'#2563eb'};
+  if(uid)return{uid:'',label:uid,av:uid.slice(-1),color:'#9ca3af'};
+  return{uid:'',label:'未分配',av:'?',color:'#9ca3af'};}
+function founderInfo(c){const s=getLocal(),uid=c.founder||c.by||'';
+  const u=s.users[uid];return u?(u.nick||u.name):(uid||'—');}
+function memberOptions(cur,includeAll){const s=getLocal();
+  let h=includeAll?'<option value="">未分配</option>':'';
+  Object.entries(s.users).forEach(function(x){const id=x[0],u=x[1];
+    h+='<option value="'+esc(id)+'" '+(cur===id?'selected':'')+'>'+esc(u.nick||u.name)+'</option>';});
+  return h;}
 const CLIENT_STATUS=['触达','已回复','试单','付费','复购','流失'];
 const CLIENT_LEVELS=['A · 头部客户','B · 成长客户','C · 推动客户','D · 淘汰客户'];
 const CLIENT_SOURCES=['自我开发','展会','市场部线索','客户推荐','Meta广告库','其他'];
@@ -1493,10 +1513,12 @@ function openClientForm(c){const sel=(arr,cur)=>arr.map(s=>'<option '+(cur===s?'
     '<div class="fgrid"><div class="frow"><label>当前状态</label><select id="f-status">'+sel(CLIENT_STATUS,c&&c.status||'触达')+'</select></div><div class="frow"><label>客户类别</label><select id="f-level">'+sel(CLIENT_LEVELS,c&&c.level||'B · 成长客户')+'</select></div></div>'+
     '<div class="fgrid"><div class="frow"><label>客户来源</label><select id="f-source">'+sel(CLIENT_SOURCES,c&&c.source||'自我开发')+'</select></div><div class="frow"><label>开发阶段</label><select id="f-devstage">'+sel(DEV_STAGES,c&&c.devStage||'初步接触')+'</select></div></div>'+
     '<div class="frow"><label>联系方式</label><input id="f-contact" value="'+esc(c&&c.contact)+'" placeholder="邮箱 / 表单 / 联系人"/></div>'+
-    '<div class="fgrid"><div class="frow"><label>下次回访</label><input id="f-next" type="date" value="'+esc(c&&c.nextFollow||'')+'"/></div><div class="frow"><label>负责人</label><input id="f-owner" value="'+esc(c&&c.owner||'')+'"/></div></div>'+
+    '<div class="fgrid"><div class="frow"><label>下次回访</label><input id="f-next" type="date" value="'+esc(c&&c.nextFollow||'')+'"/></div><div class="frow"><label>归属人（谁在跟）</label><select id="f-owner">'+memberOptions(c&&c.owner||CU,true)+'</select></div></div>'+
+    (c?'<div class="frow"><label>发现人</label><input value="'+esc(founderInfo(c))+'" disabled style="background:var(--gray-50);color:var(--text-3)"/></div>':'')+
     '<div class="frow"><label>切入点 / 痛点</label><textarea id="f-note" placeholder="例：在投3条广告已跑2个月、素材以商品图为主，缺视频">'+esc(c&&c.note)+'</textarea></div><button class="btn btn-p" onclick="saveClient(\''+(c&&c.id||'')+'\')">保存</button>');}
-function saveClient(id){const name=$('f-name').value.trim();if(!name){toast('请填客户名称');return;}const s=getLocal(),data={name,platform:$('f-platform').value.trim(),country:$('f-country').value.trim(),contact:$('f-contact').value.trim(),status:$('f-status').value,level:$('f-level').value,source:$('f-source').value,devStage:$('f-devstage').value,nextFollow:$('f-next').value,owner:$('f-owner').value.trim(),note:$('f-note').value.trim(),by:CU,updatedAt:nowStr()};
-  if(id){Object.assign(s.clients.find(x=>x.id===id),data);}else{s.clients.unshift({id:uid('c'),...data,orders:[],createdAt:nowStr()});addActivity('新增客户「'+name+'」');}
+function saveClient(id){const name=$('f-name').value.trim();if(!name){toast('请填客户名称');return;}const s=getLocal(),owner=$('f-owner').value;
+  const data={name,platform:$('f-platform').value.trim(),country:$('f-country').value.trim(),contact:$('f-contact').value.trim(),status:$('f-status').value,level:$('f-level').value,source:$('f-source').value,devStage:$('f-devstage').value,nextFollow:$('f-next').value,owner:owner,note:$('f-note').value.trim(),updatedAt:nowStr()};
+  if(id){Object.assign(s.clients.find(x=>x.id===id),data);}else{s.clients.unshift({id:uid('c'),...data,founder:CU,by:CU,orders:[],createdAt:nowStr()});addActivity('新增客户「'+name+'」');}
   setLocal(s);pushLater();closeModal();renderClients();renderHome();toast('已保存');}
 function delClient(id){showConfirm('删除客户','删除后该客户及所有订单无法恢复。').then(ok=>{if(!ok)return;const s=getLocal();s.clients=s.clients.filter(x=>x.id!==id);setLocal(s);pushLater();renderClients();renderHome();toast('已删除');});}
 function openAddOrder(cid){const s=getLocal();if(!s.clients.length){toast('请先添加客户');return;}const client=cid||s.clients[0].id;const pay=['预付','中期','尾款','结清'];
@@ -1728,7 +1750,7 @@ function saveLead(id){const brand=$('l-name').value.trim();if(!brand){toast('请
 function delLead(id){showConfirm('删除线索','确定删除这条获客线索？').then(ok=>{if(!ok)return;const s=getLocal();s.leads=s.leads.filter(x=>x.id!==id);setLocal(s);pushLater();renderLeads();toast('已删除');});}
 function convertLead(id){const s=getLocal(),l=s.leads.find(x=>x.id===id);if(!l)return;
   showConfirm('转为客户','把「'+l.brand+'」转入客户档案？').then(ok=>{if(!ok)return;
-    s.clients.unshift({id:uid('c'),name:l.brand,platform:l.site||'',country:'日本',contact:l.contact||'',status:'触达',level:'B · 成长客户',source:'Meta广告库',devStage:'初步接触',nextFollow:l.nextDate||'',owner:CU,note:l.note||'',orders:[],createdAt:nowStr()});
+    s.clients.unshift({id:uid('c'),name:l.brand,platform:l.site||'',country:'日本',contact:l.contact||'',status:'触达',level:'B · 成长客户',source:'Meta广告库',devStage:'初步接触',nextFollow:l.nextDate||'',owner:CU,founder:l.by||CU,by:CU,note:l.note||'',orders:[],createdAt:nowStr()});
     l.stage='已转化';l.updatedAt=nowStr();setLocal(s);pushLater();closeModal();renderLeads();renderClients();renderHome();addActivity('线索「'+l.brand+'」转为客户');toast('已转入客户档案');});}
 function openLeadView(id){const s=getLocal(),l=s.leads.find(x=>x.id===id);if(!l)return;
   const sel=(arr,cur)=>arr.map(x=>'<option '+(cur===x?'selected':'')+'>'+x+'</option>').join('');
@@ -1749,11 +1771,11 @@ function openClientView(id){const s=getLocal(),c=s.clients.find(x=>x.id===id);if
   openSheet('客户 · '+c.name,
     '<div class="dv-head"><div><div style="font-size:17px;font-weight:750">'+esc(c.name)+'</div><div style="font-size:11.5px;color:var(--text-3);margin-top:4px">'+esc(c.platform||'')+(c.country?' · '+esc(c.country):'')+'</div></div><span class="badge '+(cmStatus(c.status))+'">'+esc(c.status||'—')+'</span></div>'+
     '<div class="dv-kpi"><div><div class="dv-kpi-v">'+fmtMoney(tq)+'</div><div class="dv-kpi-l">累计报价</div></div><div><div class="dv-kpi-v">'+orders.length+'</div><div class="dv-kpi-l">订单 · 结清'+paid+'</div></div><div><div class="dv-kpi-v '+(mg>=s.settings.goalMargin?'m-ok':'m-low')+'">'+mg+'%</div><div class="dv-kpi-l">综合毛利</div></div></div>'+
-    '<div class="dv-sec"><div class="dv-sec-t">快速更新 <span style="font-size:10px;color:var(--text-3);font-weight:400">（改动即时保存）</span></div><div class="fgrid"><div class="frow"><label>状态</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="status">'+sel(CLIENT_STATUS,c.status||'触达')+'</select></div><div class="frow"><label>客户类别</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="level">'+sel(CLIENT_LEVELS,c.level||'B · 成长客户')+'</select></div></div><div class="fgrid"><div class="frow"><label>开发阶段</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="devStage">'+sel(DEV_STAGES,c.devStage||'初步接触')+'</select></div><div class="frow"><label>下次回访</label><input type="date" class="q-inp" data-qset="clients" data-qid="'+c.id+'" data-qf="nextFollow" value="'+esc(c.nextFollow||'')+'"/></div></div>'+(nextDays!==null&&nextDays<0?'<div style="font-size:11px;color:var(--red);margin-top:2px">回访已逾期 '+Math.abs(nextDays)+' 天</div>':'')+'</div>'+
+    '<div class="dv-sec"><div class="dv-sec-t">快速更新 <span style="font-size:10px;color:var(--text-3);font-weight:400">（改动即时保存）</span></div><div class="fgrid"><div class="frow"><label>状态</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="status">'+sel(CLIENT_STATUS,c.status||'触达')+'</select></div><div class="frow"><label>客户类别</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="level">'+sel(CLIENT_LEVELS,c.level||'B · 成长客户')+'</select></div></div><div class="fgrid"><div class="frow"><label>开发阶段</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="devStage">'+sel(DEV_STAGES,c.devStage||'初步接触')+'</select></div><div class="frow"><label>下次回访</label><input type="date" class="q-inp" data-qset="clients" data-qid="'+c.id+'" data-qf="nextFollow" value="'+esc(c.nextFollow||'')+'"/></div></div><div class="frow"><label>归属人（全体可见，可转移）</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="owner">'+memberOptions(c.owner,true)+'</select></div>'+(nextDays!==null&&nextDays<0?'<div style="font-size:11px;color:var(--red);margin-top:2px">回访已逾期 '+Math.abs(nextDays)+' 天</div>':'')+'</div>'+
     (orders.length?'<div class="dv-sec"><div class="dv-sec-t">订单明细</div>'+orders.map(o=>{const om=o.quote>0?Math.round((o.quote-o.cost)/o.quote*100):0;
       return '<div class="dv-row"><span>'+esc(o.title)+'</span><b>'+fmtMoney(o.quote)+' <span class="'+(om>=s.settings.goalMargin?'m-ok':'m-low')+'" style="font-size:11px">'+om+'%</span></b></div>'+
       '<div class="dv-row"><span style="color:var(--text-3)">分包 '+fmtMoney(o.cost)+' · 改稿 '+(o.rounds||0)+' 轮</span><span class="badge '+(o.payStatus==='结清'?'green':'gold')+'">'+esc(o.payStatus||'未结清')+'</span></div>';}).join('')+'</div>':'')+
-    '<div class="dv-sec"><div class="dv-sec-t">基本信息</div><div class="dv-row"><span>来源</span><b>'+esc(c.source||'—')+'</b></div><div class="dv-row"><span>负责人</span><b>'+esc(c.owner||'—')+'</b></div><div class="dv-row"><span>联系方式</span><b>'+esc(c.contact||'—')+'</b></div></div>'+
+    '<div class="dv-sec"><div class="dv-sec-t">基本信息</div><div class="dv-row"><span>来源</span><b>'+esc(c.source||'—')+'</b></div><div class="dv-row"><span>发现人</span><b>'+esc(founderInfo(c))+'</b></div><div class="dv-row"><span>当前归属</span><b>'+esc(ownerInfo(c).label)+'</b></div><div class="dv-row"><span>联系方式</span><b>'+esc(c.contact||'—')+'</b></div></div>'+
     (c.note?'<div class="dv-sec"><div class="dv-sec-t">切入点 / 痛点</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.7">'+esc(c.note)+'</div></div>':'')+
     '<div class="row-actions"><button class="mini-btn p" onclick="openAddOrder(\''+c.id+'\')">＋ 订单</button><button class="mini-btn" onclick="openEditClient(\''+c.id+'\')">完整编辑</button><button class="mini-btn d" onclick="delClient(\''+c.id+'\')">删除</button></div>');
 }
@@ -1835,9 +1857,9 @@ function exportClientsExcel(){const s=getLocal();
   if(!(s.clients||[]).length){toast('暂无客户数据，无需导出');return;}
   loadXLSX(()=>doExportClients());}
 function doExportClients(){const s=getLocal();
-  const head=['客户','平台/官网','国家','状态','类别','来源','开发阶段','负责人','下次回访','对接人','累计报价','综合毛利','切入点'];
+  const head=['客户','平台/官网','国家','状态','类别','来源','开发阶段','归属人','发现人','下次回访','对接人','累计报价','综合毛利','切入点'];
   const rows=(s.clients||[]).map(c=>{const tq=(c.orders||[]).reduce((a,o)=>a+Number(o.quote||0),0),tc=(c.orders||[]).reduce((a,o)=>a+Number(o.cost||0),0);const mg=tq>0?Math.round((tq-tc)/tq*100):0;
-    return [c.name,c.platform||'',c.country||'',c.status||'',c.level||'',c.source||'',c.devStage||'',c.owner||'',c.nextFollow||'',c.contact||'',tq,mg+'%',c.note||''];});
+    return [c.name,c.platform||'',c.country||'',c.status||'',c.level||'',c.source||'',c.devStage||'',ownerInfo(c).label,founderInfo(c),c.nextFollow||'',c.contact||'',tq,mg+'%',c.note||''];});
   const ws=XLSX.utils.aoa_to_sheet([head,...rows]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'客户');
   XLSX.writeFile(wb,'AIVISTA_客户_'+todayStr()+'.xlsx');toast('已导出 Excel');addActivity('导出客户 Excel');
 }
