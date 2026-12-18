@@ -1,14 +1,14 @@
 {
   "brand": "AIVISTA",
   "tagline": "AI Video Production & Creative Solutions",
-  "updated": "2026-12-19 01:06",
+  "updated": "2026-12-19 01:15",
   "samples": [
     {
-      "title": "Sample 03",
-      "scene": "横屏 16:9 · 食品包装展示",
+      "title": "Sample 01",
+      "scene": "竖屏 9:16 · 品牌广告",
       "type": "AI生成",
-      "tool": "实拍 + AI",
-      "vimeoId": "1256535995",
+      "tool": "AI 视频",
+      "vimeoId": "1256539933",
       "note": ""
     },
     {
@@ -20,11 +20,11 @@
       "note": ""
     },
     {
-      "title": "Sample 01",
-      "scene": "竖屏 9:16 · 品牌广告",
+      "title": "Sample 03",
+      "scene": "横屏 16:9 · 食品包装展示",
       "type": "AI生成",
-      "tool": "AI 视频",
-      "vimeoId": "1256539933",
+      "tool": "实拍 + AI",
+      "vimeoId": "1256535995",
       "note": ""
     }
   ]
