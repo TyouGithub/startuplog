@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" href="./icon192.png?v=20261218-012"/>
-<link rel="icon" type="image/png" href="./icon192.png?v=20261218-012"/>
+<link rel="apple-touch-icon" href="./icon192.png?v=20261218-013"/>
+<link rel="icon" type="image/png" href="./icon192.png?v=20261218-013"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -24,9 +24,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261218-012"/>
+<link rel="manifest" href="./manifest.json?v=20261218-013"/>
 <script>
-var VER = '20261218-012';
+var VER = '20261218-013';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -757,7 +757,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261218-012" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261218-013" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA <span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -768,7 +768,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       <input class="finp" id="pwdIn" type="password" placeholder="输入密码" autocomplete="current-password" aria-label="密码" required/>
       <label class="lremember"><input type="checkbox" id="rememberMe" checked/> 记住登录（公用电脑请取消）</label>
       <button class="lbtn" type="submit">进入工作台</button>
-      <div class="lcloud"><button type="button" class="llink" onclick="openTokenDialog()">新设备？先连接云端</button></div>
+      <div class="lcloud"><button type="button" class="llink" onclick="openTokenDialog()">有令牌？粘贴后直接进入</button></div>
       <div class="lerr" id="lerr" role="alert" aria-live="polite"></div>
       <div class="lhint">仅限 AIVISTA 团队成员使用 · 30 分钟无操作自动锁定</div>
     </form>
@@ -781,7 +781,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261218-012" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261218-013" alt=""/></div>
       <div class="sb-brand-txt">AIVISTA <span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1092,6 +1092,22 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
         <button class="mini-btn" onclick="syncNow()">立即同步</button>
       </div>
     </div>
+    <div class="card" id="tokenAdminCard" style="padding:16px;margin-top:12px;display:none">
+      <div class="team-sec" style="margin-top:0">令牌管理 <span class="badge gold" style="font-size:9px">仅 CEO</span></div>
+      <div style="font-size:11.5px;color:var(--text-3);line-height:1.75;margin-bottom:10px">
+        作废后，那台设备<b>只能查看、不能写入</b>；要让令牌彻底失效，还得去 GitHub 把它删掉（记录里的「GitHub 管理」直达）。台账只存令牌的 SHA-256 与后 6 位，不存明文。
+      </div>
+      <div id="tokenAdminList"></div>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="frow"><label>登记令牌（粘贴发给成员的令牌）</label><input id="tk-reg" type="password" autocomplete="off" placeholder="github_pat_..."/></div>
+        <div class="frow"><label>归属成员</label><select id="tk-owner"></select></div>
+      </div>
+      <div class="frow"><label>备注（设备名，可空）</label><input id="tk-label" placeholder="例如：苏巧的 MacBook"/></div>
+      <div class="row-actions" style="gap:8px">
+        <button class="btn btn-o" style="width:auto;margin:0;padding:10px 18px" onclick="registerTokenFromUI()">登记令牌</button>
+        <a class="mini-btn" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">GitHub 管理 ↗</a>
+      </div>
+    </div>
   </div>
 
   <!-- SUB: 会议 -->
@@ -1229,23 +1245,46 @@ function openTokenDialog(){
    '<div class="frow"><label>GitHub 访问令牌（Fine-grained token）</label>'+
    '<input id="tk-in" type="password" autocomplete="off" placeholder="github_pat_..." value=""></div>'+
    '<div style="font-size:11.5px;color:var(--text-3);line-height:1.8;background:var(--gray-50);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0 14px">'+
-   '<b>怎么创建（约 1 分钟）</b><br>'+
-   '1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token<br>'+
-   '2. Repository access：Only select repositories → 勾选 <b>aivista-data</b>（要发布作品集再勾 <b>startuplog</b>）<br>'+
+   '<b>成员拿到令牌后</b>：粘贴到上面 → 点「保存并同步」→ 系统按令牌自动认出是谁，直接进工作台，<b>不用再输密码</b>。<br>'+
+   '<b>CEO 发令牌</b>：GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token<br>'+
+   '2. Repository access：Only select repositories → 勾 <b>aivista-data</b>（要发布作品集再勾 <b>startuplog</b>）<br>'+
    '3. Permissions → Repository permissions → <b>Contents: Read and write</b><br>'+
-   '4. 生成后复制令牌，粘贴到上面。有效期建议 90 天。</div>'+
+   '4. Expiration 选 <b>No expiration</b>（长期有效），生成后复制<br>'+
+   '5. 回到「个人资料 → 令牌管理」登记归属，之后可随时作废。</div>'+
    '<div class="row-actions" style="gap:8px">'+
    '<button class="btn btn-p" style="width:auto;margin:0;padding:10px 18px" onclick="saveTokenFromUI()">保存并同步</button>'+
    (has?'<button class="mini-btn d" onclick="clearTokenUI()">断开云端</button>':'')+
    '</div>'+
-   '<div style="font-size:11px;color:var(--hint);margin-top:12px">当前状态：'+(has?'已连接 · 令牌 '+getToken().slice(0,7)+'…':'未连接，数据只保存在本机')+'</div>');
+   '<div style="font-size:11px;color:var(--hint);margin-top:12px">当前状态：'+(has?'已连接 · 令牌 ••••'+tokenTail(getToken()):'未连接，数据只保存在本机')+'</div>');
 }
-function saveTokenFromUI(){
+async function saveTokenFromUI(){
   const v=($('tk-in')&&$('tk-in').value||'').trim();
   if(v.length<20){toast('令牌格式看起来不对');return;}
-  setToken(v);closeModal();
-  if(typeof CU!=='undefined'&&CU){toast('已连接云端，正在同步…');updateSyncUI();syncNow();}
-  else{toast('已连接云端，请继续登录');}
+  setToken(v);TOKEN_REVOKED=false;
+  if(typeof CU!=='undefined'&&CU){closeModal();toast('已连接云端，正在同步…');updateSyncUI();syncNow();return;}
+  // 未登录：先按令牌在台账里认人，认到就直接登录
+  toast('正在校验令牌…');
+  try{
+    const r=await ghFetch();
+    if(r&&r.value){
+      const h=await myTokenHash(),rec=findTokRec(r.value.tokens,h,tokenTail(v));
+      if(rec&&rec.status==='revoked'){
+        closeModal();TOKEN_REVOKED=true;updateSyncUI();
+        toast('这个令牌已被管理员作废，请联系 CEO 重新发一个');return;
+      }
+      const owner=rec&&rec.owner&&r.value.users&&r.value.users[rec.owner]?rec.owner:null;
+      if(owner){
+        mergeRemoteIntoLocal(r.value);
+        closeModal();
+        toast('已用令牌登录：'+(r.value.users[owner].nick||r.value.users[owner].name));
+        localStorage.setItem('av_remember','1');
+        enterApp(owner);
+        return;
+      }
+    }
+  }catch(e){console.warn('[AIVISTA] 令牌校验失败',e);}
+  closeModal();
+  toast('已连接云端，请继续登录');
 }
 function clearTokenUI(){
   showConfirm('断开云端','断开后数据只保存在本机，确定吗？').then(ok=>{
@@ -1258,13 +1297,46 @@ function updateSyncUI(){
   if(!tokenReady()){
     if(tip)tip.classList.toggle('show',!!CU);
     if(ic)ic.title='未连接云端 · 点击配置';
+  }else if(TOKEN_REVOKED){
+    if(tip){tip.classList.toggle('show',!!CU);tip.textContent='令牌已作废 · 只能查看';}
+    if(ic)ic.title='令牌已被管理员作废，只能查看';
   }else{
     if(tip)tip.classList.remove('show');
     if(ic)ic.title='已连接云端 · 点击立即同步';
   }
   const foot=$('cloudState');
-  if(foot){foot.textContent=tokenReady()?('已连接 · '+(localStorage.getItem(LAST_SYNC_AT)||'等待首次同步')):'未连接（本机保存）';}
+  if(foot){foot.textContent=!tokenReady()?'未连接（本机保存）':(TOKEN_REVOKED?'令牌已作废 · 只能查看':('已连接 · '+(localStorage.getItem(LAST_SYNC_AT)||'等待首次同步')));}
 }
+
+/* ═══ 令牌台账：CEO 统一登记 / 作废成员令牌 ═══
+   设计取舍（务必如实告知用户）：
+   - 台账存在 data.json 里，任何设备写入前都会先比对台账；
+     台账标记 revoked 时，应用层直接拒绝写入，并在顶栏提示。
+   - 这是「协作式吊销」：令牌本身仍在 GitHub 上有效，
+     真正让令牌失效必须去 GitHub 删掉。页面上给了一键入口。
+   - 台账只存令牌的 SHA-256 与后 6 位，不存明文。 */
+const TK_HASH_KEY='av_tk_hash';
+function tokenTail(t){return String(t||'').slice(-6);}
+async function sha256Hex(str){
+  if(!hasSubtle())return '';
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(str)));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function myTokenHash(){
+  const t=getToken();if(!t)return '';
+  try{const c=localStorage.getItem(TK_HASH_KEY);if(c){const o=JSON.parse(c);if(o&&o.t===tokenTail(t)&&o.h)return o.h;}}catch(e){}
+  const h=await sha256Hex(t);if(!h)return '';
+  try{localStorage.setItem(TK_HASH_KEY,JSON.stringify({t:tokenTail(t),h}));}catch(e){}
+  return h;
+}
+function tokenReg(d){const s=d||getLocal();if(!Array.isArray(s.tokens))s.tokens=[];return s.tokens;}
+/* 找台账条目：只认哈希；同时兼容“只存了尾号”的历史条目 */
+function findTokRec(list,hash,tail){
+  if(!Array.isArray(list))return null;
+  return list.find(x=>x&&((hash&&x.hash===hash)||(!x.hash&&tail&&x.tail===tail)))||null;
+}
+function tokOwnerName(owner){const u=getLocal().users[owner];return u?(u.nick||u.name):(owner||'—');}
+function fmtTokTime(ts){if(!ts)return '—';const d=new Date(Number(ts));if(isNaN(d))return '—';const p=n=>String(n).padStart(2,'0');return (d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
 
 /* ═══ 认证：PBKDF2 哈希 + 登录限流 ═══ */
 const PWD_ITER=150000, FAIL_KEY='av_login_fail';
@@ -1305,6 +1377,13 @@ const SYNC_KEY='av_data_v1', LAST_SYNC_AT='av_last_sync', SESSION_KEY='av_sessio
 const GH_SHA_KEY='av_gh_sha', SEEN_NOTIF_KEY='av_seen_notif';
 const OWNER='jiashuo';
 let CU=null,cdResolve=null,syncTimer=null,autoTimer=null,pollTimer=null,isOnline=navigator.onLine,isSyncing=false,pendingSync=false;
+let TOKEN_REVOKED=false;
+function deviceLabel(){
+  const ua=navigator.userAgent||'';
+  const os=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Mac OS X|Macintosh/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'设备';
+  const br=/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':/Firefox\//.test(ua)?'Firefox':'浏览器';
+  return os+' · '+br;
+}
 let _rtWs=null,_rtHb=null,_rtRef=0,_rtReconnTimer=null;
 let clientFilterVal='all',vendorFilterVal='all',gaFilterVal='all',teamLang='zh';
 
@@ -1346,7 +1425,7 @@ function defaultData(){return {
   },
   stage:1,clients:[],leads:[],vendors:[],samples:[],quotes:[],checklist:defaultChecklist(),
   roadmap:defaultRoadmap(),meetings:[],tasks:[],assignedTasks:[],memos:{},publicAccounts:defaultPubAccounts(),customModules:[],
-  activities:[],gameAccounts:[],incomeRecords:[],notifications:[],
+  activities:[],gameAccounts:[],incomeRecords:[],notifications:[],tokens:[],
   settings:{goalMargin:25,goalRounds:2,goalRepurchase:3}
 };}
 function getLocal(){try{
@@ -1355,7 +1434,7 @@ function getLocal(){try{
   ['jiashuo','suqiao','lingling'].forEach(k=>{if(!d.users[k]){d.users[k]=def.users[k];dirty=true;}else{['enName','nick','bio','av'].forEach(f=>{if(d.users[k][f]===undefined){d.users[k][f]=def.users[k][f];dirty=true;}});}});
   Object.keys(d.users||{}).forEach(k=>{const u=d.users[k];if(u&&u.pwdHash&&u.pwd){delete u.pwd;dirty=true;}});
   if(d.stage===undefined){d.stage=1;dirty=true;}
-  ['clients','leads','vendors','samples','quotes','tasks','assignedTasks','activities','gameAccounts','incomeRecords','publicAccounts','customModules','roadmap','meetings','notifications'].forEach(k=>{if(!Array.isArray(d[k])){d[k]=def[k]||[];dirty=true;}});
+  ['clients','leads','vendors','samples','quotes','tasks','assignedTasks','activities','gameAccounts','incomeRecords','publicAccounts','customModules','roadmap','meetings','notifications','tokens'].forEach(k=>{if(!Array.isArray(d[k])){d[k]=def[k]||[];dirty=true;}});
   // 一次性迁移：补入团队默认公用账号（仅当从未初始化过）
   if(!d._paSeeded){d.publicAccounts=(d.publicAccounts&&d.publicAccounts.length)?d.publicAccounts:def.publicAccounts;d._paSeeded=true;dirty=true;}
   if(!d.memos||typeof d.memos!=='object'){d.memos={};dirty=true;}
@@ -1374,6 +1453,7 @@ function setSyncBar(s){const b=$('syncBar');b.className='sync-bar'+(s?' '+s:'');
   else if(s==='error')$('syncIcon').title='同步失败，点击重试';
   else if(s==='ok')$('syncIcon').title='已同步到云端 · 点击刷新';
   else if(s==='syncing')$('syncIcon').title='同步中...';
+  else if(s==='revoked')$('syncIcon').title='令牌已作废 · 只能查看';
   else if(s==='local')$('syncIcon').title='未连接云端 · 点击配置';}
 
 // —— GitHub Contents API：读取云端 data.json ——
@@ -1411,7 +1491,7 @@ async function ghPut(value,sha){
    解决旧版「谁后写谁覆盖」导致的互相覆盖、改稿丢失问题
    ══════════════════════════════════════════════════════════════ */
 const BASE_KEY='av_base';
-const SYNC_COLLECTIONS=['clients','leads','vendors','samples','quotes','checklist','roadmap','meetings','tasks','assignedTasks','gameAccounts','incomeRecords','publicAccounts','customModules','notifications','activities'];
+const SYNC_COLLECTIONS=['clients','leads','vendors','samples','quotes','checklist','roadmap','meetings','tasks','assignedTasks','gameAccounts','incomeRecords','publicAccounts','customModules','notifications','activities','tokens'];
 function clone(o){try{return o==null?null:JSON.parse(JSON.stringify(o));}catch(e){return null;}}
 /* 只要成员已有密码哈希，就绝不保留明文 pwd（旧设备合并/推送时兜底清理） */
 function scrubPwd(d){
@@ -1513,6 +1593,37 @@ async function pushOnce(){
       value=base?mergeData(base,local,cur.value):adoptRemote(local,cur.value);
       if(!same(value,local))setLocal(value);
     }
+    // —— 令牌台账闸门：云端标记作废的令牌一律不允许写入 ——
+    const myHash=await myTokenHash(), myTail=tokenTail(getToken());
+    if(cur.value){
+      const rec=findTokRec(cur.value.tokens,myHash,myTail);
+      if(rec&&rec.status==='revoked'){TOKEN_REVOKED=true;return 'revoked';}
+      TOKEN_REVOKED=false;
+    }
+    // 台账登记：首次带令牌同步时自动登记；之后只刷新最后使用时间
+    const reg=tokenReg(value);
+    let mine=findTokRec(reg,myHash,myTail);
+    if(!mine&&myHash){
+      mine={id:'tk_'+Date.now().toString(36),hash:myHash,tail:myTail,owner:CU||OWNER,label:deviceLabel(),status:'active',createdAt:Date.now(),lastUsedAt:0,by:CU||OWNER};
+      reg.push(mine);
+    }
+    if(mine&&!mine.status)mine.status='active';
+    if(mine&&(!mine.lastUsedAt||Date.now()-Number(mine.lastUsedAt)>6*3600*1000)){mine.lastUsedAt=Date.now();}
+    if(!same(value,local))setLocal(value);
+    // 同一令牌被多台设备自动登记时，按哈希去重；作废状态优先
+    if(Array.isArray(value.tokens)){
+      const seen={},out=[];
+      value.tokens.forEach(t=>{
+        if(!t)return;
+        const k=t.hash||('id:'+t.id),p=seen[k];
+        if(!p){seen[k]=t;out.push(t);return;}
+        if(p.status==='revoked'||t.status==='revoked')p.status='revoked';
+        p.lastUsedAt=Math.max(Number(p.lastUsedAt||0),Number(t.lastUsedAt||0));
+        if(!p.label&&t.label)p.label=t.label;
+      });
+      value.tokens=out;
+    }
+    setLocal(value);   // 台账变更（新登记 / 刷新最后使用时间）需要落到本地，否则本机列表看不到
     const res=await ghPut(scrubPwd(value),cur.sha||null);
     if(res==='conflict')continue;
     if(res==='forbidden')return 'forbidden';
@@ -1526,6 +1637,7 @@ async function pushOnce(){
 function afterPush(r){
   if(r==='ok'){setSyncBar('ok');updateSyncUI();return true;}
   if(r==='noauth'){setSyncBar('local');updateSyncUI();return false;}
+  if(r==='revoked'){setSyncBar('revoked');updateSyncUI();toast('这台设备的令牌已被管理员作废，只能查看');return false;}
   if(r==='forbidden'){setSyncBar('error');toast('令牌没有写入权限，请重新配置');return false;}
   if(r==='conflict'){setSyncBar('error');pendingSync=true;toast('云端有冲突，稍后自动重试');return false;}
   setSyncBar('error');pendingSync=true;return false;
@@ -1551,8 +1663,17 @@ async function syncNow(){
   }catch(e){console.warn('[AIVISTA] syncNow',e);setSyncBar('error');}
   finally{isSyncing=false;}
 }
-async function pollCloud(){
-  if(!isOnline||isSyncing||document.hidden||!tokenReady())return;
+/* 登录后确保本机令牌在台账里有记录（没有就补一次推送自动登记） */
+async function ensureTokenRegistered(){
+  if(!tokenReady()||!CU)return;
+  const h=await myTokenHash();if(!h)return;
+  const tail=tokenTail(getToken());
+  if(findTokRec(tokenReg(getLocal()),h,tail))return;
+  const r=await ghFetch();
+  if(r&&r.value&&findTokRec(r.value.tokens,h,tail))return;
+  pushLater();
+}
+async function pollCloud(){  if(!isOnline||isSyncing||document.hidden||!tokenReady())return;
   const r=await ghFetch();
   if(!r||r==='noauth'||r==='timeout'||r==='error'||!r.value||!r.sha)return;
   if(r.sha===localStorage.getItem(GH_SHA_KEY))return;
@@ -1713,8 +1834,28 @@ let _loginPending=false;
 /* 登录：PBKDF2 校验 + 失败限流 + 自动升级旧明文密码 */
 async function login(){
   if(_loginPending)return;
-  let uid=findUid($('userIn').value);
   const pw=$('pwdIn').value;
+  // 空密码 + 空姓名 + 本机已有登记过的令牌 → 直接用令牌认人进入
+  if(!pw&&!$('userIn').value.trim()&&tokenReady()){
+    _loginPending=true;
+    try{
+      const r=await ghFetch();
+      if(r&&r.value){
+        const h=await myTokenHash(),rec=findTokRec(r.value.tokens,h,tokenTail(getToken()));
+        if(rec&&rec.status==='revoked'){TOKEN_REVOKED=true;$('lerr').textContent='本机令牌已被管理员作废，请联系 CEO';return;}
+        if(rec&&rec.owner&&r.value.users&&r.value.users[rec.owner]){
+          mergeRemoteIntoLocal(r.value);
+          localStorage.setItem(SESSION_KEY,rec.owner);localStorage.setItem('av_remember','1');
+          $('lerr').textContent='';
+          toast('已用本机令牌进入：'+(r.value.users[rec.owner].nick||r.value.users[rec.owner].name));
+          enterApp(rec.owner);return;
+        }
+      }
+    }catch(e){console.warn('[AIVISTA] 令牌登录失败',e);}
+    finally{_loginPending=false;}
+    $('lerr').textContent='请填姓名和密码，或先粘贴令牌';return;
+  }
+  let uid=findUid($('userIn').value);
   if(!uid){
     if(!tokenReady()){$('lerr').textContent='用户名不存在，或这台设备还没连接云端';return;}
     const b0=document.querySelector('.lbtn');if(b0){b0.disabled=true;b0.style.opacity='.7';}
@@ -1745,7 +1886,7 @@ async function login(){
     if(!ok){
       noteFail(uid);
       const noPwd=!user||(!user.pwd&&!user.pwdHash);
-      $('lerr').textContent=(noPwd&&!tokenReady())?'这台设备还没有密码，请点下方「新设备？先连接云端」':'密码错误，请重试';
+      $('lerr').textContent=(noPwd&&!tokenReady())?'这台设备还没连接，请点下方「有令牌？粘贴后直接进入」':'密码错误，请重试';
       $('pwdIn').value='';return;
     }
     noteSuccess(uid);
@@ -1785,6 +1926,7 @@ async function enterApp(uid){
   if(tokenReady()){
     // 静默合并云端共享数据（多人协作核心），失败不打断进入
     try{await pollCloud();}catch(e){console.warn('[AIVISTA] 首次拉取失败',e);}
+    ensureTokenRegistered().catch(()=>{});
   }else{
     setTimeout(()=>{if(CU)toast('提示：点击右上角同步图标，连接团队云端数据');},900);
   }
@@ -1986,6 +2128,81 @@ function renderOwnerSection(){const el=$('ownerSection');if(!el)return;
 function renderMemberList(){const s=getLocal(),el=$('memberList');if(!el)return;
   el.innerHTML=Object.entries(s.users).map(([id,u])=>'<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border2)"><div class="hdr-av" style="width:34px;height:34px">'+(u.av||u.name.slice(-1))+'</div><div style="flex:1"><div style="font-size:12px;font-weight:700">'+esc(u.name)+(id===OWNER?' <span class="badge gold">CEO</span>':'')+'</div><div style="font-size:10px;color:var(--hint)">'+esc(u.role)+' · '+esc(id)+'</div></div><button class="mini-btn" onclick="openEditPwd(\''+id+'\')">改密码</button>'+(id!==OWNER?'<button class="mini-btn d" onclick="delMember(\''+id+'\')">删</button>':'')+'</div>').join('');}
 
+/* ═══ 令牌管理（CEO） ═══ */
+function renderTokenAdmin(){
+  const card=$('tokenAdminCard');if(!card)return;
+  if(!isOwner()){card.style.display='none';return;}
+  card.style.display='';
+  const s=getLocal(),sel=$('tk-owner');
+  if(sel){
+    const cur=sel.value;
+    sel.innerHTML=Object.entries(s.users).map(([id,u])=>'<option value="'+esc(id)+'">'+esc(u.name)+'（'+esc(id)+'）</option>').join('');
+    if(cur)sel.value=cur;
+  }
+  const el=$('tokenAdminList');if(!el)return;
+  const list=tokenReg(s).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(!list.length){el.innerHTML='<div class="empty" style="padding:16px 0">还没有登记任何令牌<br/><span style="font-size:11px">成员第一次粘贴令牌同步后会自动出现在这里</span></div>';return;}
+  const myTail=tokenTail(getToken());
+  el.innerHTML=list.map(t=>{
+    const isMe=!!(t.tail&&t.tail===myTail&&tokenReady());
+    const rev=t.status==='revoked';
+    return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border2);flex-wrap:wrap">'+
+      '<div style="flex:1;min-width:170px">'+
+        '<div style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px">'+esc(tokOwnerName(t.owner))+
+          (isMe?'<span class="badge blue" style="font-size:9px">本机</span>':'')+
+          (rev?'<span class="badge red" style="font-size:9px">已作废</span>':'<span class="badge green" style="font-size:9px">可用</span>')+
+        '</div>'+
+        '<div style="font-size:10.5px;color:var(--hint);line-height:1.6">'+
+          '令牌 ••••'+esc(t.tail||'??????')+(t.label?' · '+esc(t.label):'')+'<br/>'+
+          '最后使用 '+fmtTokTime(t.lastUsedAt)+' · 登记 '+fmtTokTime(t.createdAt)+
+        '</div>'+
+      '</div>'+
+      '<div style="display:flex;gap:6px;align-items:center">'+
+        '<button class="mini-btn'+(rev?'':' d')+'" onclick="revokeToken(\''+esc(t.id)+'\','+(rev?'false':'true')+')">'+(rev?'恢复':'作废')+'</button>'+
+        '<button class="mini-btn" onclick="delTokenRec(\''+esc(t.id)+'\')">删记录</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+async function registerTokenFromUI(){
+  if(!isOwner()){toast('只有 CEO 能登记令牌');return;}
+  const v=($('tk-reg')&&$('tk-reg').value||'').trim();
+  if(v.length<20){toast('令牌格式看起来不对');return;}
+  const h=await sha256Hex(v);
+  if(!h){toast('当前浏览器不支持安全哈希，请用 Chrome / Safari 最新版');return;}
+  const owner=($('tk-owner')&&$('tk-owner').value)||CU;
+  const label=(($('tk-label')&&$('tk-label').value)||'').trim()||deviceLabel();
+  const s=getLocal();const reg=tokenReg(s);
+  const ex=findTokRec(reg,h,tokenTail(v));
+  if(ex){ex.owner=owner;ex.label=label;ex.status='active';ex.updatedAt=Date.now();ex.by=CU;}
+  else reg.push({id:'tk_'+Date.now().toString(36),hash:h,tail:tokenTail(v),owner,label,status:'active',createdAt:Date.now(),lastUsedAt:0,by:CU});
+  setLocal(s);pushLater();
+  if($('tk-reg'))$('tk-reg').value='';
+  if($('tk-label'))$('tk-label').value='';
+  renderTokenAdmin();toast('已登记 · 发给「'+tokOwnerName(owner)+'」的令牌可以用');
+}
+function revokeToken(id,revoke){
+  if(!isOwner())return;
+  const s=getLocal(),t=tokenReg(s).find(x=>x.id===id);if(!t)return;
+  showConfirm(revoke?'作废这个令牌？':'恢复这个令牌？',
+    (revoke?'「':'「')+tokOwnerName(t.owner)+'」那台设备将'+(revoke?'只能查看、不能写入':'恢复正常同步')+'。'+
+    (revoke?'<br/><span style="color:var(--hint);font-size:11px">要让令牌彻底失效，作废后请点「GitHub 管理」把它删掉。</span>':''))
+  .then(ok=>{
+    if(!ok)return;
+    t.status=revoke?'revoked':'active';t.updatedAt=Date.now();t.by=CU;
+    setLocal(s);pushLater();renderTokenAdmin();
+    toast(revoke?'已作废，该设备下次同步会被拦下':'已恢复');
+  });
+}
+function delTokenRec(id){
+  if(!isOwner())return;
+  const s=getLocal(),reg=tokenReg(s),i=reg.findIndex(x=>x.id===id);if(i<0)return;
+  showConfirm('删除这条记录？','删掉后这台设备会被当成新令牌重新自动登记，作废状态也会丢失。一般建议保留作废记录。').then(ok=>{
+    if(!ok)return;
+    reg.splice(i,1);setLocal(s);pushLater();renderTokenAdmin();toast('记录已删除');
+  });
+}
+
 function renderCustomModules(){const el=$('customModules');if(!el)return;const s=getLocal();
   const mine=s.customModules.filter(m=>m.shared||m.by===CU);
   el.innerHTML=mine.length?'<div class="team-sec">自定义模块</div>'+mine.map(m=>'<div class="coll-card"><div class="coll-hdr" onclick="toggleColl(\'cm-'+m.id+'\')"><div class="coll-title">'+esc(m.icon||'◆')+' '+esc(m.title)+(m.shared?' <span class="badge blue" style="font-size:9px">共享</span>':'')+'</div><div class="coll-actions"><span class="coll-arrow" id="cm-'+m.id+'-arrow">▼</span></div></div><div class="coll-body" id="cm-'+m.id+'-body"><div style="font-size:12px;color:var(--sub);line-height:1.7;white-space:pre-wrap">'+esc(m.content||'')+'</div>'+(m.url?'<div style="margin-top:8px"><a href="'+safeUrl(m.url)+'" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;font-size:12px">打开链接 ↗</a></div>':'')+'<div class="row-actions"><button class="mini-btn" onclick="openEditCustom(\''+m.id+'\')">编辑</button>'+(m.by===CU?'<button class="mini-btn d" onclick="delCustom(\''+m.id+'\')">删除</button>':'')+'</div></div></div>').join(''):'';
@@ -1995,6 +2212,7 @@ function renderCustomModules(){const el=$('customModules');if(!el)return;const s
 function renderProfileEdit(){const u=getLocal().users[CU];
   $('editAv').textContent=u.av||u.name.slice(-1);$('editEnPre').textContent=u.enName||'';$('editCnPre').innerHTML='<em>'+esc(u.name)+'</em>';$('editRolePre').textContent='◆ '+(u.role||'');
   $('ed-cn').value=u.name||'';$('ed-en').value=u.enName||'';$('ed-nick').value=u.nick||'';$('ed-role').value=u.role||'';$('ed-bio').value=u.bio||'';$('ed-av').value=u.av||'';
+  renderTokenAdmin();updateSyncUI();
 }
 function saveProfile(){const s=getLocal(),u=s.users[CU];
   u.name=$('ed-cn').value.trim()||u.name;u.enName=$('ed-en').value.trim();u.nick=$('ed-nick').value.trim()||u.name;u.role=$('ed-role').value.trim();u.bio=$('ed-bio').value.trim();u.av=$('ed-av').value.trim()||u.name.slice(-1);
