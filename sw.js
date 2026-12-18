@@ -1,10 +1,10 @@
 // ── AIVISTA Workbench Service Worker ──
 // 每次发版同步更新 CACHE_VERSION（与 index.html 的 VER 一致）
-const CACHE_VERSION = '20261218-015';
+const CACHE_VERSION = '20261218-016';
 const CACHE_NAME = `aivista-${CACHE_VERSION}`;
 
 // 核心资源：离线也能打开工作台
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon192.png', './icon512.png'];
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon32.png', './icon180.png', './icon192.png', './icon512.png', './logo.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
