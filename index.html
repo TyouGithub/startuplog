@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" href="./icon192.png?v=20261218-014"/>
-<link rel="icon" type="image/png" href="./icon192.png?v=20261218-014"/>
+<link rel="apple-touch-icon" href="./icon192.png?v=20261218-015"/>
+<link rel="icon" type="image/png" href="./icon192.png?v=20261218-015"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -24,9 +24,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261218-014"/>
+<link rel="manifest" href="./manifest.json?v=20261218-015"/>
 <script>
-var VER = '20261218-014';
+var VER = '20261218-015';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -757,7 +757,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261218-014" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261218-015" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA <span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -781,7 +781,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261218-014" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261218-015" alt=""/></div>
       <div class="sb-brand-txt">AIVISTA <span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1420,7 +1420,6 @@ function defaultPubAccounts(){return [
 function defaultData(){return {
   users:{
     jiashuo:{name:'张佳硕',enName:'Jasper Zhang',nick:'佳硕',role:'创始人 · CEO',bio:'Connecting AI creativity with global business.',av:'硕',isOwner:true,color:'#1a1f2e'},
-    suqiao:{name:'苏巧',enName:'Su Qiao',nick:'苏巧',role:'联合创始人',bio:'让每一个好创意被看见。',av:'巧',color:'#141820'},
     lingling:{name:'张灵灵',enName:'Lingling Zhang',nick:'灵灵',role:'联合创始人',bio:'专注交付与品质。',av:'灵',color:'#1a1f2e'}
   },
   stage:1,clients:[],leads:[],vendors:[],samples:[],quotes:[],checklist:defaultChecklist(),
@@ -1431,7 +1430,8 @@ function defaultData(){return {
 function getLocal(){try{
   const raw=localStorage.getItem(SYNC_KEY);const d=raw?JSON.parse(raw):defaultData();const def=defaultData();let dirty=false;
   if(!d.users){d.users=def.users;dirty=true;}
-  ['jiashuo','suqiao','lingling'].forEach(k=>{if(!d.users[k]){d.users[k]=def.users[k];dirty=true;}else{['enName','nick','bio','av'].forEach(f=>{if(d.users[k][f]===undefined){d.users[k][f]=def.users[k][f];dirty=true;}});}});
+  const _tomb=isPlainObj(d._deletedUsers)?d._deletedUsers:{};
+  Object.keys(def.users).forEach(k=>{if(_tomb[k])return;if(!d.users[k]){d.users[k]=def.users[k];dirty=true;}else{['enName','nick','bio','av'].forEach(f=>{if(d.users[k][f]===undefined){d.users[k][f]=def.users[k][f];dirty=true;}});}});
   Object.keys(d.users||{}).forEach(k=>{const u=d.users[k];if(u&&u.pwdHash&&u.pwd){delete u.pwd;dirty=true;}});
   if(d.stage===undefined){d.stage=1;dirty=true;}
   ['clients','leads','vendors','samples','quotes','tasks','assignedTasks','activities','gameAccounts','incomeRecords','publicAccounts','customModules','roadmap','meetings','notifications','tokens'].forEach(k=>{if(!Array.isArray(d[k])){d[k]=def[k]||[];dirty=true;}});
@@ -1442,7 +1442,7 @@ function getLocal(){try{
   if(!d._chk13){var oldChecked={};(d.checklist||[]).forEach(function(c){if(c.done)oldChecked[c.title]=1;});d.checklist=def.checklist.map(function(c){return Object.assign({},c,{done:!!oldChecked[c.title]});});d._chk13=true;dirty=true;}
   if(!d.settings){d.settings=def.settings;dirty=true;}
   if(dirty)localStorage.setItem(SYNC_KEY,JSON.stringify(d));
-  return d;
+  return applyTombstones(d);
 }catch(e){return defaultData();}}
 function setLocal(d){localStorage.setItem(SYNC_KEY,JSON.stringify(d));}
 function save(){pushLater();}
@@ -1502,6 +1502,19 @@ function scrubPwd(d){
   });
   return d;
 }
+/* 成员删除墓碑：删除要能跨设备生效，否则三方并集会把人「复活」 */
+function applyTombstones(d){
+  if(!d)return d;
+  const tomb=isPlainObj(d._deletedUsers)?d._deletedUsers:null;
+  if(!tomb)return d;
+  Object.keys(tomb).forEach(id=>{
+    if(d.users&&d.users[id])delete d.users[id];
+    (Array.isArray(d.tokens)?d.tokens:[]).forEach(t=>{
+      if(t&&t.owner===id&&t.status!=='revoked'){t.status='revoked';t.updatedAt=tomb[id]||t.updatedAt||Date.now();}
+    });
+  });
+  return d;
+}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
 function idxOf(arr){const m={};(Array.isArray(arr)?arr:[]).forEach(x=>{if(x&&x.id!=null)m[x.id]=x;});return m;}
 function isPlainObj(v){return !!v&&typeof v==='object'&&!Array.isArray(v);}
@@ -1558,7 +1571,7 @@ function mergeData(base,local,remote){
     });
   }
   merged.activities=mergeActivity(local&&local.activities,remote&&remote.activities);
-  return scrubPwd(merged);
+  return applyTombstones(scrubPwd(merged));
 }
 function readBase(){try{const raw=localStorage.getItem(BASE_KEY);return raw?JSON.parse(raw):null;}catch(e){return null;}}
 function saveBase(d){try{localStorage.setItem(BASE_KEY,JSON.stringify(d));}catch(e){}}
@@ -1573,7 +1586,7 @@ function adoptRemote(local,remote){
   });
   out.activities=mergeActivity(local&&local.activities,out.activities);
   if(local&&local.users)out.users=mergeObject({},local.users,out.users||{});
-  return scrubPwd(out);
+  return applyTombstones(scrubPwd(out));
 }
 function mergeRemoteIntoLocal(remote){
   const local=getLocal(),base=readBase();
@@ -2519,7 +2532,14 @@ function delCustom(id){showConfirm('删除模块','确定删除？').then(ok=>{i
 function openAddMember(){if(!isOwner())return;openSheet('添加成员','<div class="frow"><label>用户名（英文/拼音）*</label><input id="m-uid"/></div><div class="fgrid"><div class="frow"><label>姓名 *</label><input id="m-name"/></div><div class="frow"><label>英文名</label><input id="m-en"/></div></div><div class="frow"><label>角色</label><input id="m-role" value="联合创始人"/></div><div class="frow"><label>初始密码 *（≥ 8 位）</label><input id="m-pwd" type="text" value="" placeholder="设置一个至少 8 位的初始密码"/></div><button class="btn btn-p" onclick="saveMember()">添加</button>');}
 function saveMember(){const id=$('m-uid').value.trim().toLowerCase(),name=$('m-name').value.trim(),pwd=$('m-pwd').value;if(!id||!name||!pwd){toast('请填完整');return;}const s=getLocal();if(s.users[id]){toast('用户名已存在');return;}
   s.users[id]={name,enName:$('m-en').value.trim()||name,nick:name,role:$('m-role').value.trim()||'成员',bio:'',av:name.slice(-1),pwd,color:'#1a1f2e'};setLocal(s);pushLater();closeModal();renderMemberList();toast('成员已添加');}
-function delMember(id){if(id===OWNER||!isOwner())return;showConfirm('删除成员','确定移除该成员？').then(ok=>{if(!ok)return;const s=getLocal();delete s.users[id];setLocal(s);pushLater();renderMemberList();toast('已移除');});}
+function delMember(id){if(id===OWNER||!isOwner())return;
+  const nm=(getLocal().users[id]||{}).name||id;
+  showConfirm('删除成员','确定移除「'+nm+'」？该成员名下已发出的令牌会同步作废，那台设备只能查看。').then(ok=>{
+    if(!ok)return;const s=getLocal();
+    s._deletedUsers=s._deletedUsers||{};s._deletedUsers[id]=Date.now();
+    delete s.users[id];
+    (Array.isArray(s.tokens)?s.tokens:[]).forEach(t=>{if(t&&t.owner===id){t.status='revoked';t.updatedAt=Date.now();t.by=OWNER;}});
+    applyTombstones(s);setLocal(s);pushLater();renderMemberList();toast('已删除成员「'+nm+'」，其令牌已作废');});}
 function openEditPwd(id){if(!isOwner())return;const u=getLocal().users[id];openSheet('修改 '+u.name+' 的密码','<div class="frow"><label>新密码（6位以上）*</label><input id="ep-pwd" type="password"/></div><button class="btn btn-p" onclick="saveOtherPwd(\''+id+'\')">更新</button>');}
 function saveOtherPwd(id){const p=$('ep-pwd').value;if(p.length<6){toast('至少6位');return;}const s=getLocal();s.users[id].pwd=p;setLocal(s);pushLater();closeModal();toast('密码已更新');}
 
