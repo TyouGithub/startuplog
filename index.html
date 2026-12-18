@@ -747,6 +747,9 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
 #sampleList .row-actions,#quoteList .row-actions{margin-top:auto;padding-top:12px}
 #sampleList .empty,#quoteList .empty{grid-column:1/-1}
 @media(max-width:560px){#sampleList,#quoteList{grid-template-columns:1fr}}
+.lcloud{text-align:center;margin-top:12px}
+.llink{background:none;border:none;padding:2px 4px;color:var(--blue);font-size:12px;font-family:inherit;cursor:pointer}
+.llink:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -768,6 +771,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       <input class="finp" id="pwdIn" type="password" placeholder="输入密码" autocomplete="current-password" aria-label="密码" required/>
       <label class="lremember"><input type="checkbox" id="rememberMe" checked/> 记住登录（公用电脑请取消）</label>
       <button class="lbtn" type="submit">进入工作台</button>
+      <div class="lcloud"><button type="button" class="llink" onclick="openTokenDialog()">新设备？先连接云端</button></div>
       <div class="lerr" id="lerr" role="alert" aria-live="polite"></div>
       <div class="lhint">仅限 AIVISTA 团队成员使用 · 30 分钟无操作自动锁定</div>
     </form>
@@ -1242,7 +1246,9 @@ function openTokenDialog(){
 function saveTokenFromUI(){
   const v=($('tk-in')&&$('tk-in').value||'').trim();
   if(v.length<20){toast('令牌格式看起来不对');return;}
-  setToken(v);closeModal();toast('已连接云端，正在同步…');updateSyncUI();syncNow();
+  setToken(v);closeModal();
+  if(typeof CU!=='undefined'&&CU){toast('已连接云端，正在同步…');updateSyncUI();syncNow();}
+  else{toast('已连接云端，请继续登录');}
 }
 function clearTokenUI(){
   showConfirm('断开云端','断开后数据只保存在本机，确定吗？').then(ok=>{
@@ -1337,9 +1343,9 @@ function defaultPubAccounts(){return [
 ];}
 function defaultData(){return {
   users:{
-    jiashuo:{name:'张佳硕',enName:'Jasper Zhang',nick:'佳硕',role:'创始人 · CEO',bio:'Connecting AI creativity with global business.',av:'硕',pwd:'123456',isOwner:true,color:'#1a1f2e'},
-    suqiao:{name:'苏巧',enName:'Su Qiao',nick:'苏巧',role:'联合创始人',bio:'让每一个好创意被看见。',av:'巧',pwd:'123456',color:'#141820'},
-    lingling:{name:'张灵灵',enName:'Lingling Zhang',nick:'灵灵',role:'联合创始人',bio:'专注交付与品质。',av:'灵',pwd:'123456',color:'#1a1f2e'}
+    jiashuo:{name:'张佳硕',enName:'Jasper Zhang',nick:'佳硕',role:'创始人 · CEO',bio:'Connecting AI creativity with global business.',av:'硕',isOwner:true,color:'#1a1f2e'},
+    suqiao:{name:'苏巧',enName:'Su Qiao',nick:'苏巧',role:'联合创始人',bio:'让每一个好创意被看见。',av:'巧',color:'#141820'},
+    lingling:{name:'张灵灵',enName:'Lingling Zhang',nick:'灵灵',role:'联合创始人',bio:'专注交付与品质。',av:'灵',color:'#1a1f2e'}
   },
   stage:1,clients:[],leads:[],vendors:[],samples:[],quotes:[],checklist:defaultChecklist(),
   roadmap:defaultRoadmap(),meetings:[],tasks:[],assignedTasks:[],memos:{},publicAccounts:defaultPubAccounts(),customModules:[],
@@ -1688,13 +1694,31 @@ const PAGE_TITLES={home:'工作台首页',clients:'客户 · 订单',vendors:'�
 
 /* ═══ LOGIN / PERM ═══ */
 function isOwner(){return CU===OWNER;}
-function findUid(input){const s=getLocal(),k=input.trim().toLowerCase().replace(/\s/g,'');if(s.users[k])return k;for(const id in s.users){const u=s.users[id];if((u.name||'').replace(/\s/g,'')===k||(u.enName||'').replace(/\s/g,'').toLowerCase()===k||(u.nick||'').replace(/\s/g,'')===k)return id;}return null;}
+function findUidIn(users,input){
+  const u0=users||{},k=String(input||'').trim().toLowerCase().replace(/\s/g,'');
+  if(!k)return null;if(u0[k])return k;
+  for(const id in u0){const u=u0[id]||{};
+    if(String(u.name||'').replace(/\s/g,'').toLowerCase()===k||String(u.enName||'').replace(/\s/g,'').toLowerCase()===k||String(u.nick||'').replace(/\s/g,'').toLowerCase()===k)return id;}
+  return null;
+}
+function findUid(input){return findUidIn(getLocal().users,input);}
 let _loginPending=false;
 /* 登录：PBKDF2 校验 + 失败限流 + 自动升级旧明文密码 */
 async function login(){
   if(_loginPending)return;
-  const uid=findUid($('userIn').value),pw=$('pwdIn').value;
-  if(!uid){$('lerr').textContent='用户名不存在';return;}
+  let uid=findUid($('userIn').value);
+  const pw=$('pwdIn').value;
+  if(!uid){
+    if(!tokenReady()){$('lerr').textContent='用户名不存在，或这台设备还没连接云端';return;}
+    const b0=document.querySelector('.lbtn');if(b0){b0.disabled=true;b0.style.opacity='.7';}
+    try{
+      const r=await ghFetch();
+      if(r&&r.value&&r.value.users){const key=findUidIn(r.value.users,$('userIn').value);
+        if(key){mergeRemoteIntoLocal(r.value);uid=key;}}
+    }catch(e){console.warn('[AIVISTA] 新设备校验失败',e);}
+    finally{if(b0){b0.disabled=false;b0.style.opacity='1';}}
+    if(!uid){$('lerr').textContent='用户名不存在，或这台设备还没连接云端';return;}
+  }
   const wait=lockSeconds(uid);
   if(wait){$('lerr').textContent='尝试次数过多，请 '+wait+' 秒后再试';return;}
   const btn=document.querySelector('.lbtn');
@@ -1711,7 +1735,12 @@ async function login(){
         ok=true;mergeRemoteIntoLocal(r.value);store=getLocal();user=store.users[uid];
       }
     }
-    if(!ok){noteFail(uid);$('lerr').textContent='密码错误，请重试';$('pwdIn').value='';return;}
+    if(!ok){
+      noteFail(uid);
+      const noPwd=!user||(!user.pwd&&!user.pwdHash);
+      $('lerr').textContent=(noPwd&&!tokenReady())?'这台设备还没有密码，请点下方「新设备？先连接云端」':'密码错误，请重试';
+      $('pwdIn').value='';return;
+    }
     noteSuccess(uid);
     // 旧明文密码：登录成功后立刻升级为 PBKDF2 哈希
     if(!user.pwdHash&&hasSubtle()){
@@ -2263,7 +2292,7 @@ function saveCustom(id){const title=$('cu-title').value.trim();if(!title){toast(
 function delCustom(id){showConfirm('删除模块','确定删除？').then(ok=>{if(!ok)return;const s=getLocal();s.customModules=s.customModules.filter(x=>x.id!==id);setLocal(s);pushLater();renderCustomModules();});}
 
 /* ═══ CRUD: MEMBERS ═══ */
-function openAddMember(){if(!isOwner())return;openSheet('添加成员','<div class="frow"><label>用户名（英文/拼音）*</label><input id="m-uid"/></div><div class="fgrid"><div class="frow"><label>姓名 *</label><input id="m-name"/></div><div class="frow"><label>英文名</label><input id="m-en"/></div></div><div class="frow"><label>角色</label><input id="m-role" value="联合创始人"/></div><div class="frow"><label>初始密码 *</label><input id="m-pwd" value="123456"/></div><button class="btn btn-p" onclick="saveMember()">添加</button>');}
+function openAddMember(){if(!isOwner())return;openSheet('添加成员','<div class="frow"><label>用户名（英文/拼音）*</label><input id="m-uid"/></div><div class="fgrid"><div class="frow"><label>姓名 *</label><input id="m-name"/></div><div class="frow"><label>英文名</label><input id="m-en"/></div></div><div class="frow"><label>角色</label><input id="m-role" value="联合创始人"/></div><div class="frow"><label>初始密码 *（≥ 8 位）</label><input id="m-pwd" type="text" value="" placeholder="设置一个至少 8 位的初始密码"/></div><button class="btn btn-p" onclick="saveMember()">添加</button>');}
 function saveMember(){const id=$('m-uid').value.trim().toLowerCase(),name=$('m-name').value.trim(),pwd=$('m-pwd').value;if(!id||!name||!pwd){toast('请填完整');return;}const s=getLocal();if(s.users[id]){toast('用户名已存在');return;}
   s.users[id]={name,enName:$('m-en').value.trim()||name,nick:name,role:$('m-role').value.trim()||'成员',bio:'',av:name.slice(-1),pwd,color:'#1a1f2e'};setLocal(s);pushLater();closeModal();renderMemberList();toast('成员已添加');}
 function delMember(id){if(id===OWNER||!isOwner())return;showConfirm('删除成员','确定移除该成员？').then(ok=>{if(!ok)return;const s=getLocal();delete s.users[id];setLocal(s);pushLater();renderMemberList();toast('已移除');});}
