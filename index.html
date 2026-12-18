@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-021"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-021"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-021"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-022"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-022"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-022"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261218-021"/>
+<link rel="manifest" href="./manifest.json?v=20261218-022"/>
 <script>
-var VER = '20261218-021';
+var VER = '20261218-022';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -759,7 +759,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261218-021" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261218-022" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -783,7 +783,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261218-021" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261218-022" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1343,16 +1343,85 @@ function fmtTokTime(ts){if(!ts)return '—';const d=new Date(Number(ts));if(isNa
 /* ═══ 认证：PBKDF2 哈希 + 登录限流 ═══ */
 const PWD_ITER=150000, FAIL_KEY='av_login_fail';
 function hasSubtle(){return !!(window.crypto&&window.crypto.subtle&&window.crypto.subtle.importKey);}
+/* ── 纯 JS PBKDF2-SHA256 兜底：部分手机浏览器（旧版 iOS/微信内核）没有 WebCrypto.pbkdf2 ── */
+function _rotr(x,n){return ((x>>>n)|(x<<(32-n)))>>>0;}
+const _SK=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function _sha256(data){
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=data.length,bitLen=l*8,total=(((l+9)+63)>>6)<<6;
+  const buf=new Uint8Array(total);buf.set(data);buf[l]=0x80;
+  const dv=new DataView(buf.buffer);
+  dv.setUint32(total-4,bitLen>>>0);dv.setUint32(total-8,Math.floor(bitLen/4294967296)>>>0);
+  const w=new Uint32Array(64);
+  for(let off=0;off<total;off+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getUint32(off+i*4);
+    for(let i=16;i<64;i++){
+      const x=w[i-15],y=w[i-2];
+      const s0=(_rotr(x,7)^_rotr(x,18)^(x>>>3))>>>0;
+      const s1=(_rotr(y,17)^_rotr(y,19)^(y>>>10))>>>0;
+      w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+    }
+    let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let i=0;i<64;i++){
+      const S1=(_rotr(e,6)^_rotr(e,11)^_rotr(e,25))>>>0;
+      const t1=(h+S1+((e&f)^((~e)&g))+_SK[i]+w[i])>>>0;
+      const S0=(_rotr(a,2)^_rotr(a,13)^_rotr(a,22))>>>0;
+      const t2=(S0+((a&b)^(a&c)^(b&c)))>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;
+    H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+  }
+  const out=new Uint8Array(32),odv=new DataView(out.buffer);
+  for(let i=0;i<8;i++)odv.setUint32(i*4,H[i]);
+  return out;
+}
+function _hmac256(key,msg){
+  let k=key;if(k.length>64)k=_sha256(k);
+  const ipad=new Uint8Array(64),opad=new Uint8Array(64);
+  for(let i=0;i<64;i++){ipad[i]=(k[i]||0)^0x36;opad[i]=(k[i]||0)^0x5c;}
+  const inner=new Uint8Array(64+msg.length);inner.set(ipad);inner.set(msg,64);
+  const ih=_sha256(inner);
+  const outer=new Uint8Array(64+32);outer.set(opad);outer.set(ih,64);
+  return _sha256(outer);
+}
+function _jsPbkdf2(pwBytes,salt,iters,dkLen){
+  dkLen=dkLen||32;
+  const blocks=Math.ceil(dkLen/32),out=new Uint8Array(blocks*32);
+  for(let b=1;b<=blocks;b++){
+    const si=new Uint8Array(salt.length+4);si.set(salt);
+    si[salt.length]=(b>>>24)&0xff;si[salt.length+1]=(b>>>16)&0xff;si[salt.length+2]=(b>>>8)&0xff;si[salt.length+3]=b&0xff;
+    let u=_hmac256(pwBytes,si),t=new Uint8Array(u);
+    for(let i=1;i<iters;i++){u=_hmac256(pwBytes,u);for(let j=0;j<32;j++)t[j]^=u[j];}
+    out.set(t,(b-1)*32);
+  }
+  return out.subarray(0,dkLen);
+}
 async function hashPassword(pw,saltB64){
-  if(!hasSubtle())return null;
-  const salt=saltB64?_unb64bytes(saltB64):crypto.getRandomValues(new Uint8Array(16));
-  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
-  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:PWD_ITER,hash:'SHA-256'},key,256);
+  let salt;
+  if(saltB64)salt=_unb64bytes(saltB64);
+  else if(window.crypto&&crypto.getRandomValues)salt=crypto.getRandomValues(new Uint8Array(16));
+  else{salt=new Uint8Array(16);for(let i=0;i<16;i++)salt[i]=Math.floor(Math.random()*256);}
+  if(hasSubtle()){
+    try{
+      const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+      const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:PWD_ITER,hash:'SHA-256'},key,256);
+      return 'pbkdf2$'+PWD_ITER+'$'+_b64bytes(salt)+'$'+_b64bytes(new Uint8Array(bits));
+    }catch(e){console.warn('[AIVISTA] WebCrypto 不可用，改用 JS 校验',e);}
+  }
+  const bits=_jsPbkdf2(new TextEncoder().encode(pw),salt,PWD_ITER,32);
   return 'pbkdf2$'+PWD_ITER+'$'+_b64bytes(salt)+'$'+_b64bytes(bits);
 }
 async function verifyPassword(user,pw){
   if(!user)return false;
-  if(user.pwdHash&&hasSubtle()){
+  if(user.pwdHash){
     const p=String(user.pwdHash).split('$');
     if(p.length===4){
       const h=await hashPassword(pw,p[2]);
@@ -1912,7 +1981,7 @@ async function login(){
     }
     noteSuccess(uid);
     // 旧明文密码：登录成功后立刻升级为 PBKDF2 哈希
-    if(!user.pwdHash&&hasSubtle()){
+    if(!user.pwdHash){
       const h=await hashPassword(pw);
       if(h){const s2=getLocal();s2.users[uid].pwdHash=h;delete s2.users[uid].pwd;s2.users[uid].pwdAt=Date.now();setLocal(s2);pushLater();}
     }
@@ -1932,10 +2001,8 @@ async function changeMyPwd(){
   if(!await verifyPassword(u,o)){toast('当前密码错误');return;}
   if(n.length<8){toast('新密码至少 8 位');return;}
   if(n!==n2){toast('两次输入不一致');return;}
-  if(hasSubtle()){
-    const h=await hashPassword(n);
-    if(h){u.pwdHash=h;delete u.pwd;u.pwdAt=Date.now();}
-  }else{u.pwd=n;}
+  const h=await hashPassword(n);
+  if(h){u.pwdHash=h;delete u.pwd;u.pwdAt=Date.now();}else{u.pwd=n;}
   setLocal(s);pushLater();
   $('oldPwd').value=$('newPwd').value=$('newPwd2').value='';
   toast('密码已更新');
