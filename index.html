@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" href="./icon192.png?v=20261218-013"/>
-<link rel="icon" type="image/png" href="./icon192.png?v=20261218-013"/>
+<link rel="apple-touch-icon" href="./icon192.png?v=20261218-014"/>
+<link rel="icon" type="image/png" href="./icon192.png?v=20261218-014"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -24,9 +24,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261218-013"/>
+<link rel="manifest" href="./manifest.json?v=20261218-014"/>
 <script>
-var VER = '20261218-013';
+var VER = '20261218-014';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -757,7 +757,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261218-013" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261218-014" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA <span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -781,7 +781,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261218-013" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261218-014" alt=""/></div>
       <div class="sb-brand-txt">AIVISTA <span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -2185,8 +2185,7 @@ function revokeToken(id,revoke){
   if(!isOwner())return;
   const s=getLocal(),t=tokenReg(s).find(x=>x.id===id);if(!t)return;
   showConfirm(revoke?'作废这个令牌？':'恢复这个令牌？',
-    (revoke?'「':'「')+tokOwnerName(t.owner)+'」那台设备将'+(revoke?'只能查看、不能写入':'恢复正常同步')+'。'+
-    (revoke?'<br/><span style="color:var(--hint);font-size:11px">要让令牌彻底失效，作废后请点「GitHub 管理」把它删掉。</span>':''))
+    (revoke?'「':'「')+tokOwnerName(t.owner)+'」那台设备将'+(revoke?'只能查看、不能写入。要让令牌彻底失效，作废后请点「GitHub 管理」把它删掉。':'恢复正常同步。'))
   .then(ok=>{
     if(!ok)return;
     t.status=revoke?'revoked':'active';t.updatedAt=Date.now();t.by=CU;
