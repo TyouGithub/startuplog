@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" href="./icon192.png?v=20261218-011"/>
-<link rel="icon" type="image/png" href="./icon192.png?v=20261218-011"/>
+<link rel="apple-touch-icon" href="./icon192.png?v=20261218-012"/>
+<link rel="icon" type="image/png" href="./icon192.png?v=20261218-012"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -24,9 +24,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261218-011"/>
+<link rel="manifest" href="./manifest.json?v=20261218-012"/>
 <script>
-var VER = '20261218-011';
+var VER = '20261218-012';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -757,7 +757,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261218-011" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261218-012" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA <span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -781,7 +781,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261218-011" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261218-012" alt=""/></div>
       <div class="sb-brand-txt">AIVISTA <span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1353,6 +1353,7 @@ function getLocal(){try{
   const raw=localStorage.getItem(SYNC_KEY);const d=raw?JSON.parse(raw):defaultData();const def=defaultData();let dirty=false;
   if(!d.users){d.users=def.users;dirty=true;}
   ['jiashuo','suqiao','lingling'].forEach(k=>{if(!d.users[k]){d.users[k]=def.users[k];dirty=true;}else{['enName','nick','bio','av'].forEach(f=>{if(d.users[k][f]===undefined){d.users[k][f]=def.users[k][f];dirty=true;}});}});
+  Object.keys(d.users||{}).forEach(k=>{const u=d.users[k];if(u&&u.pwdHash&&u.pwd){delete u.pwd;dirty=true;}});
   if(d.stage===undefined){d.stage=1;dirty=true;}
   ['clients','leads','vendors','samples','quotes','tasks','assignedTasks','activities','gameAccounts','incomeRecords','publicAccounts','customModules','roadmap','meetings','notifications'].forEach(k=>{if(!Array.isArray(d[k])){d[k]=def[k]||[];dirty=true;}});
   // 一次性迁移：补入团队默认公用账号（仅当从未初始化过）
@@ -1412,6 +1413,15 @@ async function ghPut(value,sha){
 const BASE_KEY='av_base';
 const SYNC_COLLECTIONS=['clients','leads','vendors','samples','quotes','checklist','roadmap','meetings','tasks','assignedTasks','gameAccounts','incomeRecords','publicAccounts','customModules','notifications','activities'];
 function clone(o){try{return o==null?null:JSON.parse(JSON.stringify(o));}catch(e){return null;}}
+/* 只要成员已有密码哈希，就绝不保留明文 pwd（旧设备合并/推送时兜底清理） */
+function scrubPwd(d){
+  if(!d||!isPlainObj(d.users))return d;
+  Object.keys(d.users).forEach(k=>{
+    const u=d.users[k];
+    if(u&&u.pwdHash&&u.pwd)delete u.pwd;
+  });
+  return d;
+}
 function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
 function idxOf(arr){const m={};(Array.isArray(arr)?arr:[]).forEach(x=>{if(x&&x.id!=null)m[x.id]=x;});return m;}
 function isPlainObj(v){return !!v&&typeof v==='object'&&!Array.isArray(v);}
@@ -1468,7 +1478,7 @@ function mergeData(base,local,remote){
     });
   }
   merged.activities=mergeActivity(local&&local.activities,remote&&remote.activities);
-  return merged;
+  return scrubPwd(merged);
 }
 function readBase(){try{const raw=localStorage.getItem(BASE_KEY);return raw?JSON.parse(raw):null;}catch(e){return null;}}
 function saveBase(d){try{localStorage.setItem(BASE_KEY,JSON.stringify(d));}catch(e){}}
@@ -1483,7 +1493,7 @@ function adoptRemote(local,remote){
   });
   out.activities=mergeActivity(local&&local.activities,out.activities);
   if(local&&local.users)out.users=mergeObject({},local.users,out.users||{});
-  return out;
+  return scrubPwd(out);
 }
 function mergeRemoteIntoLocal(remote){
   const local=getLocal(),base=readBase();
@@ -1503,7 +1513,7 @@ async function pushOnce(){
       value=base?mergeData(base,local,cur.value):adoptRemote(local,cur.value);
       if(!same(value,local))setLocal(value);
     }
-    const res=await ghPut(value,cur.sha||null);
+    const res=await ghPut(scrubPwd(value),cur.sha||null);
     if(res==='conflict')continue;
     if(res==='forbidden')return 'forbidden';
     if(!res)return 'putfail';
