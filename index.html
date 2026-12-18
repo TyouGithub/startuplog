@@ -18,7 +18,7 @@
 <meta property="og:image" content="./icon512.png?v=004"/>
 <link rel="manifest" href="./manifest.json?v=004"/>
 <script>
-var VER = '20261218-007';
+var VER = '20261218-008';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -476,6 +476,55 @@ a{color:inherit;text-decoration:none}
 .sp-meta{font-size:11px;color:var(--text-3)}
 .sp-empty{padding:30px;text-align:center;color:var(--text-3);font-size:12.5px}
 
+/* ═══ 文书模板 / 报价 / 合同 / 运营 ═══ */
+.tpl-notice{background:var(--blue-50);border:1px solid var(--blue-100);color:var(--text-2);border-radius:8px;padding:11px 14px;font-size:11.5px;line-height:1.7;margin-bottom:14px}
+.tpl-notice b{color:var(--blue)}
+.ph{background:#fef08a;color:#854d0e;padding:0 3px;border-radius:3px;font-weight:700}
+[data-theme="dark"] .ph{background:#78500a;color:#fde68a}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tpl-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:15px;cursor:pointer;transition:all .15s;box-shadow:var(--shadow-xs)}
+.tpl-card:hover{border-color:var(--blue);box-shadow:var(--shadow-sm);transform:translateY(-2px)}
+.tpl-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.tpl-no{font-size:11px;font-weight:750;color:var(--blue);letter-spacing:.5px}
+.tpl-name{font-size:14px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:6px}
+.tpl-desc{font-size:11px;color:var(--text-3);line-height:1.55;min-height:34px}
+.tpl-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:11px;padding-top:10px;border-top:1px solid var(--border2);font-size:10px;color:var(--hint)}
+.tpl-card-foot span:last-child{color:var(--blue);font-weight:600}
+.tpl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tpl-hint{font-size:11px;color:var(--text-3);line-height:1.6}
+.tpl-actions{display:flex;gap:6px}
+.tpl-doc{background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px 20px;max-height:60vh;overflow:auto}
+.tpl-p{font-size:12.5px;line-height:1.9;color:var(--text);margin-bottom:6px}
+.tpl-h2{font-size:14px;font-weight:750;color:var(--blue);margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.tpl-h3{font-size:12.5px;font-weight:700;color:var(--text);margin:14px 0 6px}
+.tpl-note{font-size:11px;color:var(--text-3);background:var(--gray-50);border-radius:6px;padding:8px 11px;line-height:1.7;margin:8px 0}
+.tw{overflow-x:auto;margin:10px 0}
+.tpl-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.tpl-table th,.tpl-table td{border:1px solid var(--border);padding:7px 9px;text-align:left;line-height:1.5;vertical-align:top}
+.tpl-table th{background:var(--gray-50);font-weight:700;color:var(--text-2)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+.calc-note{font-size:11px;color:var(--text-3);line-height:1.7;background:var(--gray-50);border-radius:6px;padding:9px 11px;margin-top:10px}
+.calc-result{display:flex;align-items:center;justify-content:space-between;padding:11px 2px;border-bottom:1px solid var(--border2);font-size:12.5px;color:var(--text-2)}
+.calc-result b{font-size:15px;color:var(--text)}
+.calc-result.net{border-bottom:none;border-top:2px solid var(--border);margin-top:6px;padding-top:14px;font-weight:700;color:var(--text)}
+.calc-result.net b{font-size:19px}
+.markup-row{display:grid;grid-template-columns:80px 90px 1fr;gap:8px;padding:9px 12px;border-bottom:1px solid var(--border2);font-size:12px;align-items:center;cursor:pointer}
+.markup-row:not(.markup-head):hover{background:var(--blue-50)}
+.markup-head{font-size:10.5px;color:var(--text-3);font-weight:700;cursor:default;background:var(--gray-50)}
+.contract-row{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--border2)}
+.contract-row:last-child{border-bottom:none}
+.contract-no{width:22px;height:22px;border-radius:50%;background:var(--blue-50);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:750;flex-shrink:0}
+.contract-t{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:4px}
+.contract-d{font-size:11.5px;color:var(--text-2);line-height:1.6}
+.week-row{display:flex;align-items:center;gap:11px;padding:9px 10px;border-bottom:1px solid var(--border2);font-size:12px;border-radius:6px}
+.week-row:last-child{border-bottom:none}
+.week-row.today{background:var(--blue-50)}
+.wk-box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--gray-300);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;cursor:pointer;transition:all .15s}
+.wk-box.on{background:var(--green);border-color:var(--green);color:#fff}
+.wk-day{font-weight:700;color:var(--text);width:34px;flex-shrink:0}
+.wk-task{flex:1;color:var(--text-2);line-height:1.5}
+.wk-time{font-size:10.5px;color:var(--hint);white-space:nowrap}
 /* ═══ 可访问性 / 成员卡 / 深色模式 / 响应式导航 ═══ */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -606,6 +655,8 @@ a{color:inherit;text-decoration:none}
       <div role="button" tabindex="0" aria-label="会议记录" class="sb-item" data-page="meetings" onclick="goPage('meetings')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 5V3m8 2V3M3 10h18M8 14h3m-3 3h6"/></svg><span class="sb-txt">会议记录</span></div>
       <div role="button" tabindex="0" aria-label="消息通知" class="sb-item" data-page="notifications" onclick="goPage('notifications')"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="sb-txt">消息通知</span><span class="sb-badge" id="sbNotifBadge" style="display:none">0</span></div>
       <div class="sb-group-lbl">资源</div>
+      <div role="button" tabindex="0" aria-label="文书模板" class="sb-item" data-page="docs" onclick="goPage('docs')"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span class="sb-txt">文书模板</span></div>
+      <div role="button" tabindex="0" aria-label="报价计算器" class="sb-item" data-page="calc" onclick="goPage('calc')"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2m2 0h2m2 0h2M8 14h2m2 0h2m2 0h2M8 18h4m2 0h4"/></svg><span class="sb-txt">报价计算器</span></div>
       <div role="button" tabindex="0" aria-label="公用账号" class="sb-item" data-page="publicAccounts" onclick="goPage('publicAccounts')"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="sb-txt">公用账号</span></div>
       <div role="button" tabindex="0" aria-label="备忘录" class="sb-item" data-page="memo" onclick="goPage('memo')"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="sb-txt">备忘录</span></div>
       <div role="button" tabindex="0" aria-label="创业路线" class="sb-item" data-page="roadmap" onclick="goPage('roadmap')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sb-txt">创业路线</span></div>
@@ -709,6 +760,10 @@ a{color:inherit;text-decoration:none}
         <div class="panel-body" style="padding:6px 18px 12px"><div id="keyClients"></div></div>
       </div>
     </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-hd"><div class="panel-title">周度运营节奏</div><div class="panel-action" onclick="goPage('docs')">文书模板 →</div></div>
+      <div class="panel-body" style="padding:6px 18px 14px"><div id="weekBoard"></div></div>
+    </div>
     <div class="hidden"><div id="bnrSoup"></div><div id="homeQuickStats"></div></div>
   </div>
 
@@ -770,6 +825,48 @@ a{color:inherit;text-decoration:none}
       <div class="coll-body" id="chk-body"><div id="chkList"></div></div>
     </div>
     <div class="team-sec" style="margin-top:22px">交付风险与对策（参考）</div><div id="complianceRiskList"></div>
+    <div class="coll-card" style="margin-top:18px">
+      <div class="coll-hdr" onclick="toggleColl('contract')"><div class="coll-title">契約条件チェックリスト · 14项商务条件</div><div class="coll-actions"><span class="coll-arrow" id="contract-arrow">▼</span></div></div>
+      <div class="coll-body" id="contract-body"><div style="font-size:11px;color:var(--hint);line-height:1.6;padding:0 2px 12px">谈条件时逐条对照，或作为契約書目录交律师。仅为条件清单，非正式合同文本。</div><div id="contractList"></div></div>
+    </div>
+  </div>
+
+  <!-- DOCS 文书模板中心 -->
+  <div class="pg" id="pg-docs">
+    <div class="page-hdr"><div><div class="page-hdr-title">文书模板中心</div><div class="page-hdr-sub">12 份对日接单文书 + 6 封邮件文面，一键复制，〇〇 占位符批量替换</div></div></div>
+    <div class="tpl-notice"><b>使用规则</b>：所有 <span class="ph">〇〇</span> 为待替换项，发信或导出 PDF 前务必搜索一遍确认无残留；日语文本建议请母语者过一遍；价格与交期按实际成本填写，契约条款请专业人士确认。</div>
+    <div class="fbar" id="tplFilter" style="margin-bottom:14px"></div>
+    <div class="tpl-grid" id="tplList"></div>
+  </div>
+
+  <!-- CALC 报价计算器 -->
+  <div class="pg" id="pg-calc">
+    <div class="page-hdr"><div><div class="page-hdr-title">报价计算器</div><div class="page-hdr-sub">报价前先算清：分包成本 + 加价率 → 对客单价 / 毛利率 / 手续费 / 净利</div></div></div>
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="panel-hd"><div class="panel-title">输入参数</div></div>
+        <div class="panel-body">
+          <div class="fgrid"><div class="frow"><label>分包单价（1本）¥</label><input id="pc-cost" type="number" oninput="calcPrice()"/></div><div class="frow"><label>加价率 %</label><input id="pc-rate" type="number" oninput="calcPrice()"/></div></div>
+          <div class="fgrid"><div class="frow"><label>收款手续费 %</label><input id="pc-fee" type="number" oninput="calcPrice()"/></div><div class="frow"><label>免费改稿工时（小时）</label><input id="pc-reviseH" type="number" step="0.5" oninput="calcPrice()"/></div></div>
+          <div class="frow"><label>自己的时薪 ¥</label><input id="pc-wage" type="number" oninput="calcPrice()"/></div>
+          <div class="calc-note">口径：对客单价 = 分包单价 ×（1＋加价率）；毛利率 = 加价率 ÷（1＋加价率）；报价按「成片＋包月」，不按小时、不按生成次数。</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-hd"><div class="panel-title">核算结果</div></div>
+        <div class="panel-body">
+          <div class="calc-result"><span>对客单价</span><b id="cal-price" class="mono">—</b></div>
+          <div class="calc-result"><span>毛利率</span><b id="cal-gp" class="mono">—</b></div>
+          <div class="calc-result"><span>收款手续费</span><b id="cal-fee" class="mono">—</b></div>
+          <div class="calc-result"><span>免费改稿成本</span><b id="cal-revise" class="mono">—</b></div>
+          <div class="calc-result net"><span>单本净利</span><b id="cal-net" class="mono">—</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-hd"><div class="panel-title">加价率 → 毛利率 对照（点击应用）</div></div>
+      <div class="panel-body"><div id="markupTable"></div></div>
+    </div>
   </div>
 
   <!-- PROFILE 我的 -->
@@ -920,7 +1017,9 @@ a{color:inherit;text-decoration:none}
 <!-- 全局搜索结果 -->
 <div class="search-panel" id="searchPanel"><div class="sp-hd">搜索结果</div><div id="searchResults"></div></div>
 
-<script>const ICONS={users:'<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',money:'<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',check:'<svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',calendar:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',bell:'<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',lock:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+<script>const DOC_TPLS=[{"id": "tpl01", "no": "01", "group": "对外文书", "name": "サービス紹介", "desc": "服务介绍 PDF，附在首封邮件或放官网", "ic": "svc", "html": "<div class=\"tpl-note\">用途：作为 PDF 附在首封邮件后，或放在官网“サービス”页。控制在 1—2 页，超出的内容拆到提案书里。</div>\n<div class=\"tpl-p\">SNS広告用ショート動画制作</div>\n<div class=\"tpl-p\">商品写真と生成AIで、15〜30秒の動画を月4本から</div>\n<div class=\"tpl-p\">お預かりした商品写真やご支給素材をもとに、SNS広告用ショート動画を制作します。撮影の要否や使用素材は案件ごとに確認します。商品本体の形状・表示を維持できる範囲を確認し、背景や演出に生成AIを活用する場合は、事前に対象範囲をご説明します。</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>項目</th><th>内容</th></tr><tr><td>制作物</td><td>SNS広告用ショート動画（15秒／30秒）</td></tr><tr><td>比率・形式</td><td>縦9:16・横16:9／MP4</td></tr><tr><td>付属物</td><td>字幕データ（SRT）、サムネイル画像1点</td></tr><tr><td>素材</td><td>商品写真は貴社ご提供。BGMは商用利用可の楽曲を使用</td></tr><tr><td>本数</td><td>単発1本〜／月4本の定額プラン</td></tr><tr><td>納期</td><td>初稿7営業日、修正2回を含め10営業日</td></tr><tr><td>修正</td><td>初稿後の修正2回まで（構成変更は別途お見積り）</td></tr><tr><td>料金</td><td>単発 <mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇円／月4本 <mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇円（税別）</td></tr></tbody></table></div>\n<div class=\"tpl-p\">こんな課題に</div>\n<div class=\"tpl-p\">広告の素材が古く、同じクリエイティブを長く配信している。</div>\n<div class=\"tpl-p\">動画を作る人が社内におらず、外注すると1本あたりの単価が合わない。</div>\n<div class=\"tpl-p\">本数が足りず、配信面を広げられない。</div>\n<div class=\"tpl-p\">テスト配信のために、まず数本だけ試したい。</div>\n<div class=\"tpl-p\">制作の流れ</div>\n<div class=\"tpl-p\">ヒアリング（30分・オンライン）：訴求軸、配信面、必要本数を確認。</div>\n<div class=\"tpl-p\">素材ご共有：商品写真と、NG表現や使いたくないカットがあれば併せて。</div>\n<div class=\"tpl-p\">構成案のご確認：本数・内容はお見積りに記載した範囲で提出。</div>\n<div class=\"tpl-p\">初稿提出（目安：〇営業日）：修正回数・対象範囲は個別のお見積りに記載。</div>\n<div class=\"tpl-p\">納品（目安：〇営業日）：納品形式・字幕・サムネイル等は案件ごとの合意内容に従います。</div>\n<div class=\"tpl-p\">生成AIの扱いについて</div>\n<div class=\"tpl-p\">本サービスでは生成AIを使用します。生成した箇所は納品時に明示し、広告出稿時の開示項目の確認もご案内します。人物が登場する演出は行いません。商品の実写素材を差し替えることもしません。</div>\n<div class=\"tpl-p\">制作者：<mark class=\"ph\">〇〇</mark>（氏名／屋号）／所在地：必要な場合に適切な範囲で記載／Mail：<mark class=\"ph\">〇〇</mark></div>", "text": "用途：作为 PDF 附在首封邮件后，或放在官网“サービス”页。控制在 1—2 页，超出的内容拆到提案书里。\nSNS広告用ショート動画制作\n商品写真と生成AIで、15〜30秒の動画を月4本から\nお預かりした商品写真やご支給素材をもとに、SNS広告用ショート動画を制作します。撮影の要否や使用素材は案件ごとに確認します。商品本体の形状・表示を維持できる範囲を確認し、背景や演出に生成AIを活用する場合は、事前に対象範囲をご説明します。\n項目\t内容\n制作物\tSNS広告用ショート動画（15秒／30秒）\n比率・形式\t縦9:16・横16:9／MP4\n付属物\t字幕データ（SRT）、サムネイル画像1点\n素材\t商品写真は貴社ご提供。BGMは商用利用可の楽曲を使用\n本数\t単発1本〜／月4本の定額プラン\n納期\t初稿7営業日、修正2回を含め10営業日\n修正\t初稿後の修正2回まで（構成変更は別途お見積り）\n料金\t単発 〇〇,〇〇〇円／月4本 〇〇〇,〇〇〇円（税別）\nこんな課題に\n広告の素材が古く、同じクリエイティブを長く配信している。\n動画を作る人が社内におらず、外注すると1本あたりの単価が合わない。\n本数が足りず、配信面を広げられない。\nテスト配信のために、まず数本だけ試したい。\n制作の流れ\nヒアリング（30分・オンライン）：訴求軸、配信面、必要本数を確認。\n素材ご共有：商品写真と、NG表現や使いたくないカットがあれば併せて。\n構成案のご確認：本数・内容はお見積りに記載した範囲で提出。\n初稿提出（目安：〇営業日）：修正回数・対象範囲は個別のお見積りに記載。\n納品（目安：〇営業日）：納品形式・字幕・サムネイル等は案件ごとの合意内容に従います。\n生成AIの扱いについて\n本サービスでは生成AIを使用します。生成した箇所は納品時に明示し、広告出稿時の開示項目の確認もご案内します。人物が登場する演出は行いません。商品の実写素材を差し替えることもしません。\n制作者：〇〇（氏名／屋号）／所在地：必要な場合に適切な範囲で記載／Mail：〇〇"}, {"id": "tpl02", "no": "02", "group": "对外文书", "name": "見積書", "desc": "正式报价单，含费用明细与支付条件", "ic": "quote", "html": "<div class=\"tpl-p\">見積書</div>\n<div class=\"tpl-p\">見積番号：AIV-<mark class=\"ph\">〇〇</mark>-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>-<mark class=\"ph\">〇〇</mark>　　発行日：<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>年〇月〇日　　有効期限：<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>年〇月〇日</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark>　<mark class=\"ph\">〇〇</mark>様</div>\n<div class=\"tpl-p\">件名：SNS広告用ショート動画の制作（月4本プラン）</div>\n<div class=\"tpl-p\">お世話になっております。下記のとおりお見積り申し上げます。ご確認のうえ、ご検討いただけますと幸いです。</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>品目</th><th>数量</th><th>単価（円）</th><th>金額（円）</th></tr><tr><td>ショート動画制作（15秒・縦9:16）</td><td>4本</td><td><mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇</td><td><mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇</td></tr><tr><td>ショート動画制作（15秒・横16:9）</td><td>2本</td><td><mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇</td><td><mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇</td></tr><tr><td>字幕データ（SRT）</td><td>6式</td><td>—</td><td>—</td></tr><tr><td>サムネイル画像</td><td>6点</td><td>—</td><td>—</td></tr><tr><td>小計（税抜）</td><td></td><td></td><td><mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇</td></tr><tr><td>消費税（10%）</td><td></td><td></td><td><mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇</td></tr><tr><td>合計（税込）</td><td></td><td></td><td><mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇</td></tr></tbody></table></div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>条件</th><th>内容</th></tr><tr><td>納期</td><td>初稿：ご発注後7営業日／最終納品：10営業日</td></tr><tr><td>修正</td><td>初稿後の修正2回まで。3回目以降は1回<mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇円（税別）</td></tr><tr><td>支払条件</td><td>着手金50％（ご発注時）／残金50％（納品月の末日締め、翌月末払い）</td></tr><tr><td>振込先</td><td><mark class=\"ph\">〇〇</mark>銀行 <mark class=\"ph\">〇〇</mark>支店 普通 <mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>〇（名義：<mark class=\"ph\">〇〇</mark>）</td></tr><tr><td>備考</td><td>商品写真は貴社ご提供。生成AIの使用箇所は納品時に明示します。</td></tr></tbody></table></div>\n<div class=\"tpl-p\"><mark class=\"ph\">〇〇</mark>（氏名／屋号）</div>\n<div class=\"tpl-p\">〒<mark class=\"ph\">〇〇</mark>〇-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>　東京都<mark class=\"ph\">〇〇</mark>区<mark class=\"ph\">〇〇</mark> <mark class=\"ph\">〇〇</mark>ビル〇F／Tel：03-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>／Mail：<mark class=\"ph\">〇〇</mark>@<mark class=\"ph\">〇〇</mark>.jp</div>\n<div class=\"tpl-p\">登録番号（適格請求書発行事業者）：T<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>（未登録の場合は記載不要）</div>", "text": "見積書\n見積番号：AIV-〇〇-〇〇〇〇-〇〇　　発行日：〇〇〇〇年〇月〇日　　有効期限：〇〇〇〇年〇月〇日\n株式会社〇〇　〇〇様\n件名：SNS広告用ショート動画の制作（月4本プラン）\nお世話になっております。下記のとおりお見積り申し上げます。ご確認のうえ、ご検討いただけますと幸いです。\n品目\t数量\t単価（円）\t金額（円）\nショート動画制作（15秒・縦9:16）\t4本\t〇〇,〇〇〇\t〇〇〇,〇〇〇\nショート動画制作（15秒・横16:9）\t2本\t〇〇,〇〇〇\t〇〇〇,〇〇〇\n字幕データ（SRT）\t6式\t—\t—\nサムネイル画像\t6点\t—\t—\n小計（税抜）\t\t\t〇〇〇,〇〇〇\n消費税（10%）\t\t\t〇〇,〇〇〇\n合計（税込）\t\t\t〇〇〇,〇〇〇\n条件\t内容\n納期\t初稿：ご発注後7営業日／最終納品：10営業日\n修正\t初稿後の修正2回まで。3回目以降は1回〇〇,〇〇〇円（税別）\n支払条件\t着手金50％（ご発注時）／残金50％（納品月の末日締め、翌月末払い）\n振込先\t〇〇銀行 〇〇支店 普通 〇〇〇〇〇〇〇（名義：〇〇）\n備考\t商品写真は貴社ご提供。生成AIの使用箇所は納品時に明示します。\n〇〇（氏名／屋号）\n〒〇〇〇-〇〇〇〇　東京都〇〇区〇〇 〇〇ビル〇F／Tel：03-〇〇〇〇-〇〇〇〇／Mail：〇〇@〇〇.jp\n登録番号（適格請求書発行事業者）：T〇〇〇〇〇〇〇〇〇〇〇〇（未登録の場合は記載不要）"}, {"id": "tpl03", "no": "03", "group": "对外文书", "name": "ご提案書", "desc": "针对客户的制作提案，含现状/方案/排期/报价", "ic": "proposal", "html": "<div class=\"tpl-p\">ご提案書</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark>　<mark class=\"ph\">〇〇</mark>様　　<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>年〇月〇日　　<mark class=\"ph\">〇〇</mark>（屋号：<mark class=\"ph\">〇〇</mark>）</div>\n<div class=\"tpl-p\">1．現状認識</div>\n<div class=\"tpl-p\">御社のInstagramでは、現在<mark class=\"ph\">〇〇</mark>の広告が配信されています。商品の質感が伝わる写真構成で、<mark class=\"ph\">〇〇</mark>という強みは明確です。一方で、動画素材はまだ少なく、同じクリエイティブが<mark class=\"ph\">〇〇</mark>日以上配信されている状態です。配信面を広げるには、訴求の異なる動画を複数本用意する必要があると考えました。</div>\n<div class=\"tpl-p\">2．ご提案</div>\n<div class=\"tpl-p\">訴求の異なる15秒動画を4本制作し、2週間ごとに1本ずつ入れ替える運用を提案します。同じ商品でも切り口を変えることで、反応の良い訴求を短期内に見つけられます。</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>No</th><th>狙い</th><th>カット構成（案）</th><th>尺</th></tr><tr><td>01</td><td>世界観訴求</td><td>朝の光→商品アップ→使用シーン→ロゴ</td><td>15秒</td></tr><tr><td>02</td><td>用途訴求</td><td>手元アップ→使用前後→商品全体</td><td>15秒</td></tr><tr><td>03</td><td>比較訴求</td><td>従来品との違い→特徴3点→商品全体</td><td>15秒</td></tr><tr><td>04</td><td>季節訴求</td><td>季節の風景→商品→使用シーン</td><td>15秒</td></tr></tbody></table></div>\n<div class=\"tpl-p\">3．制作体制・使用素材</div>\n<div class=\"tpl-p\">商品部分は貴社ご提供の実写素材をそのまま使用し、背景・光・カメラワークのみを生成AIで構成します。BGMは商用利用可の楽曲を使用し、使用素材の一覧を納品時に添付します。人物が登場する演出は行いません。</div>\n<div class=\"tpl-p\">4．スケジュール</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>工程</th><th>日程</th><th>内容</th></tr><tr><td>ご発注</td><td>〇月〇日</td><td>着手金のお振込み</td></tr><tr><td>素材ご共有</td><td>〇月〇日まで</td><td>商品写真・NG事項のご共有</td></tr><tr><td>構成案</td><td>〇月〇日</td><td>4本分の絵コンテ（テキスト）をご確認</td></tr><tr><td>初稿</td><td>〇月〇日</td><td>MP4にてご提出</td></tr><tr><td>修正</td><td>〇月〇日まで</td><td>2回まで対応</td></tr><tr><td>納品</td><td>〇月〇日</td><td>MP4・SRT・サムネイル・報告書</td></tr></tbody></table></div>\n<div class=\"tpl-p\">5．お見積り</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>プラン</th><th>内容</th><th>金額（税別）</th></tr><tr><td>単発</td><td>15秒×1本（縦または横）</td><td><mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇円</td></tr><tr><td>月4本</td><td>15秒×4本／月、修正2回込み</td><td><mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇円／月</td></tr><tr><td>季12本</td><td>15秒×12本／3か月、構成案込み</td><td><mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇円／3か月</td></tr></tbody></table></div>\n<div class=\"tpl-p\">6．次のステップ</div>\n<div class=\"tpl-p\">〇月〇日までにご意向をお知らせください。ご発注後、3営業日以内にヒアリングと素材ご共有の段取りをご連絡します。ご不明点は、このメールにご返信いただくか、下記までお電話ください。</div>", "text": "ご提案書\n株式会社〇〇　〇〇様　　〇〇〇〇年〇月〇日　　〇〇（屋号：〇〇）\n1．現状認識\n御社のInstagramでは、現在〇〇の広告が配信されています。商品の質感が伝わる写真構成で、〇〇という強みは明確です。一方で、動画素材はまだ少なく、同じクリエイティブが〇〇日以上配信されている状態です。配信面を広げるには、訴求の異なる動画を複数本用意する必要があると考えました。\n2．ご提案\n訴求の異なる15秒動画を4本制作し、2週間ごとに1本ずつ入れ替える運用を提案します。同じ商品でも切り口を変えることで、反応の良い訴求を短期内に見つけられます。\nNo\t狙い\tカット構成（案）\t尺\n01\t世界観訴求\t朝の光→商品アップ→使用シーン→ロゴ\t15秒\n02\t用途訴求\t手元アップ→使用前後→商品全体\t15秒\n03\t比較訴求\t従来品との違い→特徴3点→商品全体\t15秒\n04\t季節訴求\t季節の風景→商品→使用シーン\t15秒\n3．制作体制・使用素材\n商品部分は貴社ご提供の実写素材をそのまま使用し、背景・光・カメラワークのみを生成AIで構成します。BGMは商用利用可の楽曲を使用し、使用素材の一覧を納品時に添付します。人物が登場する演出は行いません。\n4．スケジュール\n工程\t日程\t内容\nご発注\t〇月〇日\t着手金のお振込み\n素材ご共有\t〇月〇日まで\t商品写真・NG事項のご共有\n構成案\t〇月〇日\t4本分の絵コンテ（テキスト）をご確認\n初稿\t〇月〇日\tMP4にてご提出\n修正\t〇月〇日まで\t2回まで対応\n納品\t〇月〇日\tMP4・SRT・サムネイル・報告書\n5．お見積り\nプラン\t内容\t金額（税別）\n単発\t15秒×1本（縦または横）\t〇〇,〇〇〇円\n月4本\t15秒×4本／月、修正2回込み\t〇〇〇,〇〇〇円／月\n季12本\t15秒×12本／3か月、構成案込み\t〇〇〇,〇〇〇円／3か月\n6．次のステップ\n〇月〇日までにご意向をお知らせください。ご発注後、3営業日以内にヒアリングと素材ご共有の段取りをご連絡します。ご不明点は、このメールにご返信いただくか、下記までお電話ください。"}, {"id": "tpl04", "no": "04", "group": "对外文书", "name": "ヒアリングシート", "desc": "8问需求访谈表，可发客户填或通话记录", "ic": "hearing", "html": "<div class=\"tpl-note\">用途有两种：作为邮件正文发给客户填写，或作为 30 分钟通话的记录表。客户填写的版本建议只发前六问，后两问自己记。</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>No</th><th>質問</th><th>回答欄</th></tr><tr><td>1</td><td>現在、動画制作はどなたがご担当されていますか（社内／外部）</td><td></td></tr><tr><td>2</td><td>月に必要とされる本数の目安はありますか</td><td></td></tr><tr><td>3</td><td>配信先はInstagramとTikTokのどちらが中心ですか</td><td></td></tr><tr><td>4</td><td>商品写真や既存素材は、どの程度お持ちですか</td><td></td></tr><tr><td>5</td><td>公開までのご希望時期はありますか</td><td></td></tr><tr><td>6</td><td>ご予算の目安をお聞かせいただけますか</td><td></td></tr><tr><td>7</td><td>（社内メモ）決裁者は誰か、比較検討中の他社はあるか</td><td></td></tr><tr><td>8</td><td>（社内メモ）NG表現、過去に炎上・指摘があった表現</td><td></td></tr></tbody></table></div>\n<div class=\"tpl-p\">问完就停，不在通话里报价。预算一项如果对方回避，就换成“1本あたり<mark class=\"ph\">〇〇</mark>円程度を想定していますが、ご予算に合わせて調整できます”这样的说法，把区间抛出去，让对方确认而不是拒绝。</div>", "text": "用途有两种：作为邮件正文发给客户填写，或作为 30 分钟通话的记录表。客户填写的版本建议只发前六问，后两问自己记。\nNo\t質問\t回答欄\n1\t現在、動画制作はどなたがご担当されていますか（社内／外部）\t\n2\t月に必要とされる本数の目安はありますか\t\n3\t配信先はInstagramとTikTokのどちらが中心ですか\t\n4\t商品写真や既存素材は、どの程度お持ちですか\t\n5\t公開までのご希望時期はありますか\t\n6\tご予算の目安をお聞かせいただけますか\t\n7\t（社内メモ）決裁者は誰か、比較検討中の他社はあるか\t\n8\t（社内メモ）NG表現、過去に炎上・指摘があった表現\t\n问完就停，不在通话里报价。预算一项如果对方回避，就换成“1本あたり〇〇円程度を想定していますが、ご予算に合わせて調整できます”这样的说法，把区间抛出去，让对方确认而不是拒绝。"}, {"id": "mail1", "no": "05-1", "group": "邮件文面", "name": "① 初回コンタクト", "desc": "对日沟通邮件模板 · ①初回コンタクト", "ic": "mail", "html": "<div class=\"tpl-p\">件名：<mark class=\"ph\">〇〇</mark>様のInstagram広告を拝見して｜15秒のサンプル映像をお送りします</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark></div>\n<div class=\"tpl-p\">マーケティングご担当 <mark class=\"ph\">〇〇</mark>様</div>\n<div class=\"tpl-p\">突然のご連絡、失礼いたします。動画制作をしております<mark class=\"ph\">〇〇</mark>（屋号：<mark class=\"ph\">〇〇</mark>）の<mark class=\"ph\">〇〇</mark>と申します。</div>\n<div class=\"tpl-p\">御社が現在Instagramで配信されている「<mark class=\"ph\">〇〇</mark>」の広告を拝見しました。商品の質感が伝わる写真構成で、<mark class=\"ph\">〇〇</mark>という強みが分かりやすいと感じました。一方で、動画素材はまだ少なく、同じクリエイティブが長く配信されているように見受けられました。</div>\n<div class=\"tpl-p\">そこで、御社の商品写真をもとに、15秒の雰囲気訴求型ショート動画を1本試作いたしました。添付にてご確認いただけますと幸いです。</div>\n<div class=\"tpl-p\">（尺：15秒／音声なし／BGM：商用利用可の楽曲／商品部分は御社ご提供の静止画をそのまま使用し、背景・光・カメラワークのみを生成AIで制作）</div>\n<div class=\"tpl-p\">もしご関心をお持ちいただけましたら、次の2点だけ、差し支えのない範囲で教えていただけませんでしょうか。</div>\n<div class=\"tpl-p\">① 現在、動画制作は社内対応でしょうか、外部にご依頼されていますか。</div>\n<div class=\"tpl-p\">② 月に必要とされる本数の目安。</div>\n<div class=\"tpl-p\">いただいた内容に合わせて、無理のない進め方をご提案いたします。お見積りは、ご要望をお伺いしたうえでお送りします。</div>\n<div class=\"tpl-p\">なお、本メールは貴社サイトに公開されているお問い合わせ先へお送りしております。今後このようなご案内が不要な場合は、本メールに「配信停止」とご返信いただければ、以後お送りいたしません。</div>\n<div class=\"tpl-p\">ご多用のところ恐縮ですが、ご一読いただけますと幸いです。</div>\n<div class=\"tpl-p\">────────────────────</div>\n<div class=\"tpl-p\"><mark class=\"ph\">〇〇</mark>（屋号／会社名）／担当：<mark class=\"ph\">〇〇</mark></div>\n<div class=\"tpl-p\">東京都<mark class=\"ph\">〇〇</mark>区<mark class=\"ph\">〇〇</mark> <mark class=\"ph\">〇〇</mark>ビル〇F</div>\n<div class=\"tpl-p\">Mail：<mark class=\"ph\">〇〇</mark>@<mark class=\"ph\">〇〇</mark>.jp　Tel：03-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark></div>\n<div class=\"tpl-p\">Web：https://<mark class=\"ph\">〇〇</mark>.jp</div>\n<div class=\"tpl-p\">────────────────────</div>", "text": "件名：〇〇様のInstagram広告を拝見して｜15秒のサンプル映像をお送りします\n株式会社〇〇\nマーケティングご担当 〇〇様\n突然のご連絡、失礼いたします。動画制作をしております〇〇（屋号：〇〇）の〇〇と申します。\n御社が現在Instagramで配信されている「〇〇」の広告を拝見しました。商品の質感が伝わる写真構成で、〇〇という強みが分かりやすいと感じました。一方で、動画素材はまだ少なく、同じクリエイティブが長く配信されているように見受けられました。\nそこで、御社の商品写真をもとに、15秒の雰囲気訴求型ショート動画を1本試作いたしました。添付にてご確認いただけますと幸いです。\n（尺：15秒／音声なし／BGM：商用利用可の楽曲／商品部分は御社ご提供の静止画をそのまま使用し、背景・光・カメラワークのみを生成AIで制作）\nもしご関心をお持ちいただけましたら、次の2点だけ、差し支えのない範囲で教えていただけませんでしょうか。\n① 現在、動画制作は社内対応でしょうか、外部にご依頼されていますか。\n② 月に必要とされる本数の目安。\nいただいた内容に合わせて、無理のない進め方をご提案いたします。お見積りは、ご要望をお伺いしたうえでお送りします。\nなお、本メールは貴社サイトに公開されているお問い合わせ先へお送りしております。今後このようなご案内が不要な場合は、本メールに「配信停止」とご返信いただければ、以後お送りいたしません。\nご多用のところ恐縮ですが、ご一読いただけますと幸いです。\n────────────────────\n〇〇（屋号／会社名）／担当：〇〇\n東京都〇〇区〇〇 〇〇ビル〇F\nMail：〇〇@〇〇.jp　Tel：03-〇〇〇〇-〇〇〇〇\nWeb：https://〇〇.jp\n────────────────────"}, {"id": "mail2", "no": "05-2", "group": "邮件文面", "name": "② フォロー（3〜4日後）", "desc": "对日沟通邮件模板 · ②フォロー", "ic": "mail", "html": "<div class=\"tpl-p\">件名：Re: <mark class=\"ph\">〇〇</mark>様のInstagram広告を拝見して｜サンプル映像のご確認</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark> <mark class=\"ph\">〇〇</mark>様</div>\n<div class=\"tpl-p\">お世話になっております。<mark class=\"ph\">〇〇</mark>の<mark class=\"ph\">〇〇</mark>です。</div>\n<div class=\"tpl-p\">先日お送りしたサンプル映像（〇月〇日送信）は、ご確認いただけましたでしょうか。</div>\n<div class=\"tpl-p\">別カットとして、朝の光を使った15秒版も試作しましたので、1本添付いたします。前回のものと並べてご覧いただくと、方向性の違いが分かりやすいかと思います。</div>\n<div class=\"tpl-p\">現時点でご不要でしたら、ご返信は不要です。今後ご案内が不要な場合は「配信停止」とお知らせください。</div>\n<div class=\"tpl-p\"><mark class=\"ph\">〇〇</mark>（氏名／屋号）</div>\n<div class=\"tpl-p\"><mark class=\"ph\">〇〇</mark></div>", "text": "件名：Re: 〇〇様のInstagram広告を拝見して｜サンプル映像のご確認\n株式会社〇〇 〇〇様\nお世話になっております。〇〇の〇〇です。\n先日お送りしたサンプル映像（〇月〇日送信）は、ご確認いただけましたでしょうか。\n別カットとして、朝の光を使った15秒版も試作しましたので、1本添付いたします。前回のものと並べてご覧いただくと、方向性の違いが分かりやすいかと思います。\n現時点でご不要でしたら、ご返信は不要です。今後ご案内が不要な場合は「配信停止」とお知らせください。\n〇〇（氏名／屋号）\n〇〇"}, {"id": "mail3", "no": "05-3", "group": "邮件文面", "name": "③ ご提案書・お見積り送付", "desc": "对日沟通邮件模板 · ③ご提案書・お見積り送付", "ic": "mail", "html": "<div class=\"tpl-p\">件名：【ご提案】ショート動画制作のご提案書とお見積りをお送りします</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark> <mark class=\"ph\">〇〇</mark>様</div>\n<div class=\"tpl-p\">お世話になっております。<mark class=\"ph\">〇〇</mark>（屋号：<mark class=\"ph\">〇〇</mark>）の<mark class=\"ph\">〇〇</mark>です。</div>\n<div class=\"tpl-p\">先日はお時間をいただき、ありがとうございました。お伺いした内容をもとに、ご提案書とお見積りをまとめましたので、添付にてお送りいたします。</div>\n<div class=\"tpl-p\">【ご提案の要点】</div>\n<div class=\"tpl-p\">・15秒×4本（縦9:16／横16:9）で、<mark class=\"ph\">〇〇</mark>という訴求を軸に構成しています</div>\n<div class=\"tpl-p\">・初稿7営業日、修正2回を含め10営業日で納品します</div>\n<div class=\"tpl-p\">・月額<mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇円（税別）。単発の場合は1本<mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇円（税別）</div>\n<div class=\"tpl-p\">ご不明点やご要望がありましたら、遠慮なくお知らせください。〇月〇日までにご意向を伺えましたら、その後の日程を確定いたします。</div>\n<div class=\"tpl-p\">どうぞよろしくお願いいたします。</div>\n<div class=\"tpl-p\"><mark class=\"ph\">〇〇</mark>（屋号／会社名）　<mark class=\"ph\">〇〇</mark></div>\n<div class=\"tpl-p\">Mail：<mark class=\"ph\">〇〇</mark>@<mark class=\"ph\">〇〇</mark>.jp／Web：https://<mark class=\"ph\">〇〇</mark>.jp</div>", "text": "件名：【ご提案】ショート動画制作のご提案書とお見積りをお送りします\n株式会社〇〇 〇〇様\nお世話になっております。〇〇（屋号：〇〇）の〇〇です。\n先日はお時間をいただき、ありがとうございました。お伺いした内容をもとに、ご提案書とお見積りをまとめましたので、添付にてお送りいたします。\n【ご提案の要点】\n・15秒×4本（縦9:16／横16:9）で、〇〇という訴求を軸に構成しています\n・初稿7営業日、修正2回を含め10営業日で納品します\n・月額〇〇〇,〇〇〇円（税別）。単発の場合は1本〇〇,〇〇〇円（税別）\nご不明点やご要望がありましたら、遠慮なくお知らせください。〇月〇日までにご意向を伺えましたら、その後の日程を確定いたします。\nどうぞよろしくお願いいたします。\n〇〇（屋号／会社名）　〇〇\nMail：〇〇@〇〇.jp／Web：https://〇〇.jp"}, {"id": "mail4", "no": "05-4", "group": "邮件文面", "name": "④ 納品", "desc": "对日沟通邮件模板 · ④納品", "ic": "mail", "html": "<div class=\"tpl-p\">件名：【納品】ショート動画4本／株式会社<mark class=\"ph\">〇〇</mark> ご担当<mark class=\"ph\">〇〇</mark>様</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark> <mark class=\"ph\">〇〇</mark>様</div>\n<div class=\"tpl-p\">お世話になっております。<mark class=\"ph\">〇〇</mark>の<mark class=\"ph\">〇〇</mark>です。</div>\n<div class=\"tpl-p\">本日、下記4本を納品いたします。添付のダウンロードリンクよりご確認ください。</div>\n<div class=\"tpl-p\">・01_<mark class=\"ph\">〇〇</mark>_15秒_縦9x16.mp4</div>\n<div class=\"tpl-p\">・02_<mark class=\"ph\">〇〇</mark>_15秒_縦9x16.mp4</div>\n<div class=\"tpl-p\">・03_<mark class=\"ph\">〇〇</mark>_15秒_横16x9.mp4</div>\n<div class=\"tpl-p\">・04_<mark class=\"ph\">〇〇</mark>_15秒_横16x9.mp4</div>\n<div class=\"tpl-p\">・字幕データ（SRT）4点／サムネイル画像4点</div>\n<div class=\"tpl-p\">修正のご希望は〇月〇日までにお寄せください。それ以降の修正は次回制作分として承ります。</div>\n<div class=\"tpl-p\">なお、生成AIで制作した箇所は、別紙「納品完了報告書」に記載しております。広告出稿の際は、各プラットフォームのAI開示項目をご確認ください。</div>\n<div class=\"tpl-p\"><mark class=\"ph\">〇〇</mark>（屋号／会社名）　<mark class=\"ph\">〇〇</mark></div>", "text": "件名：【納品】ショート動画4本／株式会社〇〇 ご担当〇〇様\n株式会社〇〇 〇〇様\nお世話になっております。〇〇の〇〇です。\n本日、下記4本を納品いたします。添付のダウンロードリンクよりご確認ください。\n・01_〇〇_15秒_縦9x16.mp4\n・02_〇〇_15秒_縦9x16.mp4\n・03_〇〇_15秒_横16x9.mp4\n・04_〇〇_15秒_横16x9.mp4\n・字幕データ（SRT）4点／サムネイル画像4点\n修正のご希望は〇月〇日までにお寄せください。それ以降の修正は次回制作分として承ります。\nなお、生成AIで制作した箇所は、別紙「納品完了報告書」に記載しております。広告出稿の際は、各プラットフォームのAI開示項目をご確認ください。\n〇〇（屋号／会社名）　〇〇"}, {"id": "mail5", "no": "05-5", "group": "邮件文面", "name": "⑤ 紹介依頼（納品後2週間）", "desc": "对日沟通邮件模板 · ⑤紹介依頼", "ic": "mail", "html": "<div class=\"tpl-p\">件名：<mark class=\"ph\">〇〇</mark>の配信状況について／あわせて一件お願い</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark> <mark class=\"ph\">〇〇</mark>様</div>\n<div class=\"tpl-p\">お世話になっております。<mark class=\"ph\">〇〇</mark>の<mark class=\"ph\">〇〇</mark>です。</div>\n<div class=\"tpl-p\">先日納品した4本は、その後の配信状況はいかがでしょうか。差し支えなければ、反応の良かった訴求を教えていただけますと、次回の構成に反映いたします。</div>\n<div class=\"tpl-p\">本日は一件お願いがあり、ご連絡いたしました。</div>\n<div class=\"tpl-p\">もしお知り合いの企業様で、SNS広告用の動画をご検討されている先がございましたら、ご紹介いただけますと幸いです。ご紹介いただいた方には、初回のお見積りから〇％割引にて対応いたします。</div>\n<div class=\"tpl-p\">もちろん、ご無理にとは申しません。今後ともよろしくお願いいたします。</div>\n<div class=\"tpl-p\"><mark class=\"ph\">〇〇</mark>（屋号／会社名）　<mark class=\"ph\">〇〇</mark></div>", "text": "件名：〇〇の配信状況について／あわせて一件お願い\n株式会社〇〇 〇〇様\nお世話になっております。〇〇の〇〇です。\n先日納品した4本は、その後の配信状況はいかがでしょうか。差し支えなければ、反応の良かった訴求を教えていただけますと、次回の構成に反映いたします。\n本日は一件お願いがあり、ご連絡いたしました。\nもしお知り合いの企業様で、SNS広告用の動画をご検討されている先がございましたら、ご紹介いただけますと幸いです。ご紹介いただいた方には、初回のお見積りから〇％割引にて対応いたします。\nもちろん、ご無理にとは申しません。今後ともよろしくお願いいたします。\n〇〇（屋号／会社名）　〇〇"}, {"id": "mail6", "no": "05-6", "group": "邮件文面", "name": "⑥ 月次報告", "desc": "对日沟通邮件模板 · ⑥月次報告", "ic": "mail", "html": "<div class=\"tpl-p\">件名：【月次報告】〇月度の制作実績と来月のご提案</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark> <mark class=\"ph\">〇〇</mark>様</div>\n<div class=\"tpl-p\">お世話になっております。<mark class=\"ph\">〇〇</mark>の<mark class=\"ph\">〇〇</mark>です。</div>\n<div class=\"tpl-p\">〇月度の制作実績と、来月のご提案をまとめました。</div>\n<div class=\"tpl-p\">■今月の実績</div>\n<div class=\"tpl-p\">・納品本数：4本（15秒×4）</div>\n<div class=\"tpl-p\">・初稿提出：〇月〇日／修正：1回／納品：〇月〇日</div>\n<div class=\"tpl-p\">・使用素材：貴社ご提供の商品写真8点、商用利用可のBGM2曲</div>\n<div class=\"tpl-p\">■来月のご提案（3案）</div>\n<div class=\"tpl-p\">① 季節訴求：<mark class=\"ph\">〇〇</mark></div>\n<div class=\"tpl-p\">② 用途訴求：<mark class=\"ph\">〇〇</mark></div>\n<div class=\"tpl-p\">③ 比較訴求：<mark class=\"ph\">〇〇</mark></div>\n<div class=\"tpl-p\">■ご確認いただきたい点</div>\n<div class=\"tpl-p\">・来月の本数と配信時期</div>\n<div class=\"tpl-p\">・新商品の写真素材のご共有可否</div>\n<div class=\"tpl-p\"><mark class=\"ph\">〇〇</mark>（屋号／会社名）　<mark class=\"ph\">〇〇</mark></div>", "text": "件名：【月次報告】〇月度の制作実績と来月のご提案\n株式会社〇〇 〇〇様\nお世話になっております。〇〇の〇〇です。\n〇月度の制作実績と、来月のご提案をまとめました。\n■今月の実績\n・納品本数：4本（15秒×4）\n・初稿提出：〇月〇日／修正：1回／納品：〇月〇日\n・使用素材：貴社ご提供の商品写真8点、商用利用可のBGM2曲\n■来月のご提案（3案）\n① 季節訴求：〇〇\n② 用途訴求：〇〇\n③ 比較訴求：〇〇\n■ご確認いただきたい点\n・来月の本数と配信時期\n・新商品の写真素材のご共有可否\n〇〇（屋号／会社名）　〇〇"}, {"id": "tpl06", "no": "06", "group": "对外文书", "name": "納品完了報告書", "desc": "交付报告：交付物/修正履历/素材许可/AI使用", "ic": "delivery", "html": "<div class=\"tpl-p\">納品完了報告書</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark>　<mark class=\"ph\">〇〇</mark>様　　納品日：<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>年〇月〇日　　案件番号：AIV-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>-<mark class=\"ph\">〇〇</mark></div>\n<div class=\"tpl-p\">1．納品物</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>No</th><th>ファイル名</th><th>尺</th><th>比率</th><th>備考</th></tr><tr><td>01</td><td>01_<mark class=\"ph\">〇〇</mark>_15秒_縦9x16.mp4</td><td>15秒</td><td>9:16</td><td>テロップあり</td></tr><tr><td>02</td><td>02_<mark class=\"ph\">〇〇</mark>_15秒_縦9x16.mp4</td><td>15秒</td><td>9:16</td><td>テロップあり</td></tr><tr><td>03</td><td>03_<mark class=\"ph\">〇〇</mark>_15秒_横16x9.mp4</td><td>15秒</td><td>16:9</td><td>テロップあり</td></tr><tr><td>04</td><td>04_<mark class=\"ph\">〇〇</mark>_15秒_横16x9.mp4</td><td>15秒</td><td>16:9</td><td>テロップあり</td></tr></tbody></table></div>\n<div class=\"tpl-p\">2．修正履歴</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>回</th><th>ご指摘</th><th>対応</th><th>日付</th></tr><tr><td>初稿</td><td>—</td><td>提出</td><td>〇月〇日</td></tr><tr><td>1回目</td><td><mark class=\"ph\">〇〇</mark>のカットを短く</td><td>修正済み</td><td>〇月〇日</td></tr><tr><td>2回目</td><td>テロップの位置調整</td><td>修正済み</td><td>〇月〇日</td></tr></tbody></table></div>\n<div class=\"tpl-p\">3．使用素材とライセンス</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>種別</th><th>出所</th><th>ライセンス</th><th>備考</th></tr><tr><td>商品写真</td><td>貴社ご提供（8点）</td><td>貴社保有</td><td>加工は色調補正のみ</td></tr><tr><td>BGM</td><td><mark class=\"ph\">〇〇</mark>（商用可）</td><td>商用利用可・クレジット不要</td><td>2曲</td></tr><tr><td>テロップ</td><td>—</td><td>—</td><td>日本語はネイティブチェック済み</td></tr></tbody></table></div>\n<div class=\"tpl-p\">4．生成AIの使用箇所</div>\n<div class=\"tpl-p\">背景、光、カメラワーク、および一部の図形アニメーションを生成AIで制作しました。商品本体はすべて貴社ご提供の実写素材です。人物の生成は行っていません。広告出稿時は、各プラットフォームのAI開示項目にご記入ください。</div>\n<div class=\"tpl-p\">5．掲載時のお願い</div>\n<div class=\"tpl-p\">・配信開始日と配信面を教えていただけますと、次回の構成に反映します。</div>\n<div class=\"tpl-p\">・制作実績として公開してよい範囲を、〇月〇日までにご指定ください（既定は非公開）。</div>\n<div class=\"tpl-p\">6．次回のご提案</div>\n<div class=\"tpl-p\">来月は、反応の良かった訴求を横展開した2本と、新商品1本の計3本を提案します。ご希望本数をお知らせください。</div>", "text": "納品完了報告書\n株式会社〇〇　〇〇様　　納品日：〇〇〇〇年〇月〇日　　案件番号：AIV-〇〇〇〇-〇〇\n1．納品物\nNo\tファイル名\t尺\t比率\t備考\n01\t01_〇〇_15秒_縦9x16.mp4\t15秒\t9:16\tテロップあり\n02\t02_〇〇_15秒_縦9x16.mp4\t15秒\t9:16\tテロップあり\n03\t03_〇〇_15秒_横16x9.mp4\t15秒\t16:9\tテロップあり\n04\t04_〇〇_15秒_横16x9.mp4\t15秒\t16:9\tテロップあり\n2．修正履歴\n回\tご指摘\t対応\t日付\n初稿\t—\t提出\t〇月〇日\n1回目\t〇〇のカットを短く\t修正済み\t〇月〇日\n2回目\tテロップの位置調整\t修正済み\t〇月〇日\n3．使用素材とライセンス\n種別\t出所\tライセンス\t備考\n商品写真\t貴社ご提供（8点）\t貴社保有\t加工は色調補正のみ\nBGM\t〇〇（商用可）\t商用利用可・クレジット不要\t2曲\nテロップ\t—\t—\t日本語はネイティブチェック済み\n4．生成AIの使用箇所\n背景、光、カメラワーク、および一部の図形アニメーションを生成AIで制作しました。商品本体はすべて貴社ご提供の実写素材です。人物の生成は行っていません。広告出稿時は、各プラットフォームのAI開示項目にご記入ください。\n5．掲載時のお願い\n・配信開始日と配信面を教えていただけますと、次回の構成に反映します。\n・制作実績として公開してよい範囲を、〇月〇日までにご指定ください（既定は非公開）。\n6．次回のご提案\n来月は、反応の良かった訴求を横展開した2本と、新商品1本の計3本を提案します。ご希望本数をお知らせください。"}, {"id": "tpl07", "no": "07", "group": "对外文书", "name": "請求書", "desc": "正式发票，含金额明细与汇款信息", "ic": "invoice", "html": "<div class=\"tpl-p\">請求書</div>\n<div class=\"tpl-p\">請求書番号：AIV-INV-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>-<mark class=\"ph\">〇〇</mark>　　発行日：<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>年〇月〇日</div>\n<div class=\"tpl-p\">株式会社<mark class=\"ph\">〇〇</mark>　<mark class=\"ph\">〇〇</mark>様</div>\n<div class=\"tpl-p\">ご請求金額：<mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇円（税込）</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>品目</th><th>数量</th><th>単価（円）</th><th>金額（円）</th></tr><tr><td>ショート動画制作（15秒）</td><td>4本</td><td><mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇</td><td><mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇</td></tr><tr><td>小計（税抜）</td><td></td><td></td><td><mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇</td></tr><tr><td>消費税（10%）</td><td></td><td></td><td><mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇</td></tr><tr><td>合計（税込）</td><td></td><td></td><td><mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇</td></tr></tbody></table></div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>項目</th><th>内容</th></tr><tr><td>お支払期日</td><td><mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>年〇月末日</td></tr><tr><td>振込先</td><td><mark class=\"ph\">〇〇</mark>銀行 <mark class=\"ph\">〇〇</mark>支店 普通 <mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>〇（名義：<mark class=\"ph\">〇〇</mark>）</td></tr><tr><td>振込手数料</td><td>貴社にてご負担をお願いいたします</td></tr><tr><td>備考</td><td>対象案件：AIV-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>-<mark class=\"ph\">〇〇</mark>（納品日 〇月〇日）</td></tr></tbody></table></div>\n<div class=\"tpl-p\"><mark class=\"ph\">〇〇</mark>（氏名／屋号）</div>\n<div class=\"tpl-p\">〒<mark class=\"ph\">〇〇</mark>〇-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>　東京都<mark class=\"ph\">〇〇</mark>区<mark class=\"ph\">〇〇</mark> <mark class=\"ph\">〇〇</mark>ビル〇F／Tel：03-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>-<mark class=\"ph\">〇〇</mark><mark class=\"ph\">〇〇</mark>／Mail：<mark class=\"ph\">〇〇</mark>@<mark class=\"ph\">〇〇</mark>.jp</div>\n<div class=\"tpl-p\">適格請求書発行事業者登録番号：登録済みの場合のみ記載</div>", "text": "請求書\n請求書番号：AIV-INV-〇〇〇〇-〇〇　　発行日：〇〇〇〇年〇月〇日\n株式会社〇〇　〇〇様\nご請求金額：〇〇〇,〇〇〇円（税込）\n品目\t数量\t単価（円）\t金額（円）\nショート動画制作（15秒）\t4本\t〇〇,〇〇〇\t〇〇〇,〇〇〇\n小計（税抜）\t\t\t〇〇〇,〇〇〇\n消費税（10%）\t\t\t〇〇,〇〇〇\n合計（税込）\t\t\t〇〇〇,〇〇〇\n項目\t内容\nお支払期日\t〇〇〇〇年〇月末日\n振込先\t〇〇銀行 〇〇支店 普通 〇〇〇〇〇〇〇（名義：〇〇）\n振込手数料\t貴社にてご負担をお願いいたします\n備考\t対象案件：AIV-〇〇〇〇-〇〇（納品日 〇月〇日）\n〇〇（氏名／屋号）\n〒〇〇〇-〇〇〇〇　東京都〇〇区〇〇 〇〇ビル〇F／Tel：03-〇〇〇〇-〇〇〇〇／Mail：〇〇@〇〇.jp\n適格請求書発行事業者登録番号：登録済みの場合のみ記載"}, {"id": "tpl08", "no": "08", "group": "对外文书", "name": "契約条件チェックリスト", "desc": "商务条件核对15项，谈条件或交律师参考", "ic": "contract", "html": "<div class=\"tpl-note\">用途：与客户或分包方谈条件时逐条对照，也可直接作为契約書的目录交给行政书士或律师。每条左边是必须谈定的内容，右边是日文表述参考。</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>項目</th><th>記載する内容</th><th>表現例</th></tr><tr><td>委託業務の内容</td><td>制作物の種類・尺・本数・用途</td><td>乙は、甲に対し、SNS広告用ショート動画（15〜30秒）〇本を制作し納品する</td></tr><tr><td>納品物の仕様</td><td>解像度・比率・形式・付属物</td><td>MP4形式、縦9:16／横16:9、字幕データ（SRT）を含む</td></tr><tr><td>納期</td><td>初稿日と最終納品日を分ける</td><td>初稿：〇年〇月〇日、最終納品：〇年〇月〇日</td></tr><tr><td>修正の範囲</td><td>無償回数と超過分の単価</td><td>初稿後の修正は2回まで無償。3回目以降は1回<mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇円（税別）</td></tr><tr><td>検収</td><td>期間とみなし検収</td><td>納品後5営業日以内に異議がない場合、検収完了とみなす</td></tr><tr><td>委託料金</td><td>金額・税別か税込か・内訳</td><td>月額<mark class=\"ph\">〇〇</mark>〇,<mark class=\"ph\">〇〇</mark>〇円（税別）</td></tr><tr><td>支払条件</td><td>着手金・残金・支払期日</td><td>着手金50％を発注時、残金50％を納品月の末日締め翌月末払い</td></tr><tr><td>著作権の帰属</td><td>譲渡時点と範囲</td><td>納品物の著作権は、残金の支払完了時に甲へ譲渡する</td></tr><tr><td>素材の権利</td><td>提供素材の責任分界</td><td>甲提供素材については、甲が使用許諾を取得しているものとする</td></tr><tr><td>生成AIの取扱い</td><td>使用の開示と免責</td><td>本業務では生成AIを使用する。乙はその箇所を明示し、甲は広告出稿時に所定の開示を行う</td></tr><tr><td>秘密保持</td><td>範囲と期間</td><td>双方は、本業務で知り得た秘密情報を第三者に開示しない</td></tr><tr><td>再委託</td><td>可否と責任の所在</td><td>乙は業務の一部を第三者に再委託できる。ただし、乙が責任を負う</td></tr><tr><td>契約不適合責任</td><td>期間と対応</td><td>納品後〇日以内の不具合は無償で修正する</td></tr><tr><td>準拠法・管轄</td><td>適用する法と裁判所</td><td>本契約は日本法に準拠し、<mark class=\"ph\">〇〇</mark>地方裁判所を第一審の専属的合意管轄とする</td></tr></tbody></table></div>\n<div class=\"tpl-note\">注：本表仅为条件清单，不构成合同文本。正式契約書请行政书士或律师定稿，尤其是再委託、著作権譲渡、生成AI免责三条。</div>", "text": "用途：与客户或分包方谈条件时逐条对照，也可直接作为契約書的目录交给行政书士或律师。每条左边是必须谈定的内容，右边是日文表述参考。\n項目\t記載する内容\t表現例\n委託業務の内容\t制作物の種類・尺・本数・用途\t乙は、甲に対し、SNS広告用ショート動画（15〜30秒）〇本を制作し納品する\n納品物の仕様\t解像度・比率・形式・付属物\tMP4形式、縦9:16／横16:9、字幕データ（SRT）を含む\n納期\t初稿日と最終納品日を分ける\t初稿：〇年〇月〇日、最終納品：〇年〇月〇日\n修正の範囲\t無償回数と超過分の単価\t初稿後の修正は2回まで無償。3回目以降は1回〇〇,〇〇〇円（税別）\n検収\t期間とみなし検収\t納品後5営業日以内に異議がない場合、検収完了とみなす\n委託料金\t金額・税別か税込か・内訳\t月額〇〇〇,〇〇〇円（税別）\n支払条件\t着手金・残金・支払期日\t着手金50％を発注時、残金50％を納品月の末日締め翌月末払い\n著作権の帰属\t譲渡時点と範囲\t納品物の著作権は、残金の支払完了時に甲へ譲渡する\n素材の権利\t提供素材の責任分界\t甲提供素材については、甲が使用許諾を取得しているものとする\n生成AIの取扱い\t使用の開示と免責\t本業務では生成AIを使用する。乙はその箇所を明示し、甲は広告出稿時に所定の開示を行う\n秘密保持\t範囲と期間\t双方は、本業務で知り得た秘密情報を第三者に開示しない\n再委託\t可否と責任の所在\t乙は業務の一部を第三者に再委託できる。ただし、乙が責任を負う\n契約不適合責任\t期間と対応\t納品後〇日以内の不具合は無償で修正する\n準拠法・管轄\t適用する法と裁判所\t本契約は日本法に準拠し、〇〇地方裁判所を第一審の専属的合意管轄とする\n注：本表仅为条件清单，不构成合同文本。正式契約書请行政书士或律师定稿，尤其是再委託、著作権譲渡、生成AI免责三条。"}, {"id": "tpl09", "no": "09", "group": "内部工具", "name": "顧客リストと案件台帳", "desc": "客户表+案件台账，分开管理线索与成交", "ic": "ledger", "html": "<div class=\"tpl-p\">两张表分开用：客户表管“还没成交的”，案件台账管“已经成交的”。混在一张表里，最后既看不清进度，也算不出毛利。</div>\n<div class=\"tpl-p\">客户表（每周维护）</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>字段</th><th>怎么填</th><th>示例</th></tr><tr><td>ブランド名</td><td>广告主名称，照抄广告库</td><td><mark class=\"ph\">〇〇</mark>商会</td></tr><tr><td>官网</td><td>独立站链接，非平台店</td><td>https://<mark class=\"ph\">〇〇</mark>.jp</td></tr><tr><td>品类</td><td>按メイン商品归类</td><td>キャンプ用品</td></tr><tr><td>广告现状</td><td>在投条数、开始日、素材类型</td><td>2条／9月12日开始／商品图为主</td></tr><tr><td>联系人</td><td>担当者名与职务</td><td><mark class=\"ph\">〇〇</mark>様（マーケティング）</td></tr><tr><td>渠道</td><td>邮箱／表单／LinkedIn</td><td>お問い合わせフォーム</td></tr><tr><td>切入点</td><td>一句话，写清你准备说什么</td><td>篝火场景缺失，可做氛围短片</td></tr><tr><td>状态</td><td>未送信／送信済／返信／提案／受注／見送り</td><td>提案</td></tr><tr><td>次回連絡日</td><td>按 5 次节奏排</td><td>12月23日（3日目フォロー）</td></tr></tbody></table></div>\n<div class=\"tpl-p\">案件台账（成交后建行）</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>字段</th><th>说明</th></tr><tr><td>案件番号</td><td>AIV-年月日-序号，与見積書、請求書一致</td></tr><tr><td>顧客／内容</td><td>客户名与制作本数、尺</td></tr><tr><td>受注日／納期</td><td>两个日期都要有，用来算交付周期</td></tr><tr><td>着手金／残金</td><td>入金日，未入金写“未”</td></tr><tr><td>修正回数</td><td>实际发生轮数，用来校准报价</td></tr><tr><td>実工数</td><td>自己投入的小时数，含沟通</td></tr><tr><td>分包成本</td><td>付给制作团队的金额</td></tr><tr><td>毛利</td><td>（售价−分包−手续费）÷售价</td></tr></tbody></table></div>", "text": "两张表分开用：客户表管“还没成交的”，案件台账管“已经成交的”。混在一张表里，最后既看不清进度，也算不出毛利。\n客户表（每周维护）\n字段\t怎么填\t示例\nブランド名\t广告主名称，照抄广告库\t〇〇商会\n官网\t独立站链接，非平台店\thttps://〇〇.jp\n品类\t按メイン商品归类\tキャンプ用品\n广告现状\t在投条数、开始日、素材类型\t2条／9月12日开始／商品图为主\n联系人\t担当者名与职务\t〇〇様（マーケティング）\n渠道\t邮箱／表单／LinkedIn\tお問い合わせフォーム\n切入点\t一句话，写清你准备说什么\t篝火场景缺失，可做氛围短片\n状态\t未送信／送信済／返信／提案／受注／見送り\t提案\n次回連絡日\t按 5 次节奏排\t12月23日（3日目フォロー）\n案件台账（成交后建行）\n字段\t说明\n案件番号\tAIV-年月日-序号，与見積書、請求書一致\n顧客／内容\t客户名与制作本数、尺\n受注日／納期\t两个日期都要有，用来算交付周期\n着手金／残金\t入金日，未入金写“未”\n修正回数\t实际发生轮数，用来校准报价\n実工数\t自己投入的小时数，含沟通\n分包成本\t付给制作团队的金额\n毛利\t（售价−分包−手续费）÷售价"}, {"id": "tpl10", "no": "10", "group": "内部工具", "name": "价格计算表", "desc": "加价率→毛利率→净利换算，报价前先算清", "ic": "price", "html": "<div class=\"tpl-p\">每接一类新客户之前，先把这张表填一遍。填不出数字，说明成本结构还没搞清，先别报价。</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>项目</th><th>算式／口径</th><th>示例</th></tr><tr><td>分包单价（1本）</td><td>制作团队报价</td><td><mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇円</td></tr><tr><td>加价率</td><td>自己的取数，通常30—60%</td><td>40%</td></tr><tr><td>对客单价</td><td>分包单价×（1＋加价率）</td><td><mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇円</td></tr><tr><td>毛利率</td><td>加价率÷（1＋加价率）</td><td>29%</td></tr><tr><td>收款手续费</td><td>对客单价×3—5%</td><td>−<mark class=\"ph\">〇〇</mark>〇円</td></tr><tr><td>免费改稿成本</td><td>每轮〇小时×自己的时薪</td><td>−<mark class=\"ph\">〇〇</mark>〇円</td></tr><tr><td>单本净利</td><td>对客单价−分包−手续费−改稿成本</td><td><mark class=\"ph\">〇〇</mark>,<mark class=\"ph\">〇〇</mark>〇円</td></tr></tbody></table></div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>加价率</th><th>对应毛利率</th><th>适用情形</th></tr><tr><td>30%</td><td>23%</td><td>首单、试单，用来换案例</td></tr><tr><td>40%</td><td>29%</td><td>常规单本报价</td></tr><tr><td>50%</td><td>33%</td><td>含选题策划或加急</td></tr><tr><td>60%</td><td>38%</td><td>客户指定档期、要求多版本</td></tr></tbody></table></div>\n<div class=\"tpl-note\">注：加价率与毛利率的换算为 加价率÷（1＋加价率）。报价按“成片＋包月”，不按小时、不按生成次数。</div>", "text": "每接一类新客户之前，先把这张表填一遍。填不出数字，说明成本结构还没搞清，先别报价。\n项目\t算式／口径\t示例\n分包单价（1本）\t制作团队报价\t〇〇,〇〇〇円\n加价率\t自己的取数，通常30—60%\t40%\n对客单价\t分包单价×（1＋加价率）\t〇〇,〇〇〇円\n毛利率\t加价率÷（1＋加价率）\t29%\n收款手续费\t对客单价×3—5%\t−〇〇〇円\n免费改稿成本\t每轮〇小时×自己的时薪\t−〇〇〇円\n单本净利\t对客单价−分包−手续费−改稿成本\t〇〇,〇〇〇円\n加价率\t对应毛利率\t适用情形\n30%\t23%\t首单、试单，用来换案例\n40%\t29%\t常规单本报价\n50%\t33%\t含选题策划或加急\n60%\t38%\t客户指定档期、要求多版本\n注：加价率与毛利率的换算为 加价率÷（1＋加价率）。报价按“成片＋包月”，不按小时、不按生成次数。"}, {"id": "tpl11", "no": "11", "group": "内部工具", "name": "交付前チェックリスト", "desc": "13项视频交付前检查，5分钟挡返工", "ic": "check", "html": "<div class=\"tpl-p\">每次交付前逐条过一遍，五分钟左右，能挡掉绝大多数返工。</div>\n<div class=\"tpl-p\">时长是否落在 15 秒或 30 秒的允许误差内（±0.3 秒）。</div>\n<div class=\"tpl-p\">分辨率与比例是否正确（1080×1920／1920×1080），有无黑边。</div>\n<div class=\"tpl-p\">字幕日文是否经过母语校对，有无错字、助词错误、敬语混用。</div>\n<div class=\"tpl-p\">商品颜色、logo、包装文字是否与实物一致，AI 是否改动了细节。</div>\n<div class=\"tpl-p\">BGM、字体、素材是否均为商用可用，来源是否已记录。</div>\n<div class=\"tpl-p\">AI 生成部分是否已标注，交付报告里是否写明。</div>\n<div class=\"tpl-p\">公司名、品牌名的写法是否与客户官网一致（株式会社的位置、全角半角）。</div>\n<div class=\"tpl-p\">音声有无按客户要求（有旁白／无旁白）处理。</div>\n<div class=\"tpl-p\">文件命名是否符合约定规则，是否控制在 10MB 以内或改用链接交付。</div>\n<div class=\"tpl-p\">是否已在手机实机上播放确认（竖版尤其要看）。</div>\n<div class=\"tpl-p\">納品完了報告書、素材一覧是否已附上。</div>\n<div class=\"tpl-p\">邮件里是否写明修正截止日与“逾期按次回处理”。</div>", "text": "每次交付前逐条过一遍，五分钟左右，能挡掉绝大多数返工。\n时长是否落在 15 秒或 30 秒的允许误差内（±0.3 秒）。\n分辨率与比例是否正确（1080×1920／1920×1080），有无黑边。\n字幕日文是否经过母语校对，有无错字、助词错误、敬语混用。\n商品颜色、logo、包装文字是否与实物一致，AI 是否改动了细节。\nBGM、字体、素材是否均为商用可用，来源是否已记录。\nAI 生成部分是否已标注，交付报告里是否写明。\n公司名、品牌名的写法是否与客户官网一致（株式会社的位置、全角半角）。\n音声有无按客户要求（有旁白／无旁白）处理。\n文件命名是否符合约定规则，是否控制在 10MB 以内或改用链接交付。\n是否已在手机实机上播放确认（竖版尤其要看）。\n納品完了報告書、素材一覧是否已附上。\n邮件里是否写明修正截止日与“逾期按次回处理”。"}, {"id": "tpl12", "no": "12", "group": "内部工具", "name": "周度运营日历", "desc": "单人每周5小时的获客交付节奏", "ic": "calendar", "html": "<div class=\"tpl-p\">单人能跑的节奏是每周 5 小时左右，集中在这几个时段，不要摊成每天刷一遍。</div>\n<div class=\"tw\"><table class=\"tpl-table\"><tbody><tr><th>时间</th><th>做什么</th><th>时长</th></tr><tr><td>周一</td><td>补名单（+15 家）、发出上周待发的提案</td><td>90 分钟</td></tr><tr><td>周二</td><td>首触 10—15 封，按客户表逐封改写开头一句</td><td>60 分钟</td></tr><tr><td>周三</td><td>3 日目跟进、回信处理、安排通话</td><td>45 分钟</td></tr><tr><td>周四</td><td>制作与修正（按交付排期）</td><td>按需</td></tr><tr><td>周五</td><td>交付、发报告、30 分钟复盘三个数字</td><td>60 分钟</td></tr><tr><td>月末</td><td>月次报告、紹介依頼、更新价格计算表</td><td>60 分钟</td></tr></tbody></table></div>\n<div class=\"tpl-p\">复盘记录触达回复率、提案成交率、实际毛利与投入工时。样本量较小时仅作方向参考；结合回复内容、报价反馈和交付体验调整定位、样片或报价。</div>", "text": "单人能跑的节奏是每周 5 小时左右，集中在这几个时段，不要摊成每天刷一遍。\n时间\t做什么\t时长\n周一\t补名单（+15 家）、发出上周待发的提案\t90 分钟\n周二\t首触 10—15 封，按客户表逐封改写开头一句\t60 分钟\n周三\t3 日目跟进、回信处理、安排通话\t45 分钟\n周四\t制作与修正（按交付排期）\t按需\n周五\t交付、发报告、30 分钟复盘三个数字\t60 分钟\n月末\t月次报告、紹介依頼、更新价格计算表\t60 分钟\n复盘记录触达回复率、提案成交率、实际毛利与投入工时。样本量较小时仅作方向参考；结合回复内容、报价反馈和交付体验调整定位、样片或报价。"}];
+
+const ICONS={users:'<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',money:'<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',check:'<svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',calendar:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',bell:'<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',lock:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
  'filter':'<svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>',
  'mail':'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
  'chat':'<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>',
@@ -955,7 +1054,21 @@ let clientFilterVal='all',vendorFilterVal='all',gaFilterVal='all',teamLang='zh';
 function uid(p){return (p||'x')+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function nowStr(){const d=new Date();return todayStr()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
-function defaultChecklist(){const d=[['版权','只用可商用授权的素材、音乐、字体'],['版权','分包合同加版权追责条款'],['版权','交付时附素材来源清单'],['AI披露','交付标注「含 AI 生成内容」'],['AI披露','提醒客户在投放端勾选披露项（TikTok）'],['收款','第一单前问清银行与税务，确定收款工具'],['收款','关注个人 5 万美元结汇额度，超额备交易材料'],['合同','写死交付清单 + 免费 2 轮修改 + 定稿节点'],['合同','超出改稿按轮另收费'],['合同','预付 30–50%，初稿中期款，定稿尾款，不垫资']];return d.map((x,i)=>({id:'chk'+i,cat:x[0],title:x[1],done:false}));}
+function defaultChecklist(){const d=[
+ ['时长规格','时长落在 15 秒或 30 秒允许误差内（±0.3 秒）'],
+ ['时长规格','分辨率与比例正确（1080×1920／1920×1080），无黑边'],
+ ['字幕文案','日文母语校对，无错字、助词错误、敬语混用'],
+ ['字幕文案','商品颜色、logo、包装文字与实物一致，AI 未改动细节'],
+ ['素材版权','BGM、字体、素材均为商用可用，来源已记录'],
+ ['AI合规','AI 生成部分已标注，交付报告写明使用箇所'],
+ ['字幕文案','公司名、品牌名写法与客户官网一致（株式会社位置、全角半角）'],
+ ['时长规格','音声按客户要求处理（有旁白／无旁白）'],
+ ['文件交付','文件命名符合约定，控制在 10MB 以内或改用链接交付'],
+ ['文件交付','已在手机实机播放确认（竖版尤其要看）'],
+ ['文件交付','納品完了報告書、素材一覧已附上'],
+ ['报告邮件','邮件写明修正截止日与「逾期按次回处理」'],
+ ['报告邮件','生成AI 使用箇所已在报告中明示，出稿开示项已告知']
+];return d.map((x,i)=>({id:'qchk'+i,cat:x[0],title:x[1],done:false}));}
 function defaultRoadmap(){return [
   {id:'r1',dot:'g',label:'验证期',text:'个人身份跑 10–20 单，分包 3–5 个团队'},
   {id:'r2',dot:'o',label:'公司化',text:'注册公司 + 建 SOP + 官网案例包'},
@@ -988,6 +1101,7 @@ function getLocal(){try{
   if(!d._paSeeded){d.publicAccounts=(d.publicAccounts&&d.publicAccounts.length)?d.publicAccounts:def.publicAccounts;d._paSeeded=true;dirty=true;}
   if(!d.memos||typeof d.memos!=='object'){d.memos={};dirty=true;}
   if(!Array.isArray(d.checklist)||!d.checklist.length){d.checklist=def.checklist;dirty=true;}
+  if(!d._chk13){var oldChecked={};(d.checklist||[]).forEach(function(c){if(c.done)oldChecked[c.title]=1;});d.checklist=def.checklist.map(function(c){return Object.assign({},c,{done:!!oldChecked[c.title]});});d._chk13=true;dirty=true;}
   if(!d.settings){d.settings=def.settings;dirty=true;}
   if(dirty)localStorage.setItem(SYNC_KEY,JSON.stringify(d));
   return d;
@@ -1144,7 +1258,7 @@ let curPage='home';
 function toggleFab(force){const m=$('fabMenu'),o=$('fabOverlay');const show=force===undefined?!m.classList.contains('show'):force;
   if(show){const items=FAB_MENU[curPage]||[];if(!items.length){toast('当前页面无添加项');return;}m.innerHTML=items.map(i=>'<div class="fab-item" onclick="'+i[2]+'()"><span class="fi">'+i[0]+'</span>'+i[1]+'</div>').join('');m.classList.add('show');o.classList.add('show');}
   else{m.classList.remove('show');o.classList.remove('show');}}
-const SUB_PAGES=['profileEdit','meetings','roadmap','tasks','publicAccounts','memo','team','gameacc','notifications','leads'];
+const SUB_PAGES=['profileEdit','meetings','roadmap','tasks','publicAccounts','memo','team','gameacc','notifications','leads','docs','calc'];
 function goPage(p){
   if((p==='gameacc')&&CU!==OWNER){toast('无权访问');return;}
   curPage=p;
@@ -1163,7 +1277,7 @@ function goPage(p){
 }
 const PAGE_TITLES={home:'工作台首页',clients:'客户 · 订单',vendors:'分包商',portfolio:'作品 · 报价',compliance:'合规风控',
   tasks:'任务中心',leads:'获客线索',meetings:'会议记录',notifications:'消息通知',publicAccounts:'公用账号',memo:'我的备忘录',
-  roadmap:'创业路线',team:'团队介绍',profile:'个人设置',profileEdit:'编辑资料',gameacc:'游戏账号'};
+  roadmap:'创业路线',team:'团队介绍',profile:'个人设置',profileEdit:'编辑资料',gameacc:'游戏账号',docs:'文书模板中心',calc:'报价计算器'};
 
 /* ═══ LOGIN / PERM ═══ */
 function isOwner(){return CU===OWNER;}
@@ -1205,11 +1319,11 @@ function initApp(){
 }
 function soupOfDay(){const a=['你卖的不是「生成视频」，而是策略、合规与稳定交付 —— 工具会被替代，流程与客户信任不会。','按「成片 + 包月」报价，不按小时、不按生成次数。预付 30–50%，绝不垫资。','免费改稿控制在 2 轮以内，超出按轮另收费 —— 改稿是毛利最大的敌人。','低价没有护城河。打包服务 + 垂直场景才能守住毛利。','拿到 10 单真实数据前，不注册公司、不租办公室、不招全职。','每一单都记录：报价、分包成本、改稿轮数、回款时间、客户反馈。数据说了算。'];const d=new Date();return a[Math.floor(d.getTime()/86400000)%a.length];}
 /* ═══ RENDER CORE ═══ */
-function renderAll(){['home','clients','leads','vendors','portfolio','compliance','profile','profileEdit','meetings','roadmap','tasks','publicAccounts','memo','team','notifications'].forEach(p=>renderPage(p));if(CU===OWNER)renderPage('gameacc');updateBadges();}
+function renderAll(){['home','clients','leads','vendors','portfolio','compliance','profile','profileEdit','meetings','roadmap','tasks','publicAccounts','memo','team','notifications','docs','calc'].forEach(p=>renderPage(p));if(CU===OWNER)renderPage('gameacc');updateBadges();}
 function renderPage(p){
   const fn={home:renderHome,clients:renderClients,leads:renderLeads,vendors:renderVendors,portfolio:renderPortfolio,compliance:renderCompliance,
     profile:renderProfileDynamic,profileEdit:renderProfileEdit,meetings:renderMeetings,roadmap:renderRoadmap,
-    tasks:renderTasks,publicAccounts:renderPubAcc,memo:renderMemo,team:renderTeam,gameacc:renderGameAcc,notifications:renderNotifications}[p];
+    tasks:renderTasks,publicAccounts:renderPubAcc,memo:renderMemo,team:renderTeam,gameacc:renderGameAcc,notifications:renderNotifications,docs:renderDocTemplates,calc:renderCalc}[p];
   if(fn)fn();
 }
 function calcMetrics(){const s=getLocal(),cs=s.clients;const reached=cs.length;const replied=cs.filter(c=>['已回复','试单','付费','复购'].includes(c.status)).length;const paid=cs.filter(c=>['付费','复购'].includes(c.status)).length;
@@ -1247,7 +1361,7 @@ function renderHome(){
   const mineTasks=s.assignedTasks.filter(t=>t.to===CU&&!t.done);
   $('homeTasks').innerHTML=mineTasks.length?mineTasks.slice(0,5).map(t=>'<div class="item" style="margin-bottom:7px"><div class="item-title" style="font-size:12px">'+esc(t.title)+'</div><div class="item-meta">来自 '+esc(s.users[t.from]?s.users[t.from].nick:'CEO')+' · '+esc(t.createdAt||'')+'</div></div>').join(''):'<div class="empty">暂无指派给你的任务</div>';
   $('homeActs').innerHTML=s.activities.length?s.activities.slice(0,6).map(a=>'<div style="display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border2)"><span style="font-size:10px;color:var(--hint);white-space:nowrap">'+esc(a.time||'')+'</span><span style="font-size:12px;color:var(--sub);line-height:1.5">'+esc(a.text||'')+'</span></div>').join(''):'<div class="empty"><span class="empty-ico">◌</span>暂无动态<br/>新增客户、派发任务或记录跟进后，这里会显示时间线</div>';
-  renderQuickStats(m);renderRisk();renderNextActions();renderKeyClients();
+  renderQuickStats(m);renderRisk();renderNextActions();renderKeyClients();renderWeekBoard();
 }
 function renderQuickStats(m){const s=getLocal(),el=$('homeQuickStats');if(!el)return;
   const mine=s.assignedTasks.filter(t=>t.to===CU&&!t.done).length;
@@ -1325,7 +1439,7 @@ function renderCompliance(){
     if(prev&&Array.prototype.some.call(sel.options,function(op){return op.value===prev;}))sel.value=prev;}
   const risks=[['验收主观、无限改稿','合同写死交付清单、免费 2 轮修改、定稿节点；超出按轮另收费'],['版权与素材授权','只用可商用授权素材/音乐/字体；分包合同加版权追责；交付附来源清单'],['AI 内容披露合规','交付标注「含 AI 生成内容」；提醒客户在投放端勾选披露项'],['收款与外汇','个人结汇年度 5 万美元额度；单量上来改公司主体；第一单前问清银行税务'],['跳单','你掌握客户沟通与策略；分包合同写保密与竞业条款'],['AI 结果不稳定','按「成片」而非「生成次数」报价；提前告知 AI 是辅助非一键成片'],['低端价格内卷','做包月打包 + 垂直场景，不卖单条低价剪辑']];
   if($('complianceRiskList'))$('complianceRiskList').innerHTML=risks.map(function(r){return '<div class="risk"><div class="risk-t">'+r[0]+'</div><div class="risk-d">'+r[1]+'</div></div>';}).join('');
-  renderDeliveryCheck();renderChkTemplate();
+  renderDeliveryCheck();renderChkTemplate();renderContractList();
 }
 function renderDeliveryCheck(){
   const s=getLocal(),val=complianceOrderVal(),box=$('deliveryCheckList'),act=$('deliveryAction'),prog=$('deliveryProgress'),info=$('deliveryOrderInfo');
@@ -1938,7 +2052,7 @@ function printView(){const w=window.open('','_blank');if(!w){toast('请允许弹
 }
 
 /* 初始化增强模块 */
-function initEnhanced(){initQuickSet();renderRisk();renderNextActions();renderKeyClients();renderLeads();}
+function initEnhanced(){initQuickSet();renderRisk();renderNextActions();renderKeyClients();renderLeads();renderContractList();}
 
 
 /* ═══ 表单校验增强（Q-07 / Q-16）═══ */
@@ -2024,6 +2138,115 @@ function resetIdle(){if(_idleTimer)clearTimeout(_idleTimer);
     if(localStorage.getItem('av_remember')==='1'){resetIdle();return;}
     logout();toast('长时间无操作，已自动锁定');},30*60*1000);}
 ['click','keydown','scroll','mousemove'].forEach(ev=>document.addEventListener(ev,()=>{if(CU)resetIdle();},{passive:true}));
+
+
+/* ═══════════════════════════════════════════
+   对日接单作战平台 · 文书/报价/合同/运营模块
+   ═══════════════════════════════════════════ */
+
+/* ---- 文书模板中心 ---- */
+let tplGroup='全部', tplCur=null;
+function renderDocTemplates(){
+  const groups=['全部','对外文书','邮件文面','内部工具'];
+  const gf=$('tplFilter');
+  if(gf)gf.innerHTML=groups.map(g=>'<button class="fbtn '+(g===tplGroup?'on':'')+'" onclick="tplGroup=\''+g+'\';renderDocTemplates()">'+g+'</button>').join('');
+  let list=DOC_TPLS.filter(t=>tplGroup==='全部'||t.group===tplGroup);
+  const box=$('tplList');if(!box)return;
+  box.innerHTML=list.map(t=>'<div class="tpl-card" onclick="openTpl(\''+t.id+'\')">'+
+    '<div class="tpl-card-top"><span class="tpl-no">'+esc(t.no)+'</span><span class="badge gray" style="font-size:9px">'+esc(t.group)+'</span></div>'+
+    '<div class="tpl-name">'+esc(t.name)+'</div><div class="tpl-desc">'+esc(t.desc)+'</div>'+
+    '<div class="tpl-card-foot"><span>〇〇 占位符 '+countPh(t.text)+' 处</span><span>查看 / 复制 →</span></div></div>').join('');
+}
+function countPh(t){return (t.match(/〇〇/g)||[]).length;}
+function openTpl(id){
+  const t=DOC_TPLS.find(x=>x.id===id);if(!t)return;tplCur=t;
+  openSheet(t.no+' · '+t.name,
+    '<div class="tpl-toolbar"><span class="tpl-hint">'+esc(t.desc)+'　·　<span class="ph">〇〇</span> 为待替换项</span>'+
+    '<div class="tpl-actions"><button class="mini-btn" onclick="copyTplPlain()">复制全文</button><button class="mini-btn" onclick="copyTplFilled()">替换后复制</button></div></div>'+
+    '<div id="tplFillWrap" style="display:none;margin-bottom:12px"><div class="frow"><label>批量替换 〇〇 为</label><input id="tplFillVal" placeholder="输入客户名等，替换所有 〇〇" oninput="previewTplFill()"/></div><div id="tplFillTip" style="font-size:11px;color:var(--hint)"></div></div>'+
+    '<div class="tpl-doc" id="tplDoc">'+t.html+'</div>');
+}
+function copyTplPlain(){if(!tplCur)return;copyTxt(tplCur.text,tplCur.name);}
+function copyTplFilled(){
+  const w=$('tplFillWrap');if(w&&w.style.display==='none'){w.style.display='';previewTplFill();return;}
+  const v=$('tplFillVal')?$('tplFillVal').value.trim():'';
+  if(!v){toast('请先填写替换内容');return;}
+  copyTxt(tplCur.text.replace(/〇〇/g,v),tplCur.name+'（已替换 '+v+'）');
+}
+function previewTplFill(){
+  const v=$('tplFillVal')?$('tplFillVal').value.trim():'';
+  const tip=$('tplFillTip'),doc=$('tplDoc');
+  if(tip)tip.textContent=v?('将把全部 '+countPh(tplCur.text)+' 处 〇〇 替换为「'+v+'」'):'';
+  if(doc)doc.innerHTML=v?tplCur.html.replace(/<mark class="ph">〇〇<\/mark>/g,esc(v)):tplCur.html;
+}
+
+/* ---- 报价计算器 ---- */
+const MARKUP_TABLE=[{rate:30,gp:23,use:'首单、试单，用来换案例'},{rate:40,gp:29,use:'常规单本报价'},{rate:50,gp:33,use:'含选题策划或加急'},{rate:60,gp:38,use:'客户指定档期、要求多版本'}];
+function renderCalc(){
+  const s=getLocal(),cfg=s.pricing||{cost:150000,rate:40,fee:4,reviseH:2,wage:3000};
+  if($('pc-cost'))$('pc-cost').value=cfg.cost;
+  if($('pc-rate'))$('pc-rate').value=cfg.rate;
+  if($('pc-fee'))$('pc-fee').value=cfg.fee;
+  if($('pc-reviseH'))$('pc-reviseH').value=cfg.reviseH;
+  if($('pc-wage'))$('pc-wage').value=cfg.wage;
+  const mt=$('markupTable');
+  if(mt)mt.innerHTML='<div class="markup-row markup-head"><span>加价率</span><span>对应毛利率</span><span>适用情形</span></div>'+MARKUP_TABLE.map(m=>'<div class="markup-row" onclick="applyMarkup('+m.rate+')" title="点击应用 '+m.rate+'%"><span class="mono">'+m.rate+'%</span><span class="mono" style="color:var(--green)">'+m.gp+'%</span><span>'+esc(m.use)+'</span></div>').join('');
+  calcPrice();
+}
+function calcPrice(){
+  const cost=Number(($('pc-cost')||{}).value)||0,rate=Number(($('pc-rate')||{}).value)||0;
+  const feePct=Number(($('pc-fee')||{}).value)||0,reviseH=Number(($('pc-reviseH')||{}).value)||0,wage=Number(($('pc-wage')||{}).value)||0;
+  const price=Math.round(cost*(1+rate/100)),gp=rate/(100+rate);
+  const fee=Math.round(price*feePct/100),revise=reviseH*wage,net=price-cost-fee-revise;
+  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+  set('cal-price',fmtMoney(price));set('cal-gp',Math.round(gp*100)+'%');set('cal-fee','-'+fmtMoney(fee));
+  set('cal-revise','-'+fmtMoney(revise));set('cal-net',fmtMoney(net));
+  const ne=$('cal-net');if(ne)ne.style.color=net>0?'var(--green)':'var(--red)';
+  const s=getLocal();s.pricing={cost,rate,fee:feePct,reviseH,wage};setLocal(s);
+}
+function applyMarkup(r){const e=$('pc-rate');if(e){e.value=r;calcPrice();toast('已应用加价率 '+r+'%');}}
+
+/* ---- 合同条件清单 ---- */
+const CONTRACT_ITEMS=[
+ ['委託業務の内容','制作物の種類・尺・本数・用途','乙は甲に対し、SNS広告用ショート動画（15〜30秒）〇本を制作し納品する'],
+ ['納品物の仕様','解像度・比率・形式・付属物','MP4形式、縦9:16／横16:9、字幕データ（SRT）を含む'],
+ ['納期','初稿日と最終納品日を分ける','初稿：〇年〇月〇日、最終納品：〇年〇月〇日'],
+ ['修正の範囲','無償回数と超過分の単価','初稿後の修正は2回まで無償。3回目以降は1回〇〇,〇〇〇円（税別）'],
+ ['検収','期間とみなし検収','納品後5営業日以内に異議がない場合、検収完了とみなす'],
+ ['委託料金','金額・税別か税込か・内訳','月額〇〇〇,〇〇〇円（税別）'],
+ ['支払条件','着手金・残金・支払期日','着手金50％を発注時、残金50％を納品月の末日締め翌月末払い'],
+ ['著作権の帰属','譲渡時点と範囲','納品物の著作権は、残金の支払完了時に甲へ譲渡する'],
+ ['素材の権利','提供素材の責任分界','甲提供素材については、甲が使用許諾を取得しているものとする'],
+ ['生成AIの取扱い','使用の開示と免責','本業務では生成AIを使用する。乙はその箇所を明示し、甲は広告出稿時に所定の開示を行う'],
+ ['秘密保持','範囲と期間','双方は、本業務で知り得た秘密情報を第三者に開示しない'],
+ ['再委託','可否と責任の所在','乙は業務の一部を第三者に再委託できる。ただし、乙が責任を負う'],
+ ['契約不適合責任','期間と対応','納品後〇日以内の不具合は無償で修正する'],
+ ['準拠法・管轄','適用する法と裁判所','本契約は日本法に準拠し、〇〇地方裁判所を第一審の専属的合意管轄とする']
+];
+function renderContractList(){
+  const el=$('contractList');if(!el)return;
+  el.innerHTML=CONTRACT_ITEMS.map((c,i)=>'<div class="contract-row"><span class="contract-no">'+(i+1)+'</span><div style="flex:1"><div class="contract-t">'+esc(c[0])+' <span style="color:var(--text-3);font-weight:400;font-size:11px">· '+esc(c[1])+'</span></div><div class="contract-d">'+esc(c[2]).replace(/〇〇/g,'<mark class="ph">〇〇</mark>')+'</div></div><button class="mini-btn" onclick="copyTxt(\''+esc(c[2]).replace(/'/g,"\\'")+'\',\'合同条款\')">复制</button></div>').join('');
+}
+
+/* ---- 周度运营看板 ---- */
+const WEEK_PLAN=[
+ ['周一','补名单 +15 家、发出上周待发的提案','90 分钟','w1'],
+ ['周二','首触 10—15 封，按客户表逐封改写开头一句','60 分钟','w2'],
+ ['周三','3 日目跟进、回信处理、安排通话','45 分钟','w3'],
+ ['周四','制作与修正（按交付排期）','按需','w4'],
+ ['周五','交付、发报告、30 分钟复盘三个数字','60 分钟','w5'],
+ ['月末','月次报告、紹介依頼、更新价格计算表','60 分钟','w6']
+];
+function renderWeekBoard(){
+  const el=$('weekBoard');if(!el)return;
+  const s=getLocal(),done=s.weekDone||{};
+  const today=new Date().getDay();const dayMap={1:'w1',2:'w2',3:'w3',4:'w4',5:'w5'};const todayKey=dayMap[today];
+  el.innerHTML=WEEK_PLAN.map(w=>'<div class="week-row '+(w[3]===todayKey?'today':'')+'"><div class="wk-box '+(done[w[3]]?'on':'')+'" onclick="toggleWeek(\''+w[3]+'\')">✓</div><span class="wk-day">'+w[0]+'</span><span class="wk-task">'+esc(w[1])+'</span><span class="wk-time">'+w[2]+'</span></div>').join('');
+}
+function toggleWeek(k){const s=getLocal();s.weekDone=s.weekDone||{};s.weekDone[k]=!s.weekDone[k];setLocal(s);pushLater();renderWeekBoard();}
+
+/* ---- 路由接入 ---- */
+const DOC_NEW_TITLES={docs:'文书模板',calc:'报价计算器'};
 </script>
 </body>
 </html>
