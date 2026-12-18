@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#FBF9F5"/>
 <meta name="description" content="AIVISTA — 商品写真からSNS広告用ショート動画を制作。AI Video Production for Japanese brands."/>
 <title>AIVISTA · Showreel</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-017"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-017"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-017"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-018"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-018"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-018"/>
 <style>
 :root{
   --paper:#FBF9F5;--paper-2:#F4F1EA;--ink:#14161A;--ink-2:#54575E;--ink-3:#8B8E95;
@@ -18,6 +18,12 @@
   --max:1080px;--ease:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+/* 中文用简体宋体/黑体，避免与日文字体逐字混排造成笔画风格不一 */
+html[lang^="zh"]{--serif:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif}
+html[lang^="zh"] .hero h1,html[lang^="zh"] .foot-cta h3,html[lang^="zh"] .empty h3,html[lang^="zh"] .card-title{letter-spacing:.03em;font-weight:500}
+.cjk-pn{display:inline-block;margin-right:-.34em}
+.pn-j{display:inline-block;margin-right:-.2em}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 70% at 50% -10%,rgba(176,141,87,.055),transparent 62%)}
@@ -34,10 +40,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,249,245,.82);backdro
 .logo .sub{display:block;font-size:8.5px;color:var(--ink-3);font-weight:500;letter-spacing:.34em;text-transform:uppercase;margin-top:4px}
 .hd-right{display:flex;align-items:center;gap:22px}
 .lang{display:flex;align-items:center;gap:14px}
-.lang button{position:relative;border:none;background:none;padding:2px 0;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--ink-3);cursor:pointer;transition:color .25s var(--ease)}
+.lang button{position:relative;display:inline-flex;align-items:center;height:fit-content;align-self:center;line-height:1.1;border:none;background:none;padding:0 0 6px;border-bottom:1px solid transparent;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--ink-3);cursor:pointer;transition:color .25s var(--ease),border-color .25s var(--ease)}
 .lang button:hover{color:var(--ink-2)}
 .lang button.on{color:var(--ink)}
-.lang button.on::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--gold)}
+.lang button.on{border-bottom-color:var(--gold)}
 .lang .sep{width:1px;height:9px;background:var(--line);display:block}
 .cta-top{background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:2px;font-size:11.5px;font-weight:600;letter-spacing:.1em;cursor:pointer;border:1px solid var(--ink);transition:background .25s var(--ease),color .25s var(--ease)}
 .cta-top:hover{background:transparent;color:var(--ink)}
@@ -47,9 +53,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,249,245,.82);backdro
 .eyebrow{display:flex;align-items:center;gap:14px;font-size:10.5px;font-weight:600;letter-spacing:.34em;color:var(--ink-3);text-transform:uppercase;margin-bottom:34px}
 .eyebrow::before{content:'';width:38px;height:1px;background:var(--gold)}
 .hero h1{font-family:var(--serif);font-size:clamp(33px,5.2vw,62px);font-weight:500;letter-spacing:.01em;line-height:1.34;max-width:16em;color:var(--ink)}
-.hero h1 span{color:var(--gold);position:relative;white-space:nowrap}
-.hero h1 span::after{content:'';position:absolute;left:0;right:0;bottom:-.06em;height:1px;background:linear-gradient(90deg,rgba(176,141,87,.45),rgba(176,141,87,0) 92%)}
-.hero-desc{font-size:14.5px;color:var(--ink-2);max-width:560px;margin-top:30px;line-height:2.05;letter-spacing:.01em}
+.hero h1 .hl{color:var(--gold);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:'';position:absolute;left:0;right:0;bottom:-.06em;height:1px;background:linear-gradient(90deg,rgba(176,141,87,.45),rgba(176,141,87,0) 92%)}
+.hero-desc{font-size:14.5px;color:var(--ink-2);max-width:620px;margin-top:30px;line-height:2.05;letter-spacing:.01em;text-wrap:pretty}
 .hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .hero-meta>div{padding:26px 52px 26px 0;margin-right:52px;border-right:1px solid var(--line)}
 .hero-meta>div:last-child{border-right:none;margin-right:0;padding-right:0}
@@ -88,7 +94,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,249,245,.82);backdro
 
 /* ── empty ── */
 .empty{text-align:center;padding:96px 20px;color:var(--ink-3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.empty .e-ico{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 26px;color:var(--gold);font-size:18px}
+.empty .e-ico{width:26px;height:1px;background:var(--gold);opacity:.55;margin:0 auto 28px}
 .empty h3{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink);margin-bottom:10px;letter-spacing:.03em}
 .empty p{font-size:12.5px;line-height:1.9;letter-spacing:.02em}
 .empty-cta{display:inline-block;margin-top:26px;font-size:11.5px;letter-spacing:.16em;color:var(--ink);padding-bottom:4px;border-bottom:1px solid rgba(176,141,87,.5);transition:color .3s var(--ease),border-color .3s var(--ease)}
@@ -100,7 +106,7 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
 .foot-brand .logo{color:#EDEAE4}
 .foot-brand .logo img{box-shadow:0 0 0 1px rgba(237,234,228,.16),0 12px 26px -16px rgba(0,0,0,.9)}
 .foot-brand .logo .sub{color:rgba(237,234,228,.42)}
-.foot-brand p{font-size:12.5px;color:rgba(237,234,228,.5);margin-top:22px;max-width:340px;line-height:2;letter-spacing:.02em}
+.foot-brand p{font-size:12.5px;color:rgba(237,234,228,.5);margin-top:22px;max-width:392px;line-height:2;letter-spacing:.02em;text-wrap:pretty}
 .foot-cta h3{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:500;letter-spacing:.03em;margin-bottom:14px;color:#F6F3ED}
 .foot-cta p{font-size:12.5px;color:rgba(237,234,228,.5);margin-bottom:26px;line-height:1.95;letter-spacing:.02em}
 .foot-mail{display:inline-block;font-size:13.5px;letter-spacing:.05em;color:#F6F3ED;padding-bottom:4px;border-bottom:1px solid rgba(201,168,106,.5);transition:border-color .3s var(--ease),color .3s var(--ease)}
@@ -132,8 +138,8 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
 @media(max-width:640px){
   .wrap{padding:0 20px}
   .hero h1{font-size:clamp(25px,7.2vw,34px);line-height:1.42;text-wrap:balance}
-  .hero h1 span{white-space:normal}
-  .hero h1 span::after{display:none}
+  .hero h1 .hl{white-space:normal}
+  .hero h1 .hl::after{display:none}
   .hd{gap:12px}
   .logo{font-size:12.5px;letter-spacing:.14em;gap:10px}
   .logo img{width:28px;height:28px}
@@ -166,7 +172,7 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
 <body>
 <header>
   <div class="wrap hd">
-    <a class="logo" href="./showcase.html"><img src="./icon192.png?v=20261218-017" alt="AIVISTA"/><span>AIVISTA<span class="sub">Showreel</span></span></a>
+    <a class="logo" href="./showcase.html"><img src="./icon192.png?v=20261218-018" alt="AIVISTA"/><span>AIVISTA<span class="sub">Showreel</span></span></a>
     <div class="hd-right">
       <div class="lang" role="group" aria-label="Language">
         <button data-l="zh" onclick="setLang('zh')">中</button>
@@ -184,7 +190,7 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
   <section class="hero">
     <div class="wrap">
       <div class="eyebrow" data-i18n="eyebrow">AI Video Production</div>
-      <h1 data-i18n="heroTitle">商品写真を、<span>動く広告</span>へ。</h1>
+      <h1 data-i18n="heroTitle">商品写真を<span class="pn-j">、</span><span class="hl">動く広告</span>へ。</h1>
       <p class="hero-desc" data-i18n="heroDesc">生成AIと商品写真を組み合わせ、SNS広告用のショート動画を月4本から制作します。以下は制作実績の一部です。</p>
       <div class="hero-meta">
         <div><b id="statWorks">—</b><span data-i18n="statWorks">本の制作実績</span></div>
@@ -211,7 +217,7 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <div class="logo"><img src="./icon192.png?v=20261218-017" alt="AIVISTA"/><span>AIVISTA<span class="sub">AI Video Production</span></span></div>
+        <div class="logo"><img src="./icon192.png?v=20261218-018" alt="AIVISTA"/><span>AIVISTA<span class="sub">AI Video Production</span></span></div>
         <p data-i18n="footDesc">AIの創造力とグローバルビジネスをつなぎます。日本のブランド様向けに、SNS広告用ショート動画を制作しています。</p>
       </div>
       <div class="foot-cta">
@@ -234,9 +240,9 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
 
 <script>
 const I18N={
-  ja:{eyebrow:'AI Video Production',heroTitle:'商品写真を、<span>動く広告</span>へ。',heroDesc:'生成AIと商品写真を組み合わせ、SNS広告用のショート動画を月4本から制作します。以下は制作実績の一部です。',statWorks:'本の制作実績',statScenes:'種類の訴求',statLen:'標準尺',stripA:'対応尺 15s / 30s',stripB:'月4本から',stripC:'日本語ネイティブ校正',worksTitle:'制作実績',footDesc:'AIの創造力とグローバルビジネスをつなぎます。日本のブランド様向けに、SNS広告用ショート動画を制作しています。',ctaTitle:'ご相談はお気軽に',ctaDesc:'サンプル制作・お見積りは無料です。まずはご相談ください。',ctaBtn:'お問い合わせ',updated:'最終更新',noData:'作品集がまだ公開されていません',noDataDesc:'作品集が公開されると、ここに制作実績が表示されます。'},
-  zh:{eyebrow:'AI Video Production',heroTitle:'让商品图，变成<span>会动的广告</span>。',heroDesc:'用生成式 AI 结合商品图，制作社媒广告短视频，每月 4 条起。以下是部分制作案例。',statWorks:'条制作案例',statScenes:'种诉求方向',statLen:'标准时长',stripA:'时长 15s / 30s',stripB:'每月 4 条起',stripC:'日语母语校对',worksTitle:'制作案例',footDesc:'连接 AI 创造力与全球商业。为日本品牌制作社媒广告短视频。',ctaTitle:'欢迎随时咨询',ctaDesc:'可先免费试做样片并提供报价，欢迎联系。',ctaBtn:'联系我们',updated:'最后更新',noData:'作品集尚未发布',noDataDesc:'作品集发布后，这里会显示制作案例。'},
-  en:{eyebrow:'AI Video Production',heroTitle:'Turning product photos into <span>moving ads</span>.',heroDesc:'We combine generative AI with product photos to produce short-form social ads, from 4 videos per month. Here is a selection of our work.',statWorks:'videos produced',statScenes:'creative angles',statLen:'standard length',stripA:'15s / 30s formats',stripB:'From 4 videos / month',stripC:'Native Japanese review',worksTitle:'Selected Work',footDesc:'Connecting AI creativity with global business. We produce social ad videos for Japanese brands.',ctaTitle:'Let’s talk',ctaDesc:'Sample production and quotes are free — get in touch.',ctaBtn:'Contact',updated:'Last updated',noData:'Showreel not published yet',noDataDesc:'Our work will appear here once the showreel is published.'}
+  ja:{eyebrow:'AI Video Production',heroTitle:'商品写真を<span class="pn-j">、</span><span class="hl">動く広告</span>へ。',heroDesc:'生成AIと商品写真を組み合わせ、SNS広告用のショート動画を月4本から制作します。以下は制作実績の一部です。',statWorks:'本の制作実績',statScenes:'種類の訴求',statLen:'標準尺',stripA:'対応尺 15s / 30s',stripB:'月4本から',stripC:'日本語ネイティブ校正',worksTitle:'制作実績',footDesc:'AIの創造力とグローバルビジネスをつなぎます。日本のブランド様向けに、SNS広告用ショート動画を制作しています。',ctaTitle:'ご相談はお気軽に',ctaDesc:'サンプル制作・お見積りは無料です。まずはご相談ください。',ctaBtn:'お問い合わせ',updated:'最終更新',np:'未公開',noData:'作品集がまだ公開されていません',noDataDesc:'作品集が公開されると、ここに制作実績が表示されます。'},
+  zh:{eyebrow:'AI Video Production',heroTitle:'让商品图<span class="cjk-pn">，</span>变成<span class="hl">会动的广告</span>。',heroDesc:'用生成式 AI 结合商品图，制作社媒广告短视频，每月 4 条起。以下是部分制作案例。',statWorks:'条制作案例',statScenes:'种诉求方向',statLen:'标准时长',stripA:'时长 15s / 30s',stripB:'每月 4 条起',stripC:'日语母语校对',worksTitle:'制作案例',footDesc:'连接 AI 创造力与全球商业。为日本品牌制作社媒广告短视频。',ctaTitle:'欢迎随时咨询',ctaDesc:'可先免费试做样片并提供报价，欢迎联系。',ctaBtn:'联系我们',updated:'最后更新',np:'尚未发布',noData:'作品集尚未发布',noDataDesc:'作品集发布后，这里会显示制作案例。'},
+  en:{eyebrow:'AI Video Production',heroTitle:'Turning product photos into <span class="hl">moving ads</span>.',heroDesc:'We combine generative AI with product photos to produce short-form social ads, from 4 videos per month. Here is a selection of our work.',statWorks:'videos produced',statScenes:'creative angles',statLen:'standard length',stripA:'15s / 30s formats',stripB:'From 4 videos / month',stripC:'Native Japanese review',worksTitle:'Selected Work',footDesc:'Connecting AI creativity with global business. We produce social ad videos for Japanese brands.',ctaTitle:'Let’s talk',ctaDesc:'Sample production and quotes are free — get in touch.',ctaBtn:'Contact',updated:'Last updated',np:'Not published',noData:'Showreel not published yet',noDataDesc:'Our work will appear here once the showreel is published.'}
 };
 let LANG='ja',DATA=null;
 function setLang(l){
@@ -258,11 +264,12 @@ function render(){
   document.getElementById('statWorks').textContent=samples.length;
   const scenes={};samples.forEach(function(s){if(s.scene)scenes[s.scene]=1;});
   document.getElementById('statScenes').textContent=Object.keys(scenes).length||samples.length;
-  document.getElementById('workCount').textContent=samples.length+' '+(LANG==='ja'?'件':LANG==='zh'?'个':'videos');
-  document.getElementById('updatedAt').textContent=(I18N[LANG].updated||'Updated')+': '+esc(DATA&&DATA.updated||'—');
+  document.getElementById('workCount').textContent=samples.length?(samples.length+' '+(LANG==='ja'?'件':LANG==='zh'?'个':'videos')):'';
+  var _up=(DATA&&DATA.updated||'').trim();if(!_up||_up==='尚未发布'||_up==='未发布')_up=I18N[LANG].np;
+  document.getElementById('updatedAt').textContent=(I18N[LANG].updated||'Updated')+': '+esc(_up);
   const g=document.getElementById('gallery');
   if(!samples.length){
-    g.innerHTML='<div class="empty"><div class="e-ico">◌</div><h3>'+I18N[LANG].noData+'</h3><p>'+I18N[LANG].noDataDesc+'</p><a class="empty-cta" href="mailto:aivista.business@gmail.com">'+I18N[LANG].ctaTitle+' →</a></div>';
+    g.innerHTML='<div class="empty"><div class="e-ico"></div><h3>'+I18N[LANG].noData+'</h3><p>'+I18N[LANG].noDataDesc+'</p><a class="empty-cta" href="mailto:aivista.business@gmail.com">'+I18N[LANG].ctaTitle+' →</a></div>';
     return;
   }
   // 按类型分组
