@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-019"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-019"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-019"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-020"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-020"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-020"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261218-019"/>
+<link rel="manifest" href="./manifest.json?v=20261218-020"/>
 <script>
-var VER = '20261218-019';
+var VER = '20261218-020';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -759,7 +759,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261218-019" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261218-020" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -783,7 +783,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261218-019" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261218-020" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1845,6 +1845,12 @@ function findUidIn(users,input){
   return null;
 }
 function findUid(input){return findUidIn(getLocal().users,input);}
+function deviceBound(){try{return Object.keys((getLocal().users)||{}).length>0;}catch(e){return false;}}
+function noUserMsg(){
+  return deviceBound()
+    ?'用户名不存在，请检查输入（可用中/英姓名或昵称）'
+    :'这台设备还没绑定令牌：扫 CEO 给的二维码，或点下方「有令牌？粘贴后直接进入」';
+}
 let _loginPending=false;
 /* 登录：PBKDF2 校验 + 失败限流 + 自动升级旧明文密码 */
 async function login(){
@@ -1872,7 +1878,7 @@ async function login(){
   }
   let uid=findUid($('userIn').value);
   if(!uid){
-    if(!tokenReady()){$('lerr').textContent='用户名不存在，或这台设备还没连接云端';return;}
+    if(!tokenReady()){$('lerr').textContent=noUserMsg();return;}
     const b0=document.querySelector('.lbtn');if(b0){b0.disabled=true;b0.style.opacity='.7';}
     try{
       const r=await ghFetch();
@@ -1880,7 +1886,7 @@ async function login(){
         if(key){mergeRemoteIntoLocal(r.value);uid=key;}}
     }catch(e){console.warn('[AIVISTA] 新设备校验失败',e);}
     finally{if(b0){b0.disabled=false;b0.style.opacity='1';}}
-    if(!uid){$('lerr').textContent='用户名不存在，或这台设备还没连接云端';return;}
+    if(!uid){$('lerr').textContent=noUserMsg();return;}
   }
   const wait=lockSeconds(uid);
   if(wait){$('lerr').textContent='尝试次数过多，请 '+wait+' 秒后再试';return;}
@@ -1901,7 +1907,7 @@ async function login(){
     if(!ok){
       noteFail(uid);
       const noPwd=!user||(!user.pwd&&!user.pwdHash);
-      $('lerr').textContent=(noPwd&&!tokenReady())?'这台设备还没连接，请点下方「有令牌？粘贴后直接进入」':'密码错误，请重试';
+      $('lerr').textContent=(noPwd&&!tokenReady())?noUserMsg():'密码错误，请重试';
       $('pwdIn').value='';return;
     }
     noteSuccess(uid);
@@ -3039,11 +3045,20 @@ function boot(){
     localStorage.setItem('av_last_active',String(Date.now()));
   });
   updateSyncUI();
+  /* 扫码/点链接一次性导入令牌：#t=... 或 ?t=...（换机、手机存储被清理时恢复用） */
+  let tkImported=false;
+  try{
+    const m=(location.hash||'').match(/[#&]t=([^&]+)/)||(location.search||'').match(/[?&]t=([^&]+)/);
+    if(m){const tk=decodeURIComponent(m[1]).trim();
+      if(tk.length>=20){setToken(tk);history.replaceState(null,'',location.pathname);tkImported=true;}}
+  }catch(e){}
   const saved=localStorage.getItem(SESSION_KEY);
   const remember=localStorage.getItem('av_remember');
   if(saved&&remember==='0')localStorage.removeItem(SESSION_KEY);
   if(saved&&remember!=='0'&&getLocal().users[saved]){
     enterApp(saved);
+  }else if(tkImported){
+    login();
   }else{
     if(!getLocal().users||!Object.keys(getLocal().users).length)toast('数据为空，请检查云端连接');
   }
