@@ -18,7 +18,7 @@
 <meta property="og:image" content="./icon512.png?v=004"/>
 <link rel="manifest" href="./manifest.json?v=004"/>
 <script>
-var VER = '20261218-003';
+var VER = '20261218-004';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -465,6 +465,8 @@ a{color:inherit;text-decoration:none}
 .sp-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .qstat-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--gray-50);color:var(--text-2)}
 .qstat-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qstat.active{border-color:var(--blue);background:var(--blue-50)}
+.qstat.active .qstat-ico{background:#fff;color:var(--blue)}
 .sp-title{font-size:12.5px;font-weight:600;flex:1}
 .sp-meta{font-size:11px;color:var(--text-3)}
 .sp-empty{padding:30px;text-align:center;color:var(--text-3);font-size:12.5px}
@@ -902,7 +904,14 @@ a{color:inherit;text-decoration:none}
 <!-- 全局搜索结果 -->
 <div class="search-panel" id="searchPanel"><div class="sp-hd">搜索结果</div><div id="searchResults"></div></div>
 
-<script>const ICONS={users:'<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',money:'<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',check:'<svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',calendar:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',bell:'<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',lock:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',note:'<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>'};
+<script>const ICONS={users:'<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',money:'<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',check:'<svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',calendar:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',bell:'<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',lock:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+ 'filter':'<svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>',
+ 'mail':'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+ 'chat':'<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+ 'video':'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
+ 'tag':'<svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8" cy="8" r="1"/></svg>',
+ 'checkcircle':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg>',
+ 'pause':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>',note:'<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>'};
 
 /* ═══ CONFIG ═══ */
 // GitHub 云存储 —— 专用私有数据仓库，与网站源码隔离
@@ -1694,7 +1703,8 @@ function levelRate(l){const k=levelShort(l);return k==='A'?1:k==='B'?0.8:k==='C'
 function renderLeads(){
   const el=$('leadList');if(!el)return;const s=getLocal(),ls=s.leads||[];
   const cnt={};LEAD_STAGES.forEach(x=>cnt[x]=0);ls.forEach(l=>{if(cnt[l.stage]!==undefined)cnt[l.stage]++;else cnt['待筛选']++;});
-  if($('leadStats'))$('leadStats').innerHTML=LEAD_STAGES.map((x,i)=>'<div class="qstat" style="cursor:pointer" onclick="filterLead(\''+x+'\')"><span class="qstat-ico" style="background:var(--gray-100);color:var(--text-2)">'+(i+1)+'</span><div><div class="qstat-val">'+cnt[x]+'</div><div class="qstat-lbl">'+x+'</div></div></div>').join('');
+  const stageIcons={'待筛选':ICONS.filter,'已联系':ICONS.mail,'有回复':ICONS.chat,'发样片':ICONS.video,'报价中':ICONS.tag,'已转化':ICONS.checkcircle,'搁置':ICONS.pause};
+  if($('leadStats'))$('leadStats').innerHTML=LEAD_STAGES.map((x,i)=>'<div class="qstat'+(window._leadFilter===x?' active':'')+'" style="cursor:pointer" onclick="filterLead(\''+x+'\')" title="点击只看「'+x+'」"><span class="qstat-ico">'+stageIcons[x]+'</span><div><div class="qstat-val">'+cnt[x]+'</div><div class="qstat-lbl">'+x+'</div></div></div>').join('');
   const q=($('leadSearch')&&$('leadSearch').value||'').trim().toLowerCase();
   const filter=window._leadFilter||'all';
   let rows=ls.filter(l=>filter==='all'||l.stage===filter);
