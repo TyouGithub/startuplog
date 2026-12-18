@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#ffffff"/>
+<meta name="description" content="AIVISTA — AI Video Production & Creative Solutions. SNS広告用ショート動画の制作実績をご紹介します。"/>
+<title>AIVISTA · Showreel</title>
+<link rel="icon" href="./icon192.png?v=004"/>
+<style>
+:root{
+  --blue:#2563eb;--blue-d:#1d4ed8;--blue-50:#eff6ff;--blue-100:#dbeafe;
+  --ink:#0f172a;--ink-2:#475569;--ink-3:#94a3b8;
+  --bg:#ffffff;--bg-2:#f8fafc;--border:#e2e8f0;--border-2:#eef2f7;
+  --gold:#c99a3b;--shadow:0 10px 30px rgba(15,23,42,.07);--shadow-lg:0 24px 60px rgba(15,23,42,.14);
+  --r:16px;--max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",Meiryo,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-2)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.logo img{width:34px;height:34px;border-radius:9px}
+.logo .sub{font-size:10px;color:var(--ink-3);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.hd-right{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.lang button{border:none;background:#fff;padding:6px 11px;font-size:11px;font-weight:700;color:var(--ink-3);cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+.cta-top{background:var(--ink);color:#fff;padding:9px 16px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;border:none}
+
+/* hero */
+.hero{padding:76px 0 54px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:760px;height:520px;background:radial-gradient(ellipse,rgba(37,99,235,.10),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--blue);text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.15;margin-bottom:18px}
+.hero h1 span{background:linear-gradient(120deg,var(--blue),#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:15px;color:var(--ink-2);max-width:600px;margin:0 auto;line-height:1.85}
+.hero-meta{display:flex;gap:22px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.hero-meta div{font-size:12px;color:var(--ink-3)}
+.hero-meta b{display:block;font-size:22px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+
+/* sections */
+.section{padding:8px 0 64px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px;gap:16px;flex-wrap:wrap}
+.sec-head h2{font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--ink-3);text-transform:uppercase}
+.sec-head .line{flex:1;height:1px;background:var(--border);min-width:40px}
+.sec-head .cnt{font-size:11px;color:var(--ink-3)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.thumb{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden}
+.thumb iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;pointer-events:none}
+.thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.18);transition:background .2s}
+.card:hover .thumb .play{background:rgba(15,23,42,.05)}
+.play-ico{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.play-ico svg{width:22px;height:22px;fill:var(--ink);margin-left:3px}
+.badge-type{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;backdrop-filter:blur(6px)}
+.card-body{padding:17px 18px 19px}
+.card-title{font-size:15px;font-weight:750;letter-spacing:-.01em;margin-bottom:6px;line-height:1.4}
+.card-scene{font-size:12px;color:var(--ink-2);margin-bottom:10px}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:10px;color:var(--ink-3);background:var(--bg-2);border:1px solid var(--border-2);padding:3px 9px;border-radius:6px}
+
+/* empty */
+.empty{text-align:center;padding:80px 20px;color:var(--ink-3)}
+.empty .e-ico{width:64px;height:64px;border-radius:18px;background:var(--bg-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:26px}
+.empty h3{font-size:17px;color:var(--ink);margin-bottom:8px}
+.empty p{font-size:13px;line-height:1.8}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:54px 0 40px;margin-top:40px}
+.foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-brand .logo{color:#fff}
+.foot-brand p{font-size:13px;color:rgba(255,255,255,.6);margin-top:14px;max-width:320px;line-height:1.8}
+.foot-cta h3{font-size:20px;margin-bottom:10px}
+.foot-cta p{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:18px}
+.foot-mail{display:inline-block;background:#fff;color:var(--ink);padding:12px 22px;border-radius:10px;font-weight:700;font-size:13px}
+.foot-bot{padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:rgba(255,255,255,.45)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(8,12,24,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.show{display:flex}
+.modal-inner{width:min(1000px,100%);max-height:92vh;overflow:auto}
+.modal video,.modal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.modal-info{color:#fff;padding:18px 4px 0}
+.modal-info h3{font-size:19px;margin-bottom:6px}
+.modal-info p{font-size:13px;color:rgba(255,255,255,.6)}
+.modal-close{position:fixed;top:20px;right:24px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:22px;cursor:pointer;z-index:101}
+.modal-close:hover{background:rgba(255,255,255,.22)}
+
+@media(max-width:640px){
+  .hero{padding:52px 0 40px}.hero-meta{gap:16px}.grid{grid-template-columns:1fr}
+  .hd-right .cta-top{display:none}.wrap{padding:0 18px}
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0b0f19;--bg-2:#131a28;--ink:#e8edf5;--ink-2:#aab4c3;--ink-3:#6f7989;--border:#232b39;--border-2:#1a2130;--shadow:0 10px 30px rgba(0,0,0,.3)}
+  header{background:rgba(11,15,25,.85)}.lang button{background:var(--bg-2);color:var(--ink-3)}.lang button.on{background:var(--ink);color:var(--bg)}
+  .thumb .play{background:rgba(0,0,0,.2)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div class="logo"><img src="./icon192.png?v=004" alt="AIVISTA"/><div>AIVISTA<div class="sub">Showreel</div></div></div>
+    <div class="hd-right">
+      <div class="lang"><button data-l="ja" class="on" onclick="setLang('ja')">日</button><button data-l="zh" onclick="setLang('zh')">中</button><button data-l="en" onclick="setLang('en')">EN</button></div>
+      <button class="cta-top" onclick="document.getElementById('contact').scrollIntoView()">お問い合わせ</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="eyebrow">AI Video Production</div>
+      <h1 data-i18n="heroTitle">商品写真を、<span>動く広告</span>へ。</h1>
+      <p data-i18n="heroDesc">生成AIと商品写真を組み合わせ、SNS広告用のショート動画を月4本から制作します。以下は制作実績の一部です。</p>
+      <div class="hero-meta">
+        <div><b id="statWorks">—</b><span data-i18n="statWorks">本の制作実績</span></div>
+        <div><b id="statScenes">—</b><span data-i18n="statScenes">種類の訴求</span></div>
+        <div><b>15s</b><span data-i18n="statLen">标准尺</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="worksTitle">制作実績</h2><div class="line"></div><div class="cnt" id="workCount"></div></div>
+      <div id="gallery"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo"><img src="./icon192.png?v=004" alt="AIVISTA"/><div>AIVISTA<div class="sub">AI Video Production & Creative Solutions</div></div></div>
+        <p data-i18n="footDesc">AIの創造力とグローバルビジネスをつなぎます。日本のブランド様向けに、SNS広告用ショート動画を制作しています。</p>
+      </div>
+      <div class="foot-cta">
+        <h3 data-i18n="ctaTitle">ご相談はお気軽に</h3>
+        <p data-i18n="ctaDesc">サンプル制作・お見積りは無料です。まずはご相談ください。</p>
+        <a class="foot-mail" href="mailto:aivista.team@gmail.com">aivista.team@gmail.com →</a>
+      </div>
+    </div>
+    <div class="foot-bot"><span>© 2026 AIVISTA Team</span><span id="updatedAt"></span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeVid()">
+  <button class="modal-close" onclick="closeVid()">×</button>
+  <div class="modal-inner">
+    <div id="vidBox"></div>
+    <div class="modal-info"><h3 id="vidTitle"></h3><p id="vidDesc"></p></div>
+  </div>
+</div>
+
+<script>
+const I18N={
+  ja:{eyebrow:'AI Video Production',heroTitle:'商品写真を、<span>動く広告</span>へ。',heroDesc:'生成AIと商品写真を組み合わせ、SNS広告用のショート動画を月4本から制作します。以下は制作実績の一部です。',statWorks:'本の制作実績',statScenes:'種類の訴求',statLen:'標準尺',worksTitle:'制作実績',footDesc:'AIの創造力とグローバルビジネスをつなぎます。日本のブランド様向けに、SNS広告用ショート動画を制作しています。',ctaTitle:'ご相談はお気軽に',ctaDesc:'サンプル制作・お見積りは無料です。まずはご相談ください。',updated:'最終更新',noData:'作品集がまだ公開されていません',noDataDesc:'チームが作品集を公開すると、ここに制作実績が表示されます。'},
+  zh:{eyebrow:'AI Video Production',heroTitle:'让商品图，变成<span>会动的广告</span>。',heroDesc:'用生成式 AI 结合商品图，制作社媒广告短视频，每月 4 条起。以下是部分制作案例。',statWorks:'条制作案例',statScenes:'种诉求方向',statLen:'标准时长',worksTitle:'制作案例',footDesc:'连接 AI 创造力与全球商业。为日本品牌制作社媒广告短视频。',ctaTitle:'欢迎随时咨询',ctaDesc:'可先免费试做样片并提供报价，欢迎联系。',updated:'最后更新',noData:'作品集尚未发布',noDataDesc:'团队发布后，这里会显示制作案例。'},
+  en:{eyebrow:'AI Video Production',heroTitle:'Turning product photos into <span>moving ads</span>.',heroDesc:'We combine generative AI with product photos to produce short-form social ads, from 4 videos per month. Here is a selection of our work.',statWorks:'videos produced',statScenes:'creative angles',statLen:'standard length',worksTitle:'Selected Work',footDesc:'Connecting AI creativity with global business. We produce social ad videos for Japanese brands.',ctaTitle:'Let’s talk',ctaDesc:'Sample production and quotes are free — get in touch.',updated:'Last updated',noData:'Showreel not published yet',noDataDesc:'Our work will appear here once the team publishes the showreel.'}
+};
+let LANG='ja',DATA=null;
+function setLang(l){
+  LANG=l;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    const v=I18N[l][el.getAttribute('data-i18n')];
+    if(v!==undefined)el.innerHTML=v;
+  });
+  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l);});
+  if(DATA)render();
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fmtType(t){return t==='AI生成'?(LANG==='ja'?'AI生成':LANG==='zh'?'AI生成':'AI Generated'):t==='真人剪辑'?(LANG==='ja'?'実写編集':LANG==='zh'?'真人剪辑':'Live-action'):(LANG==='ja'?'ハイブリッド':LANG==='zh'?'混合':'Hybrid');}
+function render(){
+  const samples=(DATA&&DATA.samples)||[];
+  document.getElementById('statWorks').textContent=samples.length;
+  const scenes={};samples.forEach(function(s){if(s.scene)scenes[s.scene]=1;});
+  document.getElementById('statScenes').textContent=Object.keys(scenes).length||samples.length;
+  document.getElementById('workCount').textContent=samples.length+' '+(LANG==='ja'?'件':LANG==='zh'?'个':'videos');
+  document.getElementById('updatedAt').textContent=(I18N[LANG].updated||'Updated')+': '+esc(DATA&&DATA.updated||'—');
+  const g=document.getElementById('gallery');
+  if(!samples.length){
+    g.innerHTML='<div class="empty"><div class="e-ico">◌</div><h3>'+I18N[LANG].noData+'</h3><p>'+I18N[LANG].noDataDesc+'</p></div>';
+    return;
+  }
+  // 按类型分组
+  const groups={};samples.forEach(function(s){(groups[s.type||'other']=groups[s.type||'other']||[]).push(s);});
+  g.innerHTML=Object.keys(groups).map(function(k){
+    const items=groups[k];
+    return '<div style="margin-bottom:38px"><div class="sec-head"><h2>'+esc(fmtType(k))+'</h2><div class="line"></div><div class="cnt">'+items.length+'</div></div><div class="grid">'+items.map(function(s,i){
+      return '<div class="card" onclick="playVid(\''+esc(s.vimeoId)+'\',\''+esc(s.title).replace(/'/g,"\\'")+'\',\''+esc(s.scene||'').replace(/'/g,"\\'")+'\')">'+
+        '<div class="thumb"><iframe src="https://player.vimeo.com/video/'+esc(s.vimeoId)+'?title=0&byline=0&portrait=0&background=1" loading="lazy" allow="autoplay;fullscreen" allowfullscreen></iframe>'+
+        '<span class="badge-type">'+esc(fmtType(s.type))+'</span><div class="play"><div class="play-ico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>'+
+        '<div class="card-body"><div class="card-title">'+esc(s.title)+'</div>'+(s.scene?'<div class="card-scene">'+esc(s.scene)+'</div>':'')+
+        '<div class="card-tags">'+(s.tool?'<span class="tag">'+esc(s.tool)+'</span>':'')+(s.note?'<span class="tag">'+esc(s.note)+'</span>':'')+'</div></div></div>';
+    }).join('')+'</div></div>';
+  }).join('');
+}
+function playVid(id,title,desc){
+  document.getElementById('vidBox').innerHTML='<iframe src="https://player.vimeo.com/video/'+id+'?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>';
+  document.getElementById('vidTitle').textContent=title;
+  document.getElementById('vidDesc').textContent=desc||'';
+  document.getElementById('modal').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeVid(){document.getElementById('modal').classList.remove('show');document.getElementById('vidBox').innerHTML='';document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeVid();});
+
+fetch('./showcase-data.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){DATA=d;setLang('ja');}).catch(function(){setLang('ja');});
+</script>
+</body>
+</html>

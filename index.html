@@ -18,7 +18,7 @@
 <meta property="og:image" content="./icon512.png?v=004"/>
 <link rel="manifest" href="./manifest.json?v=004"/>
 <script>
-var VER = '20261218-008';
+var VER = '20261218-009';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -802,6 +802,12 @@ a{color:inherit;text-decoration:none}
   <!-- PORTFOLIO -->
   <div class="pg" id="pg-portfolio">
     <div class="page-hdr"><div><div class="page-hdr-title">作品 · 报价</div><div class="page-hdr-sub">沉淀样片作品与标准报价套餐</div></div></div>
+    <div class="panel" style="margin-bottom:16px;background:linear-gradient(135deg,var(--blue-50),transparent);border-color:var(--blue-100)">
+      <div class="panel-body" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <div style="font-size:12px;color:var(--text-2);line-height:1.6;flex:1;min-width:240px"><b style="color:var(--blue)">Vimeo 作品集</b>：把样片标记为「对外展示」后点发布，即可生成一个公开链接发给日本客户，客户无需登录就能看全部样片。</div>
+        <div style="display:flex;gap:8px"><button class="mini-btn" onclick="openShowcase()">预览展示页 ↗</button><button class="btn btn-p" style="width:auto;margin:0;padding:9px 18px" onclick="publishShowcase()">发布作品集</button></div>
+      </div>
+    </div>
     <div class="team-sec">样片作品集</div><div id="sampleList"></div>
     <div class="team-sec">报价单模板</div><div id="quoteList"></div>
   </div>
@@ -1421,7 +1427,7 @@ function renderVendors(){const s=getLocal();let vs=s.vendors;if(vendorFilterVal!
     '<div class="row-actions"><button class="mini-btn" onclick="openEditVendor(\''+v.id+'\')">编辑</button><button class="mini-btn d" onclick="delVendor(\''+v.id+'\')">删除</button></div></div>').join(''):'<div class="empty">暂无分包商<br/>早期只分包不养人，先测 3–5 个团队</div>';}
 
 function renderPortfolio(){const s=getLocal();
-  $('sampleList').innerHTML=s.samples.length?s.samples.map(x=>'<div class="item"><div class="item-top"><div class="item-title">'+esc(x.title)+'</div><span class="badge '+(x.type==='真人剪辑'?'blue':x.type==='AI生成'?'purple':'cyan')+'">'+esc(x.type)+'</span></div><div class="item-meta">'+esc(x.scene||'')+(x.tool?' · '+esc(x.tool):'')+'</div>'+(x.url?'<div class="item-note"><a href="'+esc(x.url)+'" target="_blank" style="color:#60a5fa">查看样片 ↗</a></div>':'')+(x.note?'<div class="item-note">'+esc(x.note)+'</div>':'')+'<div class="row-actions"><button class="mini-btn" onclick="openEditSample(\''+x.id+'\')">编辑</button><button class="mini-btn d" onclick="delSample(\''+x.id+'\')">删除</button></div></div>').join(''):'<div class="empty">暂无样片，做 3 条样片组成作品集</div>';
+  $('sampleList').innerHTML=s.samples.length?s.samples.map(x=>'<div class="item"><div class="item-top"><div class="item-title">'+esc(x.title)+(x.showcase?' <span class="badge green" style="font-size:9px">对外展示</span>':'')+'</div><span class="badge '+(x.type==='真人剪辑'?'blue':x.type==='AI生成'?'purple':'cyan')+'">'+esc(x.type)+'</span></div><div class="item-meta">'+esc(x.scene||'')+(x.tool?' · '+esc(x.tool):'')+'</div>'+(x.url?'<div class="item-note"><a href="'+esc(x.url)+'" target="_blank" style="color:#60a5fa">查看样片 ↗</a></div>':'')+(x.note?'<div class="item-note">'+esc(x.note)+'</div>':'')+'<div class="row-actions"><button class="mini-btn" onclick="openEditSample(\''+x.id+'\')">编辑</button><button class="mini-btn d" onclick="delSample(\''+x.id+'\')">删除</button></div></div>').join(''):'<div class="empty">暂无样片，做 3 条样片组成作品集</div>';
   $('quoteList').innerHTML=s.quotes.length?s.quotes.map(q=>'<div class="item"><div class="item-top"><div class="item-title">'+esc(q.name)+'</div><span class="badge gold">'+fmtMoney(q.price)+'</span></div><div class="item-meta">'+esc(q.items||'')+' · '+(q.rounds||0)+' 轮修改</div><div class="item-note">付款：'+esc(q.payTerms||'')+'</div><div class="item-note">版权：'+esc(q.copyright||'')+'</div>'+(q.note?'<div class="item-note">'+esc(q.note)+'</div>':'')+'<div class="row-actions"><button class="mini-btn" onclick="openEditQuote(\''+q.id+'\')">编辑</button><button class="mini-btn d" onclick="delQuote(\''+q.id+'\')">删除</button></div></div>').join(''):'<div class="empty">暂无报价套餐</div>';}
 
 function allOrders(){const s=getLocal(),arr=[];(s.clients||[]).forEach(function(c){(c.orders||[]).forEach(function(o){arr.push({cid:c.id,cname:c.name,oid:o.id,o:o});});});return arr;}
@@ -1721,8 +1727,8 @@ function delVendor(id){showConfirm('删除分包商','确定删除？').then(ok=
 
 /* ═══ CRUD: SAMPLES & QUOTES ═══ */
 function openAddSample(){openSampleForm();}function openEditSample(id){const x=getLocal().samples.find(s=>s.id===id);if(x)openSampleForm(x);}
-function openSampleForm(x){openSheet(x?'编辑样片':'新增样片','<div class="frow"><label>样片标题 *</label><input id="s-title" value="'+esc(x&&x.title)+'"/></div><div class="frow"><label>场景</label><input id="s-scene" value="'+esc(x&&x.scene)+'"/></div><div class="fgrid"><div class="frow"><label>类型</label><select id="s-type">'+['AI生成','真人剪辑','混合'].map(t=>'<option '+(x&&x.type===t?'selected':'')+'>'+t+'</option>').join('')+'</select></div><div class="frow"><label>工具</label><input id="s-tool" value="'+esc(x&&x.tool)+'"/></div></div><div class="frow"><label>链接</label><input id="s-url" value="'+esc(x&&x.url)+'"/></div><div class="frow"><label>备注</label><textarea id="s-note">'+esc(x&&x.note)+'</textarea></div><button class="btn btn-p" onclick="saveSample(\''+(x&&x.id||'')+'\')">保存</button>');}
-function saveSample(id){const title=$('s-title').value.trim();if(!title){toast('请填标题');return;}const s=getLocal(),data={title,scene:$('s-scene').value.trim(),type:$('s-type').value,tool:$('s-tool').value.trim(),url:$('s-url').value.trim(),note:$('s-note').value.trim()};if(id){Object.assign(s.samples.find(x=>x.id===id),data);}else{s.samples.unshift({id:uid('s'),...data});}setLocal(s);pushLater();closeModal();renderPortfolio();toast('已保存');}
+function openSampleForm(x){openSheet(x?'编辑样片':'新增样片','<div class="frow"><label>样片标题 *</label><input id="s-title" value="'+esc(x&&x.title)+'"/></div><div class="frow"><label>场景</label><input id="s-scene" value="'+esc(x&&x.scene)+'"/></div><div class="fgrid"><div class="frow"><label>类型</label><select id="s-type">'+['AI生成','真人剪辑','混合'].map(t=>'<option '+(x&&x.type===t?'selected':'')+'>'+t+'</option>').join('')+'</select></div><div class="frow"><label>工具</label><input id="s-tool" value="'+esc(x&&x.tool)+'"/></div></div><div class="frow"><label>Vimeo 链接</label><input id="s-url" value="'+esc(x&&x.url)+'" placeholder="https://vimeo.com/123456789 或视频ID"/></div><div class="frow"><label>备注</label><textarea id="s-note">'+esc(x&&x.note)+'</textarea></div><label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2);margin:6px 0 10px;cursor:pointer"><input type="checkbox" id="s-showcase" '+(x&&x.showcase?'checked':'')+'/> 对外展示（发布后客户可在作品集页看到）</label><button class="btn btn-p" onclick="saveSample(\''+(x&&x.id||'')+'\')">保存</button>');}
+function saveSample(id){const title=$('s-title').value.trim();if(!title){toast('请填标题');return;}const s=getLocal(),data={title,scene:$('s-scene').value.trim(),type:$('s-type').value,tool:$('s-tool').value.trim(),url:$('s-url').value.trim(),note:$('s-note').value.trim(),showcase:$('s-showcase')?$('s-showcase').checked:false};if(id){Object.assign(s.samples.find(x=>x.id===id),data);}else{s.samples.unshift({id:uid('s'),...data});}setLocal(s);pushLater();closeModal();renderPortfolio();toast('已保存');}
 function delSample(id){showConfirm('删除样片','确定删除？').then(ok=>{if(!ok)return;const s=getLocal();s.samples=s.samples.filter(x=>x.id!==id);setLocal(s);pushLater();renderPortfolio();});}
 function openAddQuote(){openQuoteForm();}function openEditQuote(id){const q=getLocal().quotes.find(x=>x.id===id);if(q)openQuoteForm(q);}
 function openQuoteForm(q){openSheet(q?'编辑报价套餐':'新增报价套餐','<div class="frow"><label>套餐名称 *</label><input id="q-name" value="'+esc(q&&q.name)+'"/></div><div class="fgrid"><div class="frow"><label>报价 ¥</label><input id="q-price" type="number" value="'+(q&&q.price||0)+'"/></div><div class="frow"><label>修改轮数</label><input id="q-rounds" type="number" value="'+(q&&q.rounds||2)+'"/></div></div><div class="frow"><label>套餐内容</label><input id="q-items" value="'+esc(q&&q.items)+'"/></div><div class="frow"><label>付款节点</label><input id="q-pay" value="'+esc(q&&q.payTerms)+'"/></div><div class="frow"><label>版权归属</label><input id="q-copy" value="'+esc(q&&q.copyright)+'"/></div><div class="frow"><label>备注</label><textarea id="q-note">'+esc(q&&q.note)+'</textarea></div><button class="btn btn-p" onclick="saveQuote(\''+(q&&q.id||'')+'\')">保存</button>');}
@@ -2247,6 +2253,45 @@ function toggleWeek(k){const s=getLocal();s.weekDone=s.weekDone||{};s.weekDone[k
 
 /* ---- 路由接入 ---- */
 const DOC_NEW_TITLES={docs:'文书模板',calc:'报价计算器'};
+
+
+/* ═══ Vimeo 作品集发布 ═══ */
+function parseVimeoId(url){
+  if(!url)return '';
+  url=String(url).trim();
+  if(/^\d+$/.test(url))return url;
+  const m=url.match(/(?:vimeo\.com\/)?(?:video\/)?(\d{7,12})/i);
+  return m?m[1]:'';
+}
+function showcaseUrl(){return location.origin+location.pathname.replace(/index\.html$/, '')+'showcase.html';}
+function openShowcase(){window.open(showcaseUrl(),'_blank');}
+async function publishShowcase(){
+  const s=getLocal();
+  const marks=s.samples.filter(x=>x.showcase);
+  if(!marks.length){toast('请先标记至少一个样片为「对外展示」');return;}
+  const bad=marks.filter(x=>!parseVimeoId(x.url));
+  if(bad.length){toast('有 '+bad.length+' 个样片的 Vimeo 链接无效，请检查');return;}
+  const payload={brand:'AIVISTA',tagline:'AI Video Production & Creative Solutions',updated:nowStr(),
+    samples:marks.map(x=>({title:x.title,scene:x.scene||'',type:x.type||'',tool:x.tool||'',vimeoId:parseVimeoId(x.url),note:x.note||''}))};
+  toast('正在发布...');
+  const api='https://api.github.com/repos/TyouGithub/startuplog/contents/showcase-data.json';
+  try{
+    let sha=null;
+    const g=await fetch(api,{headers:ghHdr()});
+    if(g.ok){const j=await g.json();sha=j.sha;}
+    const body={message:'publish showcase '+nowStr(),content:btoa(unescape(encodeURIComponent(JSON.stringify(payload,null,2))))};
+    if(sha)body.sha=sha;
+    const r=await fetch(api,{method:'PUT',headers:ghHdr(),body:JSON.stringify(body)});
+    if(r.ok||r.status===201){
+      s.showcasePublished=nowStr();setLocal(s);
+      toast('作品集已发布，共 '+marks.length+' 条样片');
+      setTimeout(()=>openShowcase(),600);
+    }else{
+      const j=await r.json().catch(()=>({}));
+      toast('发布失败：'+(j.message||r.status));
+    }
+  }catch(e){toast('发布失败：'+e.message);}
+}
 </script>
 </body>
 </html>
