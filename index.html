@@ -18,7 +18,7 @@
 <meta property="og:image" content="./icon512.png?v=004"/>
 <link rel="manifest" href="./manifest.json?v=004"/>
 <script>
-var VER = '20261218-001';
+var VER = '20261218-002';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -330,12 +330,12 @@ a{color:inherit;text-decoration:none}
 .team-lang button{padding:6px 16px;border-radius:6px;border:none;background:transparent;color:var(--text-2);font-size:12.5px;font-weight:600}
 .team-lang button.on{background:#fff;color:var(--blue);box-shadow:var(--shadow-xs)}
 .team-hero{background:linear-gradient(120deg,#111827,#1e3a8a);border-radius:var(--r-lg);padding:30px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden}
-.team-hero::after{content:'✦';position:absolute;right:20px;top:0;font-size:110px;opacity:.08}
+.team-hero::after{content:'';position:absolute;right:-40px;top:-60px;width:220px;height:220px;border:1px solid rgba(255,255,255,.06);border-radius:50%}
 .team-name{font-size:32px;font-weight:800;letter-spacing:3px}
 .team-tagline{font-size:14px;color:rgba(255,255,255,.75);margin-top:10px;line-height:1.6}
-.team-sec{font-size:13.5px;font-weight:700;color:var(--text);margin:22px 0 12px;display:flex;align-items:center;gap:8px}
-.team-sec::before{content:'';width:3px;height:15px;border-radius:2px;background:var(--blue);flex-shrink:0}
-.team-sec .cm{margin-left:auto}
+.team-sec{font-size:11px;font-weight:750;color:var(--text-3);letter-spacing:1.4px;text-transform:uppercase;margin:26px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.team-sec:first-child{margin-top:4px}
+.team-sec .cm{margin-left:auto;letter-spacing:0;text-transform:none;font-size:12px}
 .team-p{font-size:12.5px;color:var(--text-2);line-height:1.9;margin-bottom:12px;max-width:920px}
 .team-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px}
 @media(max-width:760px){.team-list{grid-template-columns:1fr}}
@@ -461,7 +461,10 @@ a{color:inherit;text-decoration:none}
 .sp-item{padding:11px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid var(--gray-100)}
 .sp-item:last-child{border-bottom:none}
 .sp-item:hover{background:var(--gray-50)}
-.sp-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sp-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--gray-50);color:var(--text-2);flex-shrink:0}
+.sp-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qstat-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--gray-50);color:var(--text-2)}
+.qstat-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sp-title{font-size:12.5px;font-weight:600;flex:1}
 .sp-meta{font-size:11px;color:var(--text-3)}
 .sp-empty{padding:30px;text-align:center;color:var(--text-3);font-size:12.5px}
@@ -582,7 +585,7 @@ a{color:inherit;text-decoration:none}
       <!-- 游戏账号：CEO 置顶 -->
       <div id="sbGameGroup">
         <div class="sb-group-lbl">私密资产</div>
-        <div role="button" tabindex="0" aria-label="游戏账号" class="sb-item" data-page="gameacc" onclick="goPage('gameacc')"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M7 12h4M9 10v4M16 11h.01M18.5 13.5h.01"/></svg><span class="sb-txt">游戏账号</span><span style="margin-left:auto;font-size:11px">🔒</span></div>
+        <div role="button" tabindex="0" aria-label="游戏账号" class="sb-item" data-page="gameacc" onclick="goPage('gameacc')"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M7 12h4M9 10v4M16 11h.01M18.5 13.5h.01"/></svg><span class="sb-txt">游戏账号</span></div>
       </div>
       <div class="sb-group-lbl">工作区</div>
       <div role="button" tabindex="0" aria-label="工作台首页" class="sb-item on" data-page="home" onclick="goPage('home')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sb-txt">工作台首页</span></div>
@@ -687,15 +690,15 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="dash-grid-3" style="margin-top:16px">
       <div class="panel">
-        <div class="panel-hd"><div class="panel-title">⚠ 风险清单 <span class="badge red" id="riskCount" style="margin-left:4px">0</span></div><div class="panel-action" onclick="goPage('compliance')">全部 →</div></div>
+        <div class="panel-hd"><div class="panel-title">风险清单 <span class="badge red" id="riskCount" style="margin-left:4px">0</span></div><div class="panel-action" onclick="goPage('compliance')">全部 →</div></div>
         <div class="panel-body" style="padding:6px 18px 12px"><div id="homeRiskList"></div></div>
       </div>
       <div class="panel">
-        <div class="panel-hd"><div class="panel-title">→ 下一步行动</div><div class="panel-action" onclick="goPage('tasks')">任务中心 →</div></div>
+        <div class="panel-hd"><div class="panel-title">下一步行动</div><div class="panel-action" onclick="goPage('tasks')">任务中心 →</div></div>
         <div class="panel-body" style="padding:6px 18px 12px"><div id="nextActions"></div></div>
       </div>
       <div class="panel">
-        <div class="panel-hd"><div class="panel-title">★ 重点客户</div><div class="panel-action" onclick="goPage('clients')">全部 →</div></div>
+        <div class="panel-hd"><div class="panel-title">重点客户</div><div class="panel-action" onclick="goPage('clients')">全部 →</div></div>
         <div class="panel-body" style="padding:6px 18px 12px"><div id="keyClients"></div></div>
       </div>
     </div>
@@ -827,7 +830,7 @@ a{color:inherit;text-decoration:none}
   <!-- SUB: 任务中心 -->
   <div class="pg" id="pg-tasks">
     <div class="page-hdr"><div class="page-hdr-title">任务中心</div><button class="page-hdr-action" id="assignBtn" onclick="openAssignTask()" style="display:none">＋ 派发</button></div>
-    <div class="team-sec" style="justify-content:space-between"><span>⏰ 即将开始的会议</span><span class="cm" onclick="goPage('meetings')">全部 →</span></div><div id="upcomingMeetings"></div>
+    <div class="team-sec" style="justify-content:space-between"><span>即将开始的会议</span><span class="cm" onclick="goPage('meetings')">全部 →</span></div><div id="upcomingMeetings"></div>
     <div class="team-sec">派发给我的</div><div id="assignedToMe"></div>
     <div id="assignedByMeWrap" style="display:none"><div class="team-sec">我派发的</div><div id="assignedByMe"></div></div>
     <div class="team-sec">我的待办</div><div id="myTodos"></div><button class="btn btn-o" onclick="openAddTask()">＋ 添加待办</button>
@@ -836,7 +839,7 @@ a{color:inherit;text-decoration:none}
   <!-- SUB: 公用账号 -->
   <div class="pg" id="pg-publicAccounts">
     <div class="page-hdr"><div class="page-hdr-title">公用账号</div><button class="page-hdr-action" onclick="openAddPubAcc()">＋ 新增</button></div>
-    <div style="background:var(--amber-50);border:1px solid var(--amber-100);color:var(--amber);border-radius:8px;padding:10px 13px;font-size:11.5px;line-height:1.6;margin-bottom:14px">⚠ <b>安全提示</b>：此处数据会同步到云端，建议在密码管理器（1Password / Bitwarden）保存真实口令，本页只记录账号与提示。查看/复制密码需二次验证。</div>
+    <div style="background:var(--amber-50);border:1px solid var(--amber-100);color:var(--amber);border-radius:8px;padding:10px 13px;font-size:11.5px;line-height:1.6;margin-bottom:14px"><b>安全提示</b>：此处数据会同步到云端，建议在密码管理器（1Password / Bitwarden）保存真实口令，本页只记录账号与提示。查看/复制密码需二次验证。</div>
     <div style="font-size:11px;color:var(--hint);margin-bottom:12px;line-height:1.6">团队共用 · 谷歌/雅虎/获客平台等，点击可复制或打开网站</div>
     <div id="pubAccList"></div>
   </div>
@@ -899,7 +902,8 @@ a{color:inherit;text-decoration:none}
 <!-- 全局搜索结果 -->
 <div class="search-panel" id="searchPanel"><div class="sp-hd">搜索结果</div><div id="searchResults"></div></div>
 
-<script>
+<script>const ICONS={users:'<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',money:'<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',check:'<svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>',calendar:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',bell:'<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',lock:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',note:'<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>'};
+
 /* ═══ CONFIG ═══ */
 // GitHub 云存储 —— 专用私有数据仓库，与网站源码隔离
 // 团队内部使用：令牌内置，打开即自动同步，无需配置
@@ -1108,7 +1112,7 @@ function renderNotifications(){const list=myNotifications();
   $('notifList').innerHTML=list.length?list.map(n=>'<div class="item" style="'+(n.read?'opacity:.7':'')+'" onclick="markRead(\''+n.id+'\')"><div class="item-top"><div><div class="item-title">'+esc(n.title||'新消息')+(!n.read?' <span class="badge red" style="font-size:9px">未读</span>':'')+'</div><div class="item-meta">来自 '+esc(getLocal().users[n.from]?getLocal().users[n.from].nick:'系统')+' · '+esc(n.createdAt||'')+'</div></div></div><div class="item-note" style="font-size:12px;color:var(--sub)">'+esc(n.text||'')+'</div></div>').join(''):'<div class="empty">暂无消息<br/>CEO 派发任务后会在这里收到通知</div>';
   updateBadges();}
 
-const FAB_MENU={home:[['✓','添加待办','openAddTask']],clients:[['👤','新增客户','openAddClient'],['＋','加订单','openAddOrder']],leads:[['◌','新增线索','openLeadForm']],vendors:[['＋','新增分包商','openAddVendor']],portfolio:[['▣','新增样片','openAddSample'],['¥','新增报价套餐','openAddQuote']],compliance:[['✓','新增合规项','openAddChk']],profile:[],gameacc:[['＋','新增游戏账号','openAddGameAcc']]};
+const FAB_MENU={home:[['＋','添加待办','openAddTask']],clients:[['＋','新增客户','openAddClient'],['＋','加订单','openAddOrder']],leads:[['＋','新增线索','openLeadForm']],vendors:[['＋','新增分包商','openAddVendor']],portfolio:[['＋','新增样片','openAddSample'],['＋','新增报价套餐','openAddQuote']],compliance:[['＋','新增合规项','openAddChk']],profile:[],gameacc:[['＋','新增游戏账号','openAddGameAcc']]};
 let curPage='home';
 function toggleFab(force){const m=$('fabMenu'),o=$('fabOverlay');const show=force===undefined?!m.classList.contains('show'):force;
   if(show){const items=FAB_MENU[curPage]||[];if(!items.length){toast('当前页面无添加项');return;}m.innerHTML=items.map(i=>'<div class="fab-item" onclick="'+i[2]+'()"><span class="fi">'+i[0]+'</span>'+i[1]+'</div>').join('');m.classList.add('show');o.classList.add('show');}
@@ -1223,13 +1227,13 @@ function renderQuickStats(m){const s=getLocal(),el=$('homeQuickStats');if(!el)re
   const meetings=s.meetings.filter(x=>{const st=parseMeetingStart(x);return st&&st.getTime()>Date.now();}).length;
   const paid=s.clients.filter(c=>['付费','复购'].includes(c.status)).length;
   const items=[
-    {ico:'👥',bg:'#eff6ff',val:m.reached,lbl:'触达客户'},
-    {ico:'💰',bg:'#f0fdf4',val:paid,lbl:'付费客户'},
-    {ico:'✅',bg:'#fef9e7',val:mine,lbl:'待办任务'},
-    {ico:'📅',bg:'#f5f3ff',val:meetings,lbl:'待开会议'},
-    {ico:'🔔',bg:'#fef2f2',val:newUnreadCount(s),lbl:'未读消息'}
+    {ico:ICONS.users,val:m.reached,lbl:'触达客户'},
+    {ico:ICONS.money,val:paid,lbl:'付费客户'},
+    {ico:ICONS.check,val:mine,lbl:'待办任务'},
+    {ico:ICONS.calendar,val:meetings,lbl:'待开会议'},
+    {ico:ICONS.bell,val:newUnreadCount(s),lbl:'未读消息'}
   ];
-  el.innerHTML=items.map(i=>'<div class="qstat"><span class="qstat-ico" style="background:'+i.bg+'">'+i.ico+'</span><div><div class="qstat-val">'+i.val+'</div><div class="qstat-lbl">'+i.lbl+'</div></div></div>').join('');
+  el.innerHTML=items.map(i=>'<div class="qstat"><span class="qstat-ico">'+i.ico+'</span><div><div class="qstat-val">'+i.val+'</div><div class="qstat-lbl">'+i.lbl+'</div></div></div>').join('');
 }
 function stageDesc(st){return [
   '个人身份起步：跑 10–20 单跨境电商短视频，分包给 3–5 个靠谱团队。门槛：≥3 客户复购、毛利率≥25%、改稿≤2 轮、尾款全收回。',
@@ -1279,7 +1283,7 @@ function renderCompliance(){const s=getLocal(),done=s.checklist.filter(c=>c.done
   $('chkProgress').textContent=done+'/'+s.checklist.length;
   $('chkList').innerHTML=s.checklist.map(c=>'<div class="chk-item"><div class="chk-box '+(c.done?'on':'')+'" onclick="toggleChk(\''+c.id+'\')">✓</div><div style="flex:1"><div class="chk-cat">'+esc(c.cat)+'</div><div class="chk-text '+(c.done?'done':'')+'">'+esc(c.title)+'</div></div><span class="mini-btn d" onclick="delChk(\''+c.id+'\')">×</span></div>').join('');
   const risks=[['验收主观、无限改稿','合同写死交付清单、免费 2 轮修改、定稿节点；超出按轮另收费'],['版权与素材授权','只用可商用授权素材/音乐/字体；分包合同加版权追责；交付附来源清单'],['AI 内容披露合规','交付标注「含 AI 生成内容」；提醒客户在投放端勾选披露项'],['收款与外汇','个人结汇年度 5 万美元额度；单量上来改公司主体；第一单前问清银行税务'],['跳单','你掌握客户沟通与策略；分包合同写保密与竞业条款'],['AI 结果不稳定','按「成片」而非「生成次数」报价；提前告知 AI 是辅助非一键成片'],['低端价格内卷','做包月打包 + 垂直场景，不卖单条低价剪辑']];
-  $('riskList').innerHTML=risks.map(r=>'<div class="risk"><div class="risk-t">⚠ '+r[0]+'</div><div class="risk-d">→ '+r[1]+'</div></div>').join('');}
+  $('riskList').innerHTML=risks.map(r=>'<div class="risk"><div class="risk-t">'+r[0]+'</div><div class="risk-d">'+r[1]+'</div></div>').join('');}
 
 /* profile 静态资料卡（初值） */
 function renderProfileStatic(){const u=getLocal().users[CU];
@@ -1658,20 +1662,20 @@ function doGlobalSearch(q){
   if(!q){panel.classList.remove('show');return;}
   const s=getLocal(),low=q.toLowerCase(),res=[];
   (s.clients||[]).forEach(c=>{if((c.name||'').toLowerCase().includes(low)||(c.contact||'').toLowerCase().includes(low))
-    res.push({ico:'👤',bg:'#eff6ff',title:c.name,meta:'客户 · '+(c.status||'')+' → clients'});});
+    res.push({ico:ICONS.users,title:c.name,meta:'客户 · '+(c.status||'')+' → clients'});});
   (s.assignedTasks||[]).forEach(t=>{if((t.title||'').toLowerCase().includes(low))
-    res.push({ico:'✅',bg:'#fef9e7',title:t.title,meta:'任务 · '+(t.done?'已完成':'待办')+' → tasks'});});
+    res.push({ico:ICONS.check,title:t.title,meta:'任务 · '+(t.done?'已完成':'待办')+' → tasks'});});
   (s.tasks||[]).forEach(t=>{if((t.title||'').toLowerCase().includes(low))
-    res.push({ico:'☑️',bg:'#f0fdf4',title:t.title,meta:'待办 → tasks'});});
+    res.push({ico:ICONS.check,title:t.title,meta:'待办 → tasks'});});
   (s.meetings||[]).forEach(m=>{if((m.title||'').toLowerCase().includes(low))
-    res.push({ico:'📅',bg:'#f5f3ff',title:m.title,meta:'会议 · '+(m.date||'')+' → meetings'});});
+    res.push({ico:ICONS.calendar,title:m.title,meta:'会议 · '+(m.date||'')+' → meetings'});});
   (s.publicAccounts||[]).forEach(a=>{if((a.site||'').toLowerCase().includes(low)||(a.user||'').toLowerCase().includes(low))
-    res.push({ico:'🔐',bg:'#ecfeff',title:a.site,meta:'公用账号 → publicAccounts'});});
+    res.push({ico:ICONS.lock,title:a.site,meta:'公用账号 → publicAccounts'});});
   (s.memos&&s.memos[CU]||[]).forEach(m=>{if((m.title||'').toLowerCase().includes(low))
-    res.push({ico:'📝',bg:'#fef2f2',title:m.title,meta:'备忘录 → memo'});});
+    res.push({ico:ICONS.note,title:m.title,meta:'备忘录 → memo'});});
   box.innerHTML=res.length?res.slice(0,12).map(r=>{
     const pg=r.meta.split('→').pop().trim();
-    return '<div class="sp-item" onclick="goPage(\''+pg+'\');closeSearch()"><span class="sp-icon" style="background:'+r.bg+'">'+r.ico+'</span><span class="sp-title">'+esc(r.title)+'</span><span class="sp-meta">'+esc(r.meta.split('→')[0].trim())+'</span></div>';
+    return '<div class="sp-item" onclick="goPage(\''+pg+'\');closeSearch()"><span class="sp-icon">'+r.ico+'</span><span class="sp-title">'+esc(r.title)+'</span><span class="sp-meta">'+esc(r.meta.split('→')[0].trim())+'</span></div>';
   }).join(''):'<div class="sp-empty">没有找到「'+esc(q)+'」相关内容</div>';
   panel.classList.add('show');
 }
@@ -1729,7 +1733,7 @@ function openLeadView(id){const s=getLocal(),l=s.leads.find(x=>x.id===id);if(!l)
     '<div class="dv-sec"><div class="dv-sec-t">快速更新</div><div class="fgrid"><div class="frow"><label>阶段</label><select class="q-sel" data-qset="leads" data-qid="'+l.id+'" data-qf="stage">'+sel(LEAD_STAGES,l.stage)+'</select></div><div class="frow"><label>行动日期</label><input type="date" class="q-inp" data-qset="leads" data-qid="'+l.id+'" data-qf="nextDate" value="'+esc(l.nextDate||'')+'"/></div></div><div class="frow"><label>下一步行动</label><input class="q-inp" data-qset="leads" data-qid="'+l.id+'" data-qf="nextAction" value="'+esc(l.nextAction||'')+'"/></div></div>'+
     '<div class="dv-sec"><div class="dv-sec-t">基本信息</div><div class="dv-row"><span>官网</span><b>'+(l.site?'<a href="'+esc(l.site)+'" target="_blank" style="color:var(--blue)">'+esc(l.site)+' ↗</a>':'—')+'</b></div><div class="dv-row"><span>品类</span><b>'+esc(l.category||'—')+'</b></div><div class="dv-row"><span>投放天数</span><b>'+esc(l.adsDays||'—')+'</b></div><div class="dv-row"><span>联系渠道</span><b>'+esc(l.contact||'—')+'</b></div></div>'+
     (l.note?'<div class="dv-sec"><div class="dv-sec-t">切入点 / 备注</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.7">'+esc(l.note)+'</div></div>':'')+
-    '<div class="row-actions">'+(l.stage==='已转化'?'':'<button class="mini-btn p" onclick="convertLead(\''+l.id+'\')">转为客户</button>')+'<button class="mini-btn" onclick="openLeadForm(\''+l.id+'\')">✎ 完整编辑</button></div>');
+    '<div class="row-actions">'+(l.stage==='已转化'?'':'<button class="mini-btn p" onclick="convertLead(\''+l.id+'\')">转为客户</button>')+'<button class="mini-btn" onclick="openLeadForm(\''+l.id+'\')">完整编辑</button></div>');
 }
 
 /* ── 客户汇总卡 + 卡内快改 ── */
@@ -1741,13 +1745,13 @@ function openClientView(id){const s=getLocal(),c=s.clients.find(x=>x.id===id);if
   openSheet('客户 · '+c.name,
     '<div class="dv-head"><div><div style="font-size:17px;font-weight:750">'+esc(c.name)+'</div><div style="font-size:11.5px;color:var(--text-3);margin-top:4px">'+esc(c.platform||'')+(c.country?' · '+esc(c.country):'')+'</div></div><span class="badge '+(cmStatus(c.status))+'">'+esc(c.status||'—')+'</span></div>'+
     '<div class="dv-kpi"><div><div class="dv-kpi-v">'+fmtMoney(tq)+'</div><div class="dv-kpi-l">累计报价</div></div><div><div class="dv-kpi-v">'+orders.length+'</div><div class="dv-kpi-l">订单 · 结清'+paid+'</div></div><div><div class="dv-kpi-v '+(mg>=s.settings.goalMargin?'m-ok':'m-low')+'">'+mg+'%</div><div class="dv-kpi-l">综合毛利</div></div></div>'+
-    '<div class="dv-sec"><div class="dv-sec-t">快速更新 <span style="font-size:10px;color:var(--text-3);font-weight:400">（改动即时保存）</span></div><div class="fgrid"><div class="frow"><label>状态</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="status">'+sel(CLIENT_STATUS,c.status||'触达')+'</select></div><div class="frow"><label>客户类别</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="level">'+sel(CLIENT_LEVELS,c.level||'B · 成长客户')+'</select></div></div><div class="fgrid"><div class="frow"><label>开发阶段</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="devStage">'+sel(DEV_STAGES,c.devStage||'初步接触')+'</select></div><div class="frow"><label>下次回访</label><input type="date" class="q-inp" data-qset="clients" data-qid="'+c.id+'" data-qf="nextFollow" value="'+esc(c.nextFollow||'')+'"/></div></div>'+(nextDays!==null&&nextDays<0?'<div style="font-size:11px;color:var(--red);margin-top:2px">⚠ 回访已逾期 '+Math.abs(nextDays)+' 天</div>':'')+'</div>'+
+    '<div class="dv-sec"><div class="dv-sec-t">快速更新 <span style="font-size:10px;color:var(--text-3);font-weight:400">（改动即时保存）</span></div><div class="fgrid"><div class="frow"><label>状态</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="status">'+sel(CLIENT_STATUS,c.status||'触达')+'</select></div><div class="frow"><label>客户类别</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="level">'+sel(CLIENT_LEVELS,c.level||'B · 成长客户')+'</select></div></div><div class="fgrid"><div class="frow"><label>开发阶段</label><select class="q-sel" data-qset="clients" data-qid="'+c.id+'" data-qf="devStage">'+sel(DEV_STAGES,c.devStage||'初步接触')+'</select></div><div class="frow"><label>下次回访</label><input type="date" class="q-inp" data-qset="clients" data-qid="'+c.id+'" data-qf="nextFollow" value="'+esc(c.nextFollow||'')+'"/></div></div>'+(nextDays!==null&&nextDays<0?'<div style="font-size:11px;color:var(--red);margin-top:2px">回访已逾期 '+Math.abs(nextDays)+' 天</div>':'')+'</div>'+
     (orders.length?'<div class="dv-sec"><div class="dv-sec-t">订单明细</div>'+orders.map(o=>{const om=o.quote>0?Math.round((o.quote-o.cost)/o.quote*100):0;
       return '<div class="dv-row"><span>'+esc(o.title)+'</span><b>'+fmtMoney(o.quote)+' <span class="'+(om>=s.settings.goalMargin?'m-ok':'m-low')+'" style="font-size:11px">'+om+'%</span></b></div>'+
       '<div class="dv-row"><span style="color:var(--text-3)">分包 '+fmtMoney(o.cost)+' · 改稿 '+(o.rounds||0)+' 轮</span><span class="badge '+(o.payStatus==='结清'?'green':'gold')+'">'+esc(o.payStatus||'未结清')+'</span></div>';}).join('')+'</div>':'')+
     '<div class="dv-sec"><div class="dv-sec-t">基本信息</div><div class="dv-row"><span>来源</span><b>'+esc(c.source||'—')+'</b></div><div class="dv-row"><span>负责人</span><b>'+esc(c.owner||'—')+'</b></div><div class="dv-row"><span>联系方式</span><b>'+esc(c.contact||'—')+'</b></div></div>'+
     (c.note?'<div class="dv-sec"><div class="dv-sec-t">切入点 / 痛点</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.7">'+esc(c.note)+'</div></div>':'')+
-    '<div class="row-actions"><button class="mini-btn p" onclick="openAddOrder(\''+c.id+'\')">＋ 订单</button><button class="mini-btn" onclick="openEditClient(\''+c.id+'\')">✎ 完整编辑</button><button class="mini-btn d" onclick="delClient(\''+c.id+'\')">删除</button></div>');
+    '<div class="row-actions"><button class="mini-btn p" onclick="openAddOrder(\''+c.id+'\')">＋ 订单</button><button class="mini-btn" onclick="openEditClient(\''+c.id+'\')">完整编辑</button><button class="mini-btn d" onclick="delClient(\''+c.id+'\')">删除</button></div>');
 }
 function cmStatus(st){return {'触达':'gray','已回复':'blue','试单':'cyan','付费':'green','复购':'gold','流失':'red'}[st]||'gray';}
 
