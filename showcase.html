@@ -257,6 +257,30 @@ function setLang(l){
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function fmtType(t){return t==='AI生成'?(LANG==='ja'?'AI生成':LANG==='zh'?'AI生成':'AI Generated'):t==='真人剪辑'?(LANG==='ja'?'実写編集':LANG==='zh'?'真人剪辑':'Live-action'):(LANG==='ja'?'ハイブリッド':LANG==='zh'?'混合':'Hybrid');}
+/* 作品卡文案：中文字段按语种翻译（画幅 / 题材 / 制作方式），未收录的词保持原样，绝不机翻 */
+const W_EN={'竖屏':'Vertical','横屏':'Landscape','方形':'Square','竖版':'Portrait','横版':'Landscape',
+ '品牌广告':'Brand ad','品牌広告':'Brand ad','汽车广告':'Automotive ad','車広告':'Automotive ad','食品包装展示':'Food packaging','食品':'Food',
+ '商品展示':'Product showcase','商品訴求':'Product showcase','店铺宣传':'Store promotion','店舗訴求':'Store promotion',
+ '季节促销':'Seasonal promo','季節販促':'Seasonal promo','新商品':'New product','新商品发布':'New launch',
+ '化妆品':'Cosmetics','コスメ':'Cosmetics','服装':'Apparel','雑貨':'Lifestyle goods','家电':'Home appliance',
+ 'AI 视频':'AI video','AI视频':'AI video','AI動画':'AI video','实拍+AI':'Live action + AI','実写+AI':'Live action + AI',
+ '实拍':'Live action','真人剪辑':'Live-action edit','混剪':'Montage','三维':'3D','3D':'3D','动画':'Animation'};
+const W_JA={'竖屏':'縦型','横屏':'横型','方形':'スクエア','竖版':'縦型','横版':'横型',
+ '品牌广告':'ブランド広告','汽车广告':'自動車広告','食品包装展示':'食品パッケージ','食品':'食品',
+ '商品展示':'商品訴求','店铺宣传':'店舗訴求','季节促销':'季節販促','新商品':'新商品','新商品发布':'新商品発売',
+ '化妆品':'コスメ','服装':'アパレル','家电':'家電',
+ 'AI 视频':'AI動画','AI视频':'AI動画','实拍+AI':'実写 + AI','実拍':'実写','实拍':'実写','真人剪辑':'実写編集','混剪':'ミックス編集','三维':'3DCG','3D':'3DCG','动画':'アニメーション'};
+function trWord(w){
+  var key=String(w||'').replace(/\s+/g,'').replace(/／/g,'/');
+  if(LANG==='zh')return String(w||'').trim();
+  var dict=LANG==='ja'?W_JA:W_EN;
+  if(dict[key])return dict[key];
+  // 允许“竖屏9:16”这类紧凑写法：前缀命中即替换前缀
+  for(var k in dict){if(key.indexOf(k)===0)return (dict[k]+' '+key.slice(k.length)).trim();}
+  return String(w||'').trim();
+}
+function fmtScene(t){return String(t||'').split(/[·・]/).map(function(x){return trWord(x.trim());}).filter(Boolean).join(' · ');}
+function fmtTool(t){return t?fmtScene(t):'';}
 function render(){
   const samples=(DATA&&DATA.samples)||[];
   const meta=document.querySelector('.hero-meta');
@@ -277,11 +301,11 @@ function render(){
   g.innerHTML=Object.keys(groups).map(function(k,i){
     const items=groups[k];
     return '<div style="margin-bottom:64px"><div class="sec-head"><h2>'+esc(fmtType(k))+'</h2><div class="line"></div><div class="cnt">'+items.length+'</div></div><div class="grid">'+items.map(function(s){
-      return '<div class="card" onclick="playVid(\''+esc(s.vimeoId)+'\',\''+esc(s.title).replace(/'/g,"\\'")+'\',\''+esc(s.scene||'').replace(/'/g,"\\'")+'\')">'+
+      return '<div class="card" onclick="playVid(\''+esc(s.vimeoId)+'\',\''+esc(s.title).replace(/'/g,"\\'")+'\',\''+esc(fmtScene(s.scene||'')).replace(/'/g,"\\'")+'\')">'+
         '<div class="thumb"><iframe src="https://player.vimeo.com/video/'+esc(s.vimeoId)+'?title=0&byline=0&portrait=0&background=1" loading="lazy" allow="autoplay;fullscreen" allowfullscreen></iframe>'+
         '<span class="badge-type">'+esc(fmtType(s.type))+'</span><div class="play"><div class="play-ico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>'+
-        '<div class="card-body"><div class="card-title">'+esc(s.title)+'</div>'+(s.scene?'<div class="card-scene">'+esc(s.scene)+'</div>':'')+
-        '<div class="card-tags">'+(s.tool?'<span class="tag">'+esc(s.tool)+'</span>':'')+(s.note?'<span class="tag">'+esc(s.note)+'</span>':'')+'</div></div></div>';
+        '<div class="card-body"><div class="card-title">'+esc(s.title)+'</div>'+(s.scene?'<div class="card-scene">'+esc(fmtScene(s.scene))+'</div>':'')+
+        '<div class="card-tags">'+(s.tool?'<span class="tag">'+esc(fmtTool(s.tool))+'</span>':'')+(s.note?'<span class="tag">'+esc(s.note)+'</span>':'')+'</div></div></div>';
     }).join('')+'</div></div>';
   }).join('');
 }
