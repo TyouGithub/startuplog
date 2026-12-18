@@ -1,85 +1,53 @@
-// ── StartupLog Service Worker ──
-// 每次发版时同步更新 CACHE_VERSION（与 index.html 里的 VER 保持一致）
-// 版本号变化 → 浏览器自动检测 → 后台下载新版 → 下次打开生效
+// ── AIVISTA Workbench Service Worker ──
+// 每次发版同步更新 CACHE_VERSION（与 index.html 的 VER 一致）
+const CACHE_VERSION = '20261218-010';
+const CACHE_NAME = `aivista-${CACHE_VERSION}`;
 
-const CACHE_VERSION = '20261218-009';
-const CACHE_NAME = `aivideo-${CACHE_VERSION}`;
+// 核心资源：离线也能打开工作台
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon192.png', './icon512.png'];
 
-// 需要缓存的核心资源（离线也能打开）
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon192.png',
-  './icon512.png',
-];
-
-// ── 安装：缓存核心资源 ──
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(CORE_ASSETS);
-    }).then(() => {
-      // 新版本立即接管，不等旧 tab 关闭
-      return self.skipWaiting();
-    })
+    caches.open(CACHE_NAME)
+      // 逐个缓存：任何一个失败都不影响整体安装
+      .then(cache => Promise.all(CORE_ASSETS.map(url =>
+        cache.add(url).catch(() => console.warn('[SW] 跳过缓存:', url))
+      )))
+      .then(() => self.skipWaiting())
   );
 });
 
-// ── 激活：清理旧版本缓存 ──
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => (key.startsWith('aivideo-') || key.startsWith('startuplog-')) && key !== CACHE_NAME)
-          .map(key => {
-            console.log('[SW] 删除旧缓存:', key);
-            return caches.delete(key);
-          })
-      )
-    ).then(() => {
-      console.log('[SW] 新版本已激活:', CACHE_VERSION);
-      // 立即接管所有已打开的页面
-      return self.clients.claim();
-    })
+    caches.keys()
+      .then(keys => Promise.all(keys
+        .filter(k => (k.startsWith('aivista-') || k.startsWith('aivideo-') || k.startsWith('startuplog-')) && k !== CACHE_NAME)
+        .map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
-// ── 请求拦截：网络优先策略 ──
-// 核心逻辑：先尝试网络（获取最新），网络失败再用缓存（离线可用）
+// 网络优先（拿最新），失败回退缓存（离线可用）
 self.addEventListener('fetch', event => {
   const req = event.request;
-
-  // 只处理同源请求，跨域 API（Supabase 等）直接放行
+  if (req.method !== 'GET') return;                 // 写请求直接走网络
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin) return;  // 跨域 API 不拦截
+  if (url.pathname.endsWith('/sw.js')) return;
 
-  // HTML / CSS / JS / 图片走「网络优先 + 缓存回退」
   event.respondWith(
     fetch(req, { cache: 'no-cache' })
-      .then(networkResponse => {
-        // 请求成功 → 更新缓存
-        if (networkResponse && networkResponse.status === 200) {
-          const clone = networkResponse.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, clone));
+      .then(res => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, clone)).catch(() => {});
         }
-        return networkResponse;
+        return res;
       })
-      .catch(() => {
-        // 网络失败 → 从缓存取
-        return caches.match(req).then(cached => {
-          if (cached) return cached;
-          // 连缓存也没有，返回离线页（降级到首页）
-          return caches.match('./index.html');
-        });
-      })
+      .catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
   );
 });
 
-// ── 接收主页面发来的「跳过等待」消息 ──
 self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
