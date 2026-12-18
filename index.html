@@ -18,7 +18,7 @@
 <meta property="og:image" content="./icon512.png?v=004"/>
 <link rel="manifest" href="./manifest.json?v=004"/>
 <script>
-var VER = '20261218-002';
+var VER = '20261218-003';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -1014,12 +1014,14 @@ async function ghPush(value){
 }catch(e){return false;}}
 
 function normTs(t){return t?String(t).replace('T',' ').slice(0,19):'';}
-function pushLater(){clearTimeout(syncTimer);setSyncBar('syncing');syncTimer=setTimeout(()=>forcePush(),700);}
+function pushLater(){clearTimeout(syncTimer);setSyncBar('syncing');syncTimer=setTimeout(()=>{forcePush().catch(()=>setSyncBar('error'));},700);}
 async function forcePush(){if(!isOnline){pendingSync=true;setSyncBar('offline');return;}if(isSyncing)return;isSyncing=true;setSyncBar('syncing');
-  const res=await ghPush(getLocal());
-  if(res){if(typeof res==='string')localStorage.setItem(GH_SHA_KEY,res);setSyncBar('ok');pendingSync=false;localStorage.setItem(LAST_SYNC_AT,nowStr());}
-  else{setSyncBar('error');}
-  isSyncing=false;
+  try{
+    const res=await ghPush(getLocal());
+    if(res){if(typeof res==='string')localStorage.setItem(GH_SHA_KEY,res);setSyncBar('ok');pendingSync=false;localStorage.setItem(LAST_SYNC_AT,nowStr());}
+    else{setSyncBar('error');}
+  }catch(e){setSyncBar('error');console.warn('[AIVISTA] 同步失败，数据已存本地',e);}
+  finally{isSyncing=false;}
 }
 // 手动/登录后：先拉云端，若云端更新则覆盖本地；否则把本地推上去
 async function syncNow(){
@@ -1156,7 +1158,7 @@ function changeMyPwd(){const o=$('oldPwd').value,n=$('newPwd').value,n2=$('newPw
 async function enterApp(uid){CU=uid;$('loginPage').style.display='none';$('app').style.display='block';localStorage.setItem('av_remember',($('rememberMe')&&$('rememberMe').checked)?'1':'0');initApp();startAutoSync();resetIdle();
   // 从 GitHub 拉取云端共享数据（多人协作的核心）
   await syncNow();}
-function startAutoSync(){startRealtime();if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(isOnline&&!isSyncing&&!document.hidden)forcePush();},60000);}
+function startAutoSync(){startRealtime();if(syncTimer)clearInterval(syncTimer);syncTimer=setInterval(()=>{if(isOnline&&!isSyncing&&!document.hidden)forcePush().catch(()=>setSyncBar('error'));},60000);}
 function addActivity(text){const s=getLocal();s.activities.unshift({time:nowStr(),text,by:CU});if(s.activities.length>60)s.activities.length=60;}
 
 function initApp(){
@@ -1882,8 +1884,9 @@ window.addEventListener('error',function(e){
     toast('页面遇到错误，可刷新恢复');setTimeout(()=>window._errToastShown=false,5000);}
 });
 window.addEventListener('unhandledrejection',function(e){
-  console.error('[AIVISTA] 未处理的异步错误:',e.reason);
-  if(!window._errToastShown){window._errToastShown=true;toast('数据操作异常，请稍后重试');setTimeout(()=>window._errToastShown=false,5000);}
+  // 网络类异步（同步/轮询）的失败由同步状态栏静默处理，不打扰用户
+  console.warn('[AIVISTA] 后台异步提示:',e.reason);
+  if(e.preventDefault)e.preventDefault();
 });
 
 
