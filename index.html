@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-023"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-023"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-023"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-026"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-026"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-026"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261219-023"/>
+<link rel="manifest" href="./manifest.json?v=20261219-026"/>
 <script>
-var VER = '20261219-023';
+var VER = '20261219-026';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -759,7 +759,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261219-023" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261219-026" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -783,7 +783,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261219-023" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261219-026" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -2534,8 +2534,30 @@ function delVendor(id){showConfirm('删除分包商','确定删除？').then(ok=
 
 /* ═══ CRUD: SAMPLES & QUOTES ═══ */
 function openAddSample(){openSampleForm();}function openEditSample(id){const x=getLocal().samples.find(s=>s.id===id);if(x)openSampleForm(x);}
-function openSampleForm(x){openSheet(x?'编辑样片':'新增样片','<div class="frow"><label>样片标题 *</label><input id="s-title" value="'+esc(x&&x.title)+'"/></div><div class="frow"><label>场景</label><input id="s-scene" value="'+esc(x&&x.scene)+'"/></div><div class="fgrid"><div class="frow"><label>类型</label><select id="s-type">'+['AI生成','真人剪辑','混合'].map(t=>'<option '+(x&&x.type===t?'selected':'')+'>'+t+'</option>').join('')+'</select></div><div class="frow"><label>工具</label><input id="s-tool" value="'+esc(x&&x.tool)+'"/></div></div><div class="frow"><label>Vimeo 链接</label><input id="s-url" value="'+esc(x&&x.url)+'" placeholder="https://vimeo.com/123456789 或视频ID"/></div><div class="frow"><label>备注</label><textarea id="s-note">'+esc(x&&x.note)+'</textarea></div><label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2);margin:6px 0 10px;cursor:pointer"><input type="checkbox" id="s-showcase" '+(x&&x.showcase?'checked':'')+'/> 对外展示（发布后客户可在作品集页看到）</label><button class="btn btn-p" onclick="saveSample(\''+(x&&x.id||'')+'\')">保存</button>');}
-function saveSample(id){const title=$('s-title').value.trim();if(!title){toast('请填标题');return;}const s=getLocal(),data={title,scene:$('s-scene').value.trim(),type:$('s-type').value,tool:$('s-tool').value.trim(),url:$('s-url').value.trim(),note:$('s-note').value.trim(),showcase:$('s-showcase')?$('s-showcase').checked:false};if(id){Object.assign(s.samples.find(x=>x.id===id),data);}else{s.samples.unshift({id:uid('s'),...data});}setLocal(s);pushLater();closeModal();renderPortfolio();toast('已保存');}
+function openSampleForm(x){
+  const sc=(x&&x.scene)||'';const ps=sc.split('·').map(function(t){return t.trim();}).filter(Boolean);
+  const fr=(x&&x.frame)||ps.filter(function(p){return /9:16|16:9|1:1/.test(p);})[0]||'竖屏 9:16';
+  const du=(x&&x.dur)||ps.filter(function(p){return /^\d+\s*秒$/.test(p);})[0]||'';
+  const ge=(x&&x.genre)||ps.filter(function(p){return p!==fr&&p!==du;}).join(' · ');
+  openSheet(x?'编辑样片':'新增样片','<div class="frow"><label>样片标题 *</label><input id="s-title" value="'+esc(x&&x.title)+'"/></div>'+
+   '<div class="fgrid"><div class="frow"><label>画幅</label><select id="s-frame">'+['竖屏 9:16','横屏 16:9','方型 1:1'].map(function(f){return '<option '+(f===fr?'selected':'')+'>'+f+'</option>';}).join('')+'</select></div>'+
+   '<div class="frow"><label>时长</label><input id="s-dur" value="'+esc(du)+'" placeholder="30秒"/></div></div>'+
+   '<div class="frow"><label>题材（显示在作品卡主标题下）</label><input id="s-genre" value="'+esc(ge)+'" placeholder="品牌广告 / 产品演示 / AI 能力混剪"/></div>'+
+   '<div class="fgrid"><div class="frow"><label>类型</label><select id="s-type">'+['AI生成','真人剪辑','混合'].map(function(t){return '<option '+(x&&x.type===t?'selected':'')+'>'+t+'</option>';}).join('')+'</select></div>'+
+   '<div class="frow"><label>制作方式</label><input id="s-tool" value="'+esc(x&&x.tool)+'" placeholder="AI 视频 / 实拍 + AI / AI动画"/></div></div>'+
+   '<div class="frow"><label>Vimeo 链接</label><input id="s-url" value="'+esc(x&&x.url)+'" placeholder="https://vimeo.com/123456789 或视频ID"/></div>'+
+   '<div class="frow"><label>备注</label><textarea id="s-note">'+esc(x&&x.note)+'</textarea></div>'+
+   '<label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2);margin:6px 0 10px;cursor:pointer"><input type="checkbox" id="s-showcase" '+(x&&x.showcase?'checked':'')+'/> 对外展示（发布后客户可在作品集页看到）</label>'+
+   '<button class="btn btn-p" onclick="saveSample(\''+(x&&x.id||'')+'\')">保存</button>');
+}
+function saveSample(id){
+  const title=$('s-title').value.trim();if(!title){toast('请填标题');return;}
+  const frame=$('s-frame').value,dur=$('s-dur').value.trim(),genre=$('s-genre').value.trim();
+  const scene=[frame,dur,genre].filter(Boolean).join(' · ');
+  const s=getLocal(),data={title:title,scene:scene,frame:frame,dur:dur,genre:genre,type:$('s-type').value,tool:$('s-tool').value.trim(),url:$('s-url').value.trim(),note:$('s-note').value.trim(),showcase:$('s-showcase')?$('s-showcase').checked:false};
+  if(id){Object.assign(s.samples.find(function(x){return x.id===id;}),data);}else{s.samples.unshift(Object.assign({id:uid('s')},data));}
+  setLocal(s);pushLater();closeModal();renderPortfolio();toast('已保存');
+}
 function delSample(id){showConfirm('删除样片','确定删除？').then(ok=>{if(!ok)return;const s=getLocal();s.samples=s.samples.filter(x=>x.id!==id);setLocal(s);pushLater();renderPortfolio();});}
 function openAddQuote(){openQuoteForm();}function openEditQuote(id){const q=getLocal().quotes.find(x=>x.id===id);if(q)openQuoteForm(q);}
 function openQuoteForm(q){openSheet(q?'编辑报价套餐':'新增报价套餐','<div class="frow"><label>套餐名称 *</label><input id="q-name" value="'+esc(q&&q.name)+'"/></div><div class="fgrid"><div class="frow"><label>报价 ¥</label><input id="q-price" type="number" value="'+(q&&q.price||0)+'"/></div><div class="frow"><label>修改轮数</label><input id="q-rounds" type="number" value="'+(q&&q.rounds||2)+'"/></div></div><div class="frow"><label>套餐内容</label><input id="q-items" value="'+esc(q&&q.items)+'"/></div><div class="frow"><label>付款节点</label><input id="q-pay" value="'+esc(q&&q.payTerms)+'"/></div><div class="frow"><label>版权归属</label><input id="q-copy" value="'+esc(q&&q.copyright)+'"/></div><div class="frow"><label>备注</label><textarea id="q-note">'+esc(q&&q.note)+'</textarea></div><button class="btn btn-p" onclick="saveQuote(\''+(q&&q.id||'')+'\')">保存</button>');}
@@ -2731,7 +2753,7 @@ function renderLeads(){
       return '<tr><td><div class="cell-strong lead-lnk" style="cursor:pointer;color:var(--blue)" onclick="openLeadView(\''+l.id+'\')">'+esc(l.brand)+'</div><div class="cell-sub">'+(l.site?'<a href="'+safeUrl(l.site)+'" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">'+esc(l.site)+' ↗</a>':'')+'</div></td>'+
       '<td>'+esc(l.category||'—')+'</td><td class="mono" style="font-size:11.5px">'+(l.adsCount?l.adsCount+' 条':'—')+(l.adsDays?' · '+l.adsDays+'天':'')+'</td>'+
       '<td><select class="q-sel" data-qset="leads" data-qid="'+l.id+'" data-qf="stage" style="padding:4px 7px;border:1px solid var(--border);border-radius:6px;font-size:11.5px">'+stageSel+'</select></td>'+
-      '<td style="font-size:11.5px">'+(l.nextAction?esc(l.nextAction):'<span style="color:var(--text-3)">未填</span>')+(l.nextDate?'<div class="cell-sub">'+esc(l.nextDate)+'</div>':'')+'</td>'+
+      '<td style="font-size:11.5px">'+(l.nextAction?esc(l.nextAction):'<span style="color:var(--text-3)">未填</span>')+(l.nextDate?'<div class="cell-sub" style="'+(daysBetween(l.nextDate)<0&&l.stage!=='已转化'&&l.stage!=='搁置'?'color:var(--red);font-weight:600':'')+'">'+esc(l.nextDate)+(daysBetween(l.nextDate)<0&&l.stage!=='已转化'&&l.stage!=='搁置'?' · 逾期'+Math.abs(daysBetween(l.nextDate))+'天':'')+'</div>':'')+'</td>'+
       '<td style="text-align:right">'+(l.stage==='已转化'?'<span class="badge green">已转化</span> ':'<button class="mini-btn p" onclick="convertLead(\''+l.id+'\')">转客户</button> ')+'<button class="mini-btn" onclick="openLeadForm(\''+l.id+'\')">编辑</button> <button class="mini-btn d" onclick="delLead(\''+l.id+'\')">删</button></td></tr>';
     }).join('')+'</tbody></table></div>';
 }
@@ -2751,8 +2773,11 @@ function saveLead(id){const brand=$('l-name').value.trim();if(!brand){toast('请
 function delLead(id){showConfirm('删除线索','确定删除这条获客线索？').then(ok=>{if(!ok)return;const s=getLocal();s.leads=s.leads.filter(x=>x.id!==id);setLocal(s);pushLater();renderLeads();toast('已删除');});}
 function convertLead(id){const s=getLocal(),l=s.leads.find(x=>x.id===id);if(!l)return;
   showConfirm('转为客户','把「'+l.brand+'」转入客户档案？').then(ok=>{if(!ok)return;
-    s.clients.unshift({id:uid('c'),name:l.brand,platform:l.site||'',country:'日本',contact:l.contact||'',status:'触达',level:'B · 成长客户',source:'Meta广告库',devStage:'初步接触',nextFollow:l.nextDate||'',owner:CU,founder:l.by||CU,by:CU,note:l.note||'',orders:[],createdAt:nowStr()});
-    l.stage='已转化';l.updatedAt=nowStr();setLocal(s);pushLater();closeModal();renderLeads();renderClients();renderHome();addActivity('线索「'+l.brand+'」转为客户');toast('已转入客户档案');});}
+    let c=s.clients.find(x=>(l.contact&&x.contact&&String(x.contact).toLowerCase()===String(l.contact).toLowerCase())||x.name===l.brand);
+    const isNew=!c;
+    if(!c){c={id:uid('c'),name:l.brand,platform:l.site||'',country:'日本',contact:l.contact||'',status:'触达',level:'B · 成长客户',source:'Meta广告库',devStage:'初步接触',nextFollow:l.nextDate||'',owner:CU,founder:l.by||CU,by:CU,note:l.note||'',touches:[],orders:[],createdAt:nowStr()};s.clients.unshift(c);}
+    l.stage='已转化';l.clientId=c.id;l.updatedAt=nowStr();setLocal(s);pushLater();closeModal();renderLeads();renderClients();renderHome();
+    addActivity(isNew?'线索「'+l.brand+'」转为客户':'线索「'+l.brand+'」关联到已有客户档案');toast(isNew?'已转入客户档案':'已关联到已有客户');});}
 function openLeadView(id){const s=getLocal(),l=s.leads.find(x=>x.id===id);if(!l)return;
   const sel=(arr,cur)=>arr.map(x=>'<option '+(cur===x?'selected':'')+'>'+x+'</option>').join('');
   openSheet('线索 · '+l.brand,
