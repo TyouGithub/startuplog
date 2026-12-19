@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-036"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-036"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-036"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-037"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-037"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-037"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261219-036"/>
+<link rel="manifest" href="./manifest.json?v=20261219-037"/>
 <script>
-var VER = '20261219-036';
+var VER = '20261219-037';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261219-036" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261219-037" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -795,7 +795,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261219-036" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261219-037" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -978,8 +978,8 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
 
   <!-- VENDORS -->
   <div class="pg" id="pg-vendors">
-    <div class="page-hdr"><div><div class="page-hdr-title">分包商</div><div class="page-hdr-sub">管理外部制作团队，评估响应与改稿态度</div></div></div>
-    <div class="fbar" id="vendorFilter"><button class="fbtn on" data-f="all">全部</button><button class="fbtn" data-f="合作中">合作中</button><button class="fbtn" data-f="备选">备选</button><button class="fbtn" data-f="停用">停用</button></div>
+    <div class="page-hdr"><div><div class="page-hdr-title">分包商</div><div class="page-hdr-sub">按分钟／秒／条计价的外部团队；登录身份与合作状态分开管理</div></div></div>
+    <div class="fbar" id="vendorFilter"><button class="fbtn on" data-f="all">全部</button><button class="fbtn" data-f="合作中">合作中</button><button class="fbtn" data-f="试单">试单</button><button class="fbtn" data-f="洽谈中">洽谈中</button><button class="fbtn" data-f="暂停">暂停</button><button class="fbtn" data-f="已结束">已结束</button></div>
     <div id="vendorList"></div>
   </div>
 
@@ -1613,6 +1613,15 @@ function getLocal(){try{
   // 一次性迁移：补入团队默认公用账号（仅当从未初始化过）
   if(!d._paSeeded){d.publicAccounts=(d.publicAccounts&&d.publicAccounts.length)?d.publicAccounts:def.publicAccounts;d._paSeeded=true;dirty=true;}
   if(!d.memos||typeof d.memos!=='object'){d.memos={};dirty=true;}
+  /* 分包商 2.0 迁移：状态口径统一（备选→洽谈中、停用→已结束），并补默认按分钟计价 */
+  if(!d._vendorV2){
+    d.vendors=(d.vendors||[]).map(function(v){var o=Object.assign({},v);
+      if(!o.status||o.status==='备选')o.status='洽谈中';
+      else if(o.status==='停用')o.status='已结束';
+      if(!o.unit)o.unit='分钟';
+      return o;});
+    d._vendorV2=true;dirty=true;
+  }
   if(!Array.isArray(d.checklist)||!d.checklist.length){d.checklist=def.checklist;dirty=true;}
   if(!d._chk13){var oldChecked={};(d.checklist||[]).forEach(function(c){if(c.done)oldChecked[c.title]=1;});d.checklist=def.checklist.map(function(c){return Object.assign({},c,{done:!!oldChecked[c.title]});});d._chk13=true;dirty=true;}
   if(!d.settings){d.settings=def.settings;dirty=true;}
@@ -2025,7 +2034,7 @@ function localNameList(){
 function noUserMsg(){
   const names=localNameList();
   if(!tokenReady())
-    return '这台手机没有绑定令牌，密码无法联网校验。请扫 CEO 给的二维码，或点上面「有令牌？粘贴后直接进入」'+(names?('（本机已有：'+names+'）'):'');
+    return '这台手机没有绑定令牌，密码无法联网校验。请扫 CEO 给的二维码，或点上面「掉登录了？粘贴链接直接进」'+(names?('（本机已有：'+names+'）'):'');
   return '用户名不存在，请检查输入（可用中/英姓名或昵称）';
 }
 let _loginPending=false;
@@ -2076,7 +2085,7 @@ async function login(){
     finally{if(b0){b0.disabled=false;b0.style.opacity='1';}}
     if(!uid){
       if(netTry==='fail'){
-        $('lerr').textContent='读不到云端名单（网络或令牌问题）。请连网后重试，或点「有令牌？粘贴后直接进入」。';
+        $('lerr').textContent='读不到云端名单（网络或令牌问题）。请连网后重试，或点「掉登录了？粘贴链接直接进」。';
         return;
       }
       let rn='';try{const us=getLocal().users||{};rn=Object.keys(us).map(k=>(us[k].nick||us[k].name||k)).slice(0,8).join('、');}catch(e){}
@@ -2110,10 +2119,10 @@ async function login(){
       let msg;
       if(noPwd){
         msg=(netTry==='fail')
-          ?'这台手机没有该账号的密码记录，云端也读不到（网络问题）。请连网后重试，或点「有令牌？粘贴后直接进入」。'
-          :'这台手机没有该账号的密码记录。请点「有令牌？粘贴后直接进入」，或让 CEO 重新发一次二维码。';
+          ?'这台手机没有该账号的密码记录，云端也读不到（网络问题）。请连网后重试，或点「掉登录了？粘贴链接直接进」。'
+          :'这台手机没有该账号的密码记录。请点「掉登录了？粘贴链接直接进」，或让 CEO 重新发一次二维码。';
       }else if(netTry==='fail'){
-        msg='密码与本机记录不一致，云端此刻也读不到（网络问题）。请连网重试，或点「有令牌？粘贴后直接进入」。';
+        msg='密码与本机记录不一致，云端此刻也读不到（网络问题）。请连网重试，或点「掉登录了？粘贴链接直接进」。';
       }else{
         msg='密码错误，请重试';
       }
@@ -2198,10 +2207,10 @@ function updateLoginStatus(){
     el.innerHTML='本机令牌：已绑定（尾号 <b>'+tokenTail(t)+'</b>）· 本机账号 '+n+' 个';
     el.style.color='';
   }else if(isStandalone()){
-    el.innerHTML='你现在是用<b>主屏幕图标</b>打开的，主屏 App 和 Safari 是两个独立存储，所以这里还没有令牌。<br>一次解决：在 Safari 里打开工作台 →「云端同步设置」→「复制恢复链接」→ 回到这里点「有令牌？粘贴后直接进入」→「从剪贴板读取」→「保存并同步」。<b>只做一次</b>，以后点图标直接进。';
+    el.innerHTML='你现在是用<b>主屏幕图标</b>打开的，主屏 App 和 Safari 是两个独立存储，所以这里还没有令牌。<br>一次解决：在 Safari 里打开工作台 →「云端同步设置」→「复制恢复链接」→ 回到这里点「掉登录了？粘贴链接直接进」→「从剪贴板读取」→「保存并同步」。<b>只做一次</b>，以后点图标直接进。';
     el.style.color='#b45309';
   }else{
-    el.innerHTML='本机<b>未绑定令牌</b>：密码登录需要令牌联网校验。请扫二维码，或点「有令牌？粘贴后直接进入」粘贴恢复链接。<br>绑好后地址栏会带 <b>#t=</b>，这时再「添加到主屏幕」，图标本身就带令牌，掉登录几乎不会再发生。';
+    el.innerHTML='本机<b>未绑定令牌</b>：密码登录需要令牌联网校验。请扫二维码，或点「掉登录了？粘贴链接直接进」粘贴恢复链接。<br>绑好后地址栏会带 <b>#t=</b>，这时再「添加到主屏幕」，图标本身就带令牌，掉登录几乎不会再发生。';
     el.style.color='#b45309';
   }
 }
@@ -2487,11 +2496,71 @@ function delayFollow(id){const s=getLocal(),c=s.clients.find(x=>x.id===id);if(!c
   c.nextFollow=bizAdd(todayStr(),1);c.updatedAt=nowStr();addActivity('推迟跟进：「'+c.name+'」→ '+c.nextFollow,s);
   setLocal(s);pushLater();renderFollowBoard();renderClients();renderHome();toast('已推到 '+c.nextFollow);}
 
-function renderVendors(){const s=getLocal();let vs=s.vendors;if(vendorFilterVal!=='all')vs=vs.filter(v=>v.status===vendorFilterVal);
+/* ═══ 分包商：按分钟/秒/条/项目计价 + 状态与合作分离 ═══ */
+const V_STATUS=['洽谈中','试单','合作中','暂停','已结束'];
+const V_STATUS_CLS={'合作中':'green','试单':'cyan','洽谈中':'gold','暂停':'gray','已结束':'gray'};
+const V_UNITS=['分钟','秒','条','项目'];
+const V_KINDS=['个人','工作室','公司'];
+function vPriceNum(v){const n=parseFloat(v&&v.unitPrice);return isFinite(n)&&n>0?n:0;}
+/* 按计价单位算一条成片的成本：分钟不足 1 分钟按 1 分钟；条/项目为一口价 */
+function vCost(v,sec){
+  const p=vPriceNum(v);if(!p)return 0;
+  const u=v.unit||'分钟';const s=Number(sec)||0;let c=0;
+  if(u==='分钟')c=Math.max(1,Math.ceil(s/60))*p;
+  else if(u==='秒')c=Math.max(1,s)*p;
+  else c=p;
+  const mc=parseFloat(v.minCharge);if(isFinite(mc)&&mc>0)c=Math.max(c,mc);
+  return Math.round(c*100)/100;
+}
+function vMoney(n){return '¥'+Number(n||0).toLocaleString('zh-CN',{maximumFractionDigits:2});}
+function vPriceText(v){
+  const p=vPriceNum(v);if(!p)return '未报价';
+  const u=v.unit||'分钟';const mc=parseFloat(v.minCharge);
+  return vMoney(p)+'/'+u+((isFinite(mc)&&mc>0)?(' · 起订 '+vMoney(mc)):'');
+}
+/* 状态可单独改：登录了工作台不等于在合作中 */
+function setVendorStatus(id,st){
+  const s=getLocal(),v=s.vendors.find(x=>x.id===id);if(!v)return;
+  v.status=st;v.statusAt=Date.now();v.statusBy=CU||'';
+  setLocal(s);pushLater();renderVendors();
+  toast('状态已改为「'+st+'」');
+}
+function renderVendors(){
+  const s=getLocal();const all=s.vendors||[];
+  let vs=all;if(vendorFilterVal!=='all')vs=all.filter(v=>v.status===vendorFilterVal);
   const stars=n=>'★'.repeat(Number(n)||0)+'☆'.repeat(5-(Number(n)||0));
-  $('vendorList').innerHTML=vs.length?vs.map(v=>'<div class="item"><div class="item-top"><div><div class="item-title">'+esc(v.name)+'</div><div class="item-meta">'+esc(v.skills||'')+(v.city?' · '+esc(v.city):'')+(v.contact?' · '+esc(v.contact):'')+'</div></div><span class="badge '+(v.status==='合作中'?'green':v.status==='备选'?'blue':'gray')+'">'+esc(v.status)+'</span></div>'+
-    '<div class="item-meta" style="margin-top:8px">响应 <span style="color:#e8c766">'+stars(v.response)+'</span> · 改稿态度 <span style="color:#e8c766">'+stars(v.revise)+'</span></div>'+(v.price?'<div class="item-note">阶梯价：'+esc(v.price)+'</div>':'')+(v.note?'<div class="item-note">'+esc(v.note)+'</div>':'')+
-    '<div class="row-actions"><button class="mini-btn" onclick="openEditVendor(\''+v.id+'\')">编辑</button><button class="mini-btn d" onclick="delVendor(\''+v.id+'\')">删除</button></div></div>').join(''):'<div class="empty">暂无分包商<br/>早期只分包不养人，先测 3–5 个团队</div>';}
+  const userOf=uid=>{const u=getLocal().users[uid];return u?(u.nick||u.name):uid;};
+  const cnt={};V_STATUS.forEach(k=>cnt[k]=(all.filter(v=>v.status===k)).length);
+  // 筛选按钮上带数量，一眼看清"几个在合作、几个只是登录着"
+  try{document.querySelectorAll('#vendorFilter .fbtn').forEach(b=>{
+    const f=b.dataset.f,n=f==='all'?all.length:(cnt[f]||0);
+    if(!b.querySelector('.fbtn-c')){const sp=document.createElement('span');sp.className='fbtn-c';sp.style.cssText='margin-left:5px;opacity:.62;font-size:10.5px';b.appendChild(sp);}
+    b.querySelector('.fbtn-c').textContent=n;
+  });}catch(e){}
+  $('vendorList').innerHTML=vs.length?vs.map(v=>{
+    const cls=V_STATUS_CLS[v.status]||'gray';
+    const est=[15,30,60].map(x=>x+'秒≈'+vMoney(vCost(v,x))).join(' · ');
+    const showEst=(v.unit||'分钟')==='分钟'||(v.unit==='秒');
+    return '<div class="item"><div class="item-top"><div>'+
+      '<div class="item-title">'+esc(v.name)+(v.kind?' <span class="badge blue" style="font-size:9px">'+esc(v.kind)+'</span>':'')+'</div>'+
+      '<div class="item-meta">'+esc(v.skills||'无擅长标注')+(v.city?' · '+esc(v.city):'')+(v.scale?' · '+esc(v.scale)+'人':'')+
+      (v.contact?' · '+esc(v.contact):'')+'</div></div>'+
+      '<span class="badge '+cls+'">'+esc(v.status||'洽谈中')+'</span></div>'+
+      '<div class="item-meta" style="margin-top:8px"><b style="color:var(--text)">'+vPriceText(v)+'</b>'+
+      (v.delivery?' · 最快 '+esc(v.delivery)+'h':'')+(v.reviseFree?' · 免费改 '+esc(v.reviseFree)+' 轮':'')+'</div>'+
+      (showEst&&vPriceNum(v)?'<div class="item-note">试算：'+est+'</div>':'')+
+      (v.settle?'<div class="item-meta">结算：'+esc(v.settle)+(v.acctDays?' · '+esc(v.acctDays)+'天':'')+'</div>':'')+
+      (v.account?'<div class="item-meta">工作台账号：'+esc(userOf(v.account))+' <span style="color:var(--text-3)">（登录身份，与状态无关）</span></div>':'')+
+      (v.portfolio?'<div class="item-note"><a href="'+safeUrl(v.portfolio)+'" target="_blank" rel="noopener noreferrer" style="color:#60a5fa">作品集 ↗</a></div>':'')+
+      (v.tools?'<div class="item-meta">软件：'+esc(v.tools)+'</div>':'')+
+      '<div class="item-meta" style="margin-top:6px">响应 <span style="color:#e8c766">'+stars(v.response)+'</span> · 改稿态度 <span style="color:#e8c766">'+stars(v.revise)+'</span></div>'+
+      (v.price?'<div class="item-note">旧记录·阶梯价：'+esc(v.price)+'</div>':'')+
+      (v.note?'<div class="item-note">'+esc(v.note)+'</div>':'')+
+      '<div class="row-actions"><select class="mini-btn" style="padding:4px 8px" onchange="setVendorStatus(\''+v.id+'\',this.value)" title="改合作状态">'+
+        V_STATUS.map(x=>'<option '+(v.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select>'+
+      '<button class="mini-btn" onclick="openEditVendor(\''+v.id+'\')">编辑</button><button class="mini-btn d" onclick="delVendor(\''+v.id+'\')">删除</button></div></div>';
+  }).join(''):'<div class="empty">暂无分包商<br/>早期只分包不养人，先测 3–5 个团队</div>';
+}
 
 function renderPortfolio(){const s=getLocal();
   $('sampleList').innerHTML=s.samples.length?s.samples.map(x=>'<div class="item"><div class="item-top"><div class="item-title">'+esc(x.title)+(x.showcase?' <span class="badge green" style="font-size:9px">对外展示</span>':'')+'</div><span class="badge '+(x.type==='真人剪辑'?'blue':x.type==='AI生成'?'purple':'cyan')+'">'+esc(x.type)+'</span></div><div class="item-meta">'+esc(x.scene||'')+(x.tool?' · '+esc(x.tool):'')+'</div>'+(x.url?'<div class="item-note"><a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer" style="color:#60a5fa">查看样片 ↗</a></div>':'')+(x.note?'<div class="item-note">'+esc(x.note)+'</div>':'')+'<div class="row-actions"><button class="mini-btn" onclick="openEditSample(\''+x.id+'\')">编辑</button><button class="mini-btn d" onclick="delSample(\''+x.id+'\')">删除</button></div></div>').join(''):'<div class="empty">暂无样片，做 3 条样片组成作品集</div>';
@@ -2878,13 +2947,77 @@ function delOrder(cid,oid){showConfirm('删除订单','确定删除？').then(ok
 /* ═══ CRUD: VENDORS ═══ */
 function openAddVendor(){openVendorForm();}
 function openEditVendor(id){const v=getLocal().vendors.find(x=>x.id===id);if(v)openVendorForm(v);}
-function openVendorForm(v){const sel=(arr,cur)=>arr.map(x=>'<option '+(v&&String(v[cur])===String(x)?'selected':'')+'>'+x+'</option>').join('');
-  openSheet(v?'编辑分包商':'新增分包商','<div class="frow"><label>团队 / 名称 *</label><input id="v-name" value="'+esc(v&&v.name)+'"/></div><div class="fgrid"><div class="frow"><label>所在地</label><input id="v-city" value="'+esc(v&&v.city)+'"/></div><div class="frow"><label>联系方式</label><input id="v-contact" value="'+esc(v&&v.contact)+'"/></div></div>'+
-    '<div class="frow"><label>擅长方向</label><input id="v-skills" value="'+esc(v&&v.skills)+'"/></div><div class="frow"><label>阶梯价</label><input id="v-price" value="'+esc(v&&v.price)+'"/></div>'+
-    '<div class="fgrid"><div class="frow"><label>响应速度(1-5)</label><select id="v-response">'+sel([5,4,3,2,1],'response')+'</select></div><div class="frow"><label>改稿态度(1-5)</label><select id="v-revise">'+sel([5,4,3,2,1],'revise')+'</select></div></div>'+
-    '<div class="frow"><label>状态</label><select id="v-status">'+['合作中','备选','停用'].map(x=>'<option '+(v&&v.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="frow"><label>备注</label><textarea id="v-note">'+esc(v&&v.note)+'</textarea></div><button class="btn btn-p" onclick="saveVendor(\''+(v&&v.id||'')+'\')">保存</button>');}
-function saveVendor(id){const name=$('v-name').value.trim();if(!name){toast('请填名称');return;}const s=getLocal(),data={name,city:$('v-city').value.trim(),contact:$('v-contact').value.trim(),skills:$('v-skills').value.trim(),price:$('v-price').value.trim(),response:$('v-response').value,revise:$('v-revise').value,status:$('v-status').value,note:$('v-note').value.trim()};
-  if(id){Object.assign(s.vendors.find(x=>x.id===id),data);}else{s.vendors.unshift({id:uid('v'),...data});}setLocal(s);pushLater();closeModal();renderVendors();toast('已保存');}
+function vEstimate(){
+  const el=$('v-est');if(!el)return;
+  const unit=$('v-unit').value,p=parseFloat($('v-price').value),mc=parseFloat($('v-minCharge').value),sec=parseFloat($('v-sec').value);
+  if(!isFinite(p)||p<=0){el.textContent='填入单价后自动试算';return;}
+  const fake={unit,unitPrice:p,minCharge:mc};
+  if(unit==='条'||unit==='项目'){el.innerHTML='按 <b>'+unit+'</b> 计价：<b>'+vMoney(vCost(fake,0))+'</b>／'+unit;return;}
+  const s=(isFinite(sec)&&sec>0)?sec:15;
+  el.innerHTML='成片 <b>'+s+' 秒</b> → 成本 <b>'+vMoney(vCost(fake,s))+'</b>'+
+    (isFinite(mc)&&mc>0?('（起订 '+vMoney(mc)+'）'):'')+
+    '<br>参考：15秒 '+vMoney(vCost(fake,15))+' · 30秒 '+vMoney(vCost(fake,30))+' · 60秒 '+vMoney(vCost(fake,60));
+}
+function openVendorForm(v){
+  const sel=(arr,cur)=>arr.map(x=>'<option '+(v&&String(v[cur])===String(x)?'selected':'')+'>'+x+'</option>').join('');
+  const opt=(arr,cur)=>arr.map(x=>'<option value="'+esc(x[0])+'" '+(v&&String(v[cur])===String(x[0])?'selected':'')+'>'+esc(x[1])+'</option>').join('');
+  const users=Object.keys(getLocal().users||{});
+  const secHead=t=>'<div style="font-size:11px;color:var(--text-3);font-weight:600;letter-spacing:.04em;margin:16px 0 8px">'+t+'</div>';
+  openSheet(v?'编辑分包商':'新增分包商',
+    secHead('基本信息')+
+    '<div class="frow"><label>团队 / 名称 *</label><input id="v-name" value="'+esc(v&&v.name)+'"/></div>'+
+    '<div class="fgrid"><div class="frow"><label>类型</label><select id="v-kind">'+
+      V_KINDS.map(x=>'<option '+((v?String(v.kind)===x:(x==='工作室'))?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
+    '<div class="frow"><label>人数</label><input id="v-scale" type="number" min="1" value="'+esc(v&&v.scale)+'"/></div></div>'+
+    '<div class="fgrid"><div class="frow"><label>所在地</label><input id="v-city" value="'+esc(v&&v.city)+'"/></div>'+
+    '<div class="frow"><label>联系人</label><input id="v-contact" value="'+esc(v&&v.contact)+'"/></div></div>'+
+    '<div class="fgrid"><div class="frow"><label>微信 / QQ</label><input id="v-wechat" value="'+esc(v&&v.wechat)+'"/></div>'+
+    '<div class="frow"><label>作品集链接</label><input id="v-portfolio" value="'+esc(v&&v.portfolio)+'" placeholder="https://"/></div></div>'+
+    '<div class="frow"><label>工作台登录账号（与是否合作无关）</label><select id="v-account"><option value="">不绑定</option>'+
+      users.map(u=>'<option value="'+esc(u)+'" '+(v&&v.account===u?'selected':'')+'>'+esc((getLocal().users[u].nick||getLocal().users[u].name||u))+'（'+esc(u)+'）</option>').join('')+'</select></div>'+
+    '<div style="font-size:11px;color:var(--text-3);line-height:1.7;margin:-4px 0 6px">给了账号不代表在合作中：状态单独在下面选，随时可改。</div>'+
+    secHead('能力与交付')+
+    '<div class="frow"><label>擅长方向</label><input id="v-skills" value="'+esc(v&&v.skills)+'" placeholder="剪辑 / AI画面 / 配音 / 字幕 / 平面"/></div>'+
+    '<div class="frow"><label>常用软件</label><input id="v-tools" value="'+esc(v&&v.tools)+'" placeholder="PR / AE / 剪映 / 达芬奇"/></div>'+
+    '<div class="fgrid"><div class="frow"><label>最快交付（小时）</label><input id="v-delivery" type="number" min="0" value="'+esc(v&&v.delivery)+'"/></div>'+
+    '<div class="frow"><label>免费修改轮数</label><input id="v-reviseFree" type="number" min="0" value="'+esc(v&&v.reviseFree)+'"/></div></div>'+
+    '<div class="fgrid"><div class="frow"><label>结算方式</label><select id="v-settle">'+opt([['单结','单结（每单结）'],['月结','月结'],['预付+尾款','预付+尾款']],'settle')+'</select></div>'+
+    '<div class="frow"><label>账期（天）</label><input id="v-acctDays" type="number" min="0" value="'+esc(v&&v.acctDays)+'"/></div></div>'+
+    secHead('报价口径（按分钟为主）')+
+    '<div class="fgrid"><div class="frow"><label>计价单位</label><select id="v-unit" onchange="vEstimate()">'+opt(V_UNITS.map(x=>[x,x]),'unit')+'</select></div>'+
+    '<div class="frow"><label>单价（元 / 单位）</label><input id="v-price" type="number" step="0.01" min="0" value="'+esc(v&&v.unitPrice)+'" oninput="vEstimate()" placeholder="如 80"/></div></div>'+
+    '<div class="fgrid"><div class="frow"><label>起订价（元）</label><input id="v-minCharge" type="number" step="0.01" min="0" value="'+esc(v&&v.minCharge)+'" oninput="vEstimate()" placeholder="如 300"/></div>'+
+    '<div class="frow"><label>试算：成片秒数</label><input id="v-sec" type="number" step="1" min="0" value="15" oninput="vEstimate()"/></div></div>'+
+    '<div id="v-est" style="font-size:11.5px;color:var(--text-2);background:var(--gray-50);border:1px solid var(--border);border-radius:8px;padding:9px 11px;line-height:1.7;margin:2px 0 6px">填入单价后自动试算</div>'+
+    secHead('评价与状态')+
+    '<div class="fgrid"><div class="frow"><label>响应速度(1-5)</label><select id="v-response">'+sel([5,4,3,2,1],'response')+'</select></div>'+
+    '<div class="frow"><label>改稿态度(1-5)</label><select id="v-revise">'+sel([5,4,3,2,1],'revise')+'</select></div></div>'+
+    '<div class="frow"><label>合作状态</label><select id="v-status">'+V_STATUS.map(x=>'<option '+(v&&v.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
+    '<div class="frow"><label>备注</label><textarea id="v-note">'+esc(v&&v.note)+'</textarea></div>'+
+    '<button class="btn btn-p" onclick="saveVendor(\''+((v&&v.id)||'')+'\')">保存</button>');
+  vEstimate();
+}
+function saveVendor(id){
+  const name=$('v-name').value.trim();if(!name){toast('请填名称');return;}
+  const s=getLocal();
+  const data={
+    name,kind:$('v-kind').value,city:$('v-city').value.trim(),scale:$('v-scale').value.trim(),
+    contact:$('v-contact').value.trim(),wechat:$('v-wechat').value.trim(),portfolio:$('v-portfolio').value.trim(),
+    account:$('v-account').value,
+    skills:$('v-skills').value.trim(),tools:$('v-tools').value.trim(),
+    delivery:$('v-delivery').value.trim(),reviseFree:$('v-reviseFree').value.trim(),
+    settle:$('v-settle').value,acctDays:$('v-acctDays').value.trim(),
+    unit:$('v-unit').value,unitPrice:$('v-price').value.trim(),minCharge:$('v-minCharge').value.trim(),
+    response:$('v-response').value,revise:$('v-revise').value,
+    status:$('v-status').value,note:$('v-note').value.trim()
+  };
+  if(id){
+    const v=s.vendors.find(x=>x.id===id);
+    if(v&&v.status!==data.status){data.statusAt=Date.now();data.statusBy=CU||'';}
+    Object.assign(v,data);
+  }else{s.vendors.unshift({id:uid('v'),statusAt:Date.now(),statusBy:CU||'',...data});}
+  setLocal(s);pushLater();closeModal();renderVendors();toast('已保存');
+}
 function delVendor(id){showConfirm('删除分包商','确定删除？').then(ok=>{if(!ok)return;const s=getLocal();s.vendors=s.vendors.filter(x=>x.id!==id);setLocal(s);pushLater();renderVendors();});}
 
 /* ═══ CRUD: SAMPLES & QUOTES ═══ */
