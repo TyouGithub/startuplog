@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-028"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-028"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-028"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-029"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-029"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-029"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,7 +25,7 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261219-028"/>
+<link rel="manifest" href="./manifest.json?v=20261219-029"/>
 <script>
 var VER = '20261219-029';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
@@ -218,6 +218,17 @@ a{color:inherit;text-decoration:none}
 .funnel-track{flex:1;height:22px;background:var(--gray-100);border-radius:5px;overflow:hidden;position:relative}
 .funnel-fill{height:100%;border-radius:5px;transition:width .5s ease;display:flex;align-items:center;padding-left:9px;color:#fff;font-size:11px;font-weight:650;min-width:26px}
 .funnel-num{width:28px;text-align:right;font-size:13px;font-weight:700;flex-shrink:0}
+
+/* analytics panel */
+.anly-sub{font-size:11px;color:var(--text-3);font-weight:650;letter-spacing:.3px;margin-bottom:8px}
+.anly-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.anly-lbl{font-size:12px;color:var(--text-2);width:118px;flex-shrink:0;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anly-track{flex:1;height:20px;background:var(--gray-100);border-radius:5px;overflow:hidden}
+.anly-fill{height:100%;border-radius:5px;min-width:22px}
+.anly-num{width:32px;text-align:right;font-size:12px;font-weight:700;flex-shrink:0}
+.anly-kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
+.anly-kpi .v{font-size:22px;font-weight:750;margin:2px 0}
+.anly-kpi .l{font-size:11.5px;color:var(--text-3)}
 
 /* data table */
 .dtable{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -759,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261219-028" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261219-029" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -783,7 +794,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261219-028" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261219-029" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -856,6 +867,23 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       <div class="banner-tag" id="bnrTag" style="background:var(--blue-50);color:var(--blue);border:1px solid var(--blue-100);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:650"></div>
     </div>
     <div class="stat-grid" id="homeKpi"></div>
+    <div class="panel" id="analyticsPanel" style="margin:0 0 18px">
+      <div class="panel-hd"><div class="panel-title">网站访问统计</div><div class="panel-action" id="analyticsUpdated"></div></div>
+      <div class="panel-body" style="padding:14px 18px">
+        <div class="stat-grid" id="analyticsKpi" style="margin-bottom:14px"></div>
+        <div id="analyticsBody">
+          <div class="dash-grid">
+            <div><div class="anly-sub">近 7 天浏览</div><div id="anlyTrend"></div></div>
+            <div><div class="anly-sub">热门样片</div><div id="anlyVideos"></div></div>
+          </div>
+          <div class="dash-grid" style="margin-top:14px">
+            <div><div class="anly-sub">设备 / 浏览器</div><div id="anlyDev"></div></div>
+            <div><div class="anly-sub">来源 / 语言</div><div id="anlySource"></div></div>
+          </div>
+        </div>
+        <div id="analyticsEmpty" style="display:none"></div>
+      </div>
+    </div>
     <div class="dash-grid">
       <div>
         <div class="panel">
@@ -964,6 +992,25 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       </div>
     </div>
     <div class="team-sec">样片作品集</div><div id="sampleList"></div>
+    <div class="team-sec">対日価格ルール v2（2026-12-19 改定）</div>
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-body" style="padding:14px 18px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px">
+          <div style="background:var(--gray-50);border:1px solid var(--border2);border-radius:8px;padding:10px"><div style="font-size:10.5px;color:var(--text-3)">LIGHT 15秒</div><div style="font-size:17px;font-weight:700">29,800</div><div style="font-size:10px;color:var(--text-3)">修正1回・入口</div></div>
+          <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:8px;padding:10px"><div style="font-size:10.5px;color:var(--blue)">STANDARD 30秒（推奨）</div><div style="font-size:17px;font-weight:700;color:var(--blue)">59,800</div><div style="font-size:10px;color:var(--text-3)">修正2回・主力</div></div>
+          <div style="background:var(--gray-50);border:1px solid var(--border2);border-radius:8px;padding:10px"><div style="font-size:10.5px;color:var(--text-3)">FIRST 初回試作</div><div style="font-size:17px;font-weight:700">49,800</div><div style="font-size:10px;color:var(--text-3)">1本限定・修正1回</div></div>
+          <div style="background:var(--gray-50);border:1px solid var(--border2);border-radius:8px;padding:10px"><div style="font-size:10.5px;color:var(--text-3)">PREMIUM 30〜60秒</div><div style="font-size:17px;font-weight:700">98,000〜</div><div style="font-size:10px;color:var(--text-3)">脚本ベース見積</div></div>
+          <div style="background:var(--gray-50);border:1px solid var(--border2);border-radius:8px;padding:10px"><div style="font-size:10.5px;color:var(--text-3)">MONTHLY 15秒×8</div><div style="font-size:17px;font-weight:700">248,000〜</div><div style="font-size:10px;color:var(--text-3)">各修正1回／月</div></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-2);line-height:1.9">
+          ・税別。中国国内役務のため<b>日本消費税は不課税</b>、<b>適格請求書は発行不可</b><br/>
+          ・見積有効期限 <b>14日</b>／支払 <b>発注時50%＋成片確認後50%</b>・送金手数料は客先負担<br/>
+          ・修正はプラン回数まで。3回目以降は本体の15%／回、脚本・方向変更は別見積（本体の50%）<br/>
+          ・60秒は 98,000〜128,000／5分案件は 380,000〜680,000 の概算、最終は脚本で確定<br/>
+          ・<b>49,800 は初回1本のみ</b>、2本目以降は 59,800。安売りで常態化させない
+        </div>
+      </div>
+    </div>
     <div class="team-sec">报价单模板</div><div id="quoteList"></div>
   </div>
 
@@ -1002,21 +1049,23 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
 
   <!-- CALC 报价计算器 -->
   <div class="pg" id="pg-calc">
-    <div class="page-hdr"><div><div class="page-hdr-title">报价计算器</div><div class="page-hdr-sub">报价前先算清：分包成本 + 加价率 → 对客单价 / 毛利率 / 手续费 / 净利</div></div></div>
+    <div class="page-hdr"><div><div class="page-hdr-title">报价计算器</div><div class="page-hdr-sub">按 v2 价表反算：原价（元）→ 日元成本 → 对客报价 / 毛利 / 净利；改价前先看这里的数字</div></div></div>
     <div class="calc-grid">
       <div class="panel">
         <div class="panel-hd"><div class="panel-title">输入参数</div></div>
         <div class="panel-body">
-          <div class="fgrid"><div class="frow"><label>分包单价（1本）¥</label><input id="pc-cost" type="number" oninput="calcPrice()"/></div><div class="frow"><label>加价率 %</label><input id="pc-rate" type="number" oninput="calcPrice()"/></div></div>
-          <div class="fgrid"><div class="frow"><label>收款手续费 %</label><input id="pc-fee" type="number" oninput="calcPrice()"/></div><div class="frow"><label>免费改稿工时（小时）</label><input id="pc-reviseH" type="number" step="0.5" oninput="calcPrice()"/></div></div>
-          <div class="frow"><label>自己的时薪 ¥</label><input id="pc-wage" type="number" oninput="calcPrice()"/></div>
-          <div class="calc-note">口径：对客单价 = 分包单价 ×（1＋加价率）；毛利率 = 加价率 ÷（1＋加价率）；报价按「成片＋包月」，不按小时、不按生成次数。</div>
+          <div class="fgrid"><div class="frow"><label>分包原价（1本・元）</label><input id="pc-cost" type="number" oninput="calcPrice()"/></div><div class="frow"><label>汇率（円／元）</label><input id="pc-fx" type="number" step="0.01" oninput="calcPrice()"/></div></div>
+          <div class="fgrid"><div class="frow"><label>对客报价（円・税別）</label><input id="pc-price" type="number" oninput="calcPrice()"/></div><div class="frow"><label>加价率 %（自动同步）</label><input id="pc-rate" type="number" oninput="calcPrice()"/></div></div>
+          <div class="fgrid"><div class="frow"><label>跨境收款损耗 %</label><input id="pc-fee" type="number" oninput="calcPrice()"/></div><div class="frow"><label>超出改稿工时（小时）</label><input id="pc-reviseH" type="number" step="0.5" oninput="calcPrice()"/></div></div>
+          <div class="frow"><label>自己的时薪（元）</label><input id="pc-wage" type="number" oninput="calcPrice()"/></div>
+          <div class="calc-note">口径：日元原价 = 分包原价（元）× 汇率；毛利率 =（报价 − 日元原价）÷ 报价。报价按「本」，不按分钟、不按生成次数。参考：30秒 STANDARD 59,800／原价 1,150 元 ≈ 27,773 円 → 毛利 54%。</div>
         </div>
       </div>
       <div class="panel">
         <div class="panel-hd"><div class="panel-title">核算结果</div></div>
         <div class="panel-body">
-          <div class="calc-result"><span>对客单价</span><b id="cal-price" class="mono">—</b></div>
+          <div class="calc-result"><span>日元原价</span><b id="cal-costjpy" class="mono">—</b></div>
+          <div class="calc-result"><span>对客报价</span><b id="cal-price" class="mono">—</b></div>
           <div class="calc-result"><span>毛利率</span><b id="cal-gp" class="mono">—</b></div>
           <div class="calc-result"><span>收款手续费</span><b id="cal-fee" class="mono">—</b></div>
           <div class="calc-result"><span>免费改稿成本</span><b id="cal-revise" class="mono">—</b></div>
@@ -1219,6 +1268,8 @@ const GH_OWNER='TyouGithub', GH_REPO='aivista-data', GH_FILE='data.json';
 const GH_API='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+GH_FILE;
 const SHOWCASE_API='https://api.github.com/repos/'+GH_OWNER+'/startuplog/contents/showcase-data.json';
 const TOKEN_KEY='av_gh_token';
+/* 展示站访问统计中转（Apps Script Web App）；未回填占位地址时不请求。 */
+const ANALYTICS_URL='https://script.google.com/macros/s/XXXXXXXXXXXX/exec';
 /* 安全说明：访问令牌只保存在本机浏览器（localStorage），
    绝不写进网页源码或仓库，避免公开页面泄露团队数据写权限。 */
 function getToken(){try{return (localStorage.getItem(TOKEN_KEY)||'').trim();}catch(e){return '';}}
@@ -2092,7 +2143,34 @@ function renderHome(){
   const mineTasks=s.assignedTasks.filter(t=>t.to===CU&&!t.done);
   $('homeTasks').innerHTML=mineTasks.length?mineTasks.slice(0,5).map(t=>'<div class="item" style="margin-bottom:7px"><div class="item-title" style="font-size:12px">'+esc(t.title)+'</div><div class="item-meta">来自 '+esc(s.users[t.from]?s.users[t.from].nick:'CEO')+' · '+esc(t.createdAt||'')+'</div></div>').join(''):'<div class="empty">暂无指派给你的任务</div>';
   $('homeActs').innerHTML=s.activities.length?s.activities.slice(0,6).map(a=>'<div style="display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border2)"><span style="font-size:10px;color:var(--hint);white-space:nowrap">'+esc(a.time||'')+'</span><span style="font-size:12px;color:var(--sub);line-height:1.5">'+esc(a.text||'')+'</span></div>').join(''):'<div class="empty"><span class="empty-ico">◌</span>暂无动态<br/>新增客户、派发任务或记录跟进后，这里会显示时间线</div>';
-  renderQuickStats(m);renderRisk();renderNextActions();renderKeyClients();renderWeekBoard();
+  renderQuickStats(m);renderRisk();renderNextActions();renderKeyClients();renderWeekBoard();renderAnalytics();
+}
+function _anlyRows(arr,color){
+  if(!arr||!arr.length)return '<div class="empty">暂无</div>';
+  const max=Math.max(1,...arr.map(x=>x.n));
+  return arr.slice(0,5).map(x=>'<div class="anly-row"><span class="anly-lbl" title="'+esc(x.k)+'">'+esc(x.k)+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.n/max*100)+'%;background:'+color+'"></div></div><span class="anly-num">'+x.n+'</span></div>').join('');
+}
+function renderAnalytics(){
+  const body=$('analyticsBody'),empty=$('analyticsEmpty');if(!body||!empty)return;
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(ANALYTICS_URL)){
+    body.style.display='none';empty.style.display='block';
+    empty.innerHTML='<div class="empty">统计后端尚未部署：回填 Apps Script 的 /exec 地址后，这里会显示访客、热门样片与来源分布。</div>';
+    return;
+  }
+  fetch(ANALYTICS_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(a){
+    if(!a)throw 0;
+    body.style.display='';empty.style.display='none';
+    const kpis=[['总浏览',a.totalPv||0,'PV','var(--blue)'],['独立访客',a.uv||0,'UV','var(--violet)'],['今日浏览',a.todayPv||0,'PV','var(--cyan)'],['今日访客',a.todayUv||0,'UV','var(--gold)']];
+    $('analyticsKpi').innerHTML=kpis.map(function(k){return '<div class="anly-kpi"><div class="l">'+k[0]+'</div><div class="v" style="color:'+k[3]+'">'+k[1]+'</div><div class="l">'+k[2]+'</div></div>';}).join('');
+    const last7=a.last7||[];const maxPv=Math.max(1,...last7.map(function(x){return x.pv;}));
+    $('anlyTrend').innerHTML=last7.length?last7.map(function(x){return '<div class="anly-row"><span class="anly-lbl">'+esc(x.date.slice(5))+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.pv/maxPv*100)+'%;background:var(--blue)"></div></div><span class="anly-num">'+x.pv+'</span></div>';}).join(''):'<div class="empty">暂无数据</div>';
+    const vids=a.byVideo||[];const maxV=Math.max(1,...vids.map(function(x){return x.n;}));
+    $('anlyVideos').innerHTML=vids.length?vids.slice(0,6).map(function(x){return '<div class="anly-row"><span class="anly-lbl" title="'+esc(x.title||x.id)+'">'+esc(x.title||x.id)+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.n/maxV*100)+'%;background:var(--violet)"></div></div><span class="anly-num">'+x.n+'</span></div>';}).join(''):'<div class="empty">还没有样片点击记录</div>';
+    $('anlyDev').innerHTML=_anlyRows(a.byOs,'var(--cyan)')+_anlyRows(a.byBrowser,'var(--blue)');
+    $('anlySource').innerHTML=_anlyRows(a.bySource,'var(--gold)')+_anlyRows(a.byLang,'var(--sub)');
+    const up=a.updated?new Date(a.updated):null;
+    $('analyticsUpdated').textContent=up?'更新于 '+up.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):'';
+  }).catch(function(){body.style.display='none';empty.style.display='block';empty.innerHTML='<div class="empty">统计数据暂不可用，稍后再试。</div>';});
 }
 function renderQuickStats(m){const s=getLocal(),el=$('homeQuickStats');if(!el)return;
   const mine=s.assignedTasks.filter(t=>t.to===CU&&!t.done).length;
@@ -3190,11 +3268,14 @@ function previewTplFill(){
 }
 
 /* ---- 报价计算器 ---- */
-const MARKUP_TABLE=[{rate:30,gp:23,use:'首单、试单，用来换案例'},{rate:40,gp:29,use:'常规单本报价'},{rate:50,gp:33,use:'含选题策划或加急'},{rate:60,gp:38,use:'客户指定档期、要求多版本'}];
+const MARKUP_TABLE=[{rate:60,gp:38,use:'首单・試作（FIRST 49,800 相当）'},{rate:100,gp:50,use:'LIGHT 29,800 相当（入口）'},{rate:115,gp:54,use:'STANDARD 59,800 相当（主力）'},{rate:180,gp:64,use:'PREMIUM 98,000 相当（上級）'}];
+function fmtJpy(n){return '¥'+Number(n||0).toLocaleString('ja-JP',{maximumFractionDigits:0});}
 function renderCalc(){
-  const s=getLocal(),cfg=s.pricing||{cost:150000,rate:40,fee:4,reviseH:2,wage:3000};
+  const s=getLocal(),cfg=s.pricingV2||{cost:1150,fx:24.15,price:59800,rate:115,fee:2,reviseH:0,wage:2500};
   if($('pc-cost'))$('pc-cost').value=cfg.cost;
-  if($('pc-rate'))$('pc-rate').value=cfg.rate;
+  if($('pc-fx'))$('pc-fx').value=cfg.fx;
+  if($('pc-price'))$('pc-price').value=cfg.price;
+  if($('pc-rate'))$('pc-rate').value=cfg.rate||115;
   if($('pc-fee'))$('pc-fee').value=cfg.fee;
   if($('pc-reviseH'))$('pc-reviseH').value=cfg.reviseH;
   if($('pc-wage'))$('pc-wage').value=cfg.wage;
@@ -3203,15 +3284,22 @@ function renderCalc(){
   calcPrice();
 }
 function calcPrice(){
-  const cost=Number(($('pc-cost')||{}).value)||0,rate=Number(($('pc-rate')||{}).value)||0;
+  const cost=Number(($('pc-cost')||{}).value)||0,fx=Number(($('pc-fx')||{}).value)||24.15;
+  const priceIn=Number(($('pc-price')||{}).value)||0,rateIn=Number(($('pc-rate')||{}).value)||0;
+  const costJpy=Math.round(cost*fx);
+  let price=priceIn;
+  if(!price&&rateIn)price=Math.round(costJpy*(1+rateIn/100));
+  if(price&&$('pc-price')&&Number($('pc-price').value)!==price)$('pc-price').value=price;
+  const rate=price>0?Math.round((price/costJpy-1)*1000)/10:0;
+  if($('pc-rate')&&Number($('pc-rate').value)!==rate)$('pc-rate').value=rate;
+  const gp=price>0?(price-costJpy)/price:0;
   const feePct=Number(($('pc-fee')||{}).value)||0,reviseH=Number(($('pc-reviseH')||{}).value)||0,wage=Number(($('pc-wage')||{}).value)||0;
-  const price=Math.round(cost*(1+rate/100)),gp=rate/(100+rate);
-  const fee=Math.round(price*feePct/100),revise=reviseH*wage,net=price-cost-fee-revise;
+  const fee=Math.round(price*feePct/100),revise=reviseH*wage,net=price-costJpy-fee-revise;
   const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
-  set('cal-price',fmtMoney(price));set('cal-gp',Math.round(gp*100)+'%');set('cal-fee','-'+fmtMoney(fee));
-  set('cal-revise','-'+fmtMoney(revise));set('cal-net',fmtMoney(net));
+  set('cal-costjpy',fmtJpy(costJpy));set('cal-price',fmtJpy(price));set('cal-gp',Math.round(gp*100)+'%');
+  set('cal-fee','-'+fmtJpy(fee));set('cal-revise','-'+fmtJpy(revise));set('cal-net',fmtJpy(net));
   const ne=$('cal-net');if(ne)ne.style.color=net>0?'var(--green)':'var(--red)';
-  const s=getLocal();s.pricing={cost,rate,fee:feePct,reviseH,wage};setLocal(s);
+  const s=getLocal();s.pricingV2={cost,fx,price,rate,fee:feePct,reviseH,wage};setLocal(s);
 }
 function applyMarkup(r){const e=$('pc-rate');if(e){e.value=r;calcPrice();toast('已应用加价率 '+r+'%');}}
 
