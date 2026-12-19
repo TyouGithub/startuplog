@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-030"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-030"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-030"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-031"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-031"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-031"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261219-030"/>
+<link rel="manifest" href="./manifest.json?v=20261219-031"/>
 <script>
-var VER = '20261219-030';
+var VER = '20261219-031';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261219-030" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261219-031" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -794,7 +794,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261219-030" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261219-031" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1268,8 +1268,8 @@ const GH_OWNER='TyouGithub', GH_REPO='aivista-data', GH_FILE='data.json';
 const GH_API='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+GH_FILE;
 const SHOWCASE_API='https://api.github.com/repos/'+GH_OWNER+'/startuplog/contents/showcase-data.json';
 const TOKEN_KEY='av_gh_token';
-/* 展示站访问统计中转（Apps Script Web App）；未回填占位地址时不请求。 */
-const ANALYTICS_URL='https://script.google.com/macros/s/XXXXXXXXXXXX/exec';
+/* 展示站访问统计中转（Cloudflare Workers）；未回填占位地址时不请求。 */
+const ANALYTICS_URL='https://aivista-analytics.aivista.workers.dev';
 /* 安全说明：访问令牌只保存在本机浏览器（localStorage），
    绝不写进网页源码或仓库，避免公开页面泄露团队数据写权限。 */
 function getToken(){try{return (localStorage.getItem(TOKEN_KEY)||'').trim();}catch(e){return '';}}
@@ -2152,9 +2152,9 @@ function _anlyRows(arr,color){
 }
 function renderAnalytics(){
   const body=$('analyticsBody'),empty=$('analyticsEmpty');if(!body||!empty)return;
-  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(ANALYTICS_URL)){
+  if(!/^https:\/\/(script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec|[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev[^ ]*)\/?$/i.test(ANALYTICS_URL)){
     body.style.display='none';empty.style.display='block';
-    empty.innerHTML='<div class="empty">统计后端尚未部署：回填 Apps Script 的 /exec 地址后，这里会显示访客、热门样片与来源分布。</div>';
+    empty.innerHTML='<div class="empty">统计后端尚未部署：回填中转地址后，这里会显示访客、热门样片与来源分布。</div>';
     return;
   }
   fetch(ANALYTICS_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(a){
