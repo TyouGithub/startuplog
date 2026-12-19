@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-035"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-035"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-035"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-036"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-036"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-036"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261219-035"/>
+<link rel="manifest" href="./manifest.json?v=20261219-036"/>
 <script>
-var VER = '20261219-035';
+var VER = '20261219-036';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261219-035" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261219-036" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -781,7 +781,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       <input class="finp" id="pwdIn" type="password" placeholder="输入密码" autocomplete="current-password" aria-label="密码" required/>
       <label class="lremember"><input type="checkbox" id="rememberMe" checked/> 记住登录（公用电脑请取消）</label>
       <button class="lbtn" type="submit">进入工作台</button>
-      <div class="lcloud"><button type="button" class="llink" onclick="openTokenDialog()">有令牌？粘贴后直接进入</button> · <button type="button" class="llink" onclick="loginDiag()">登录不进去？点这里体检</button></div>
+      <div class="lcloud"><button type="button" class="llink" onclick="openTokenDialog()">掉登录了？粘贴链接直接进</button> · <button type="button" class="llink" onclick="loginDiag()">登录不进去？点这里体检</button></div>
       <div class="lerr" id="lerr" role="alert" aria-live="polite"></div>
       <div class="lhint" id="lstatus"></div>
       <div class="lhint">仅限 AIVISTA 授权成员使用 · 30 分钟无操作自动锁定</div>
@@ -795,7 +795,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261219-035" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261219-036" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1307,8 +1307,12 @@ function openTokenDialog(){
    '<div style="font-size:12.5px;color:var(--text-2);line-height:1.75;margin-bottom:12px">'+
    '团队数据存放在私有仓库 <b>'+GH_OWNER+'/'+GH_REPO+'</b>。'+
    '为了不让公开网页泄露写权限，访问令牌只存在这台设备的浏览器里。</div>'+
-   '<div class="frow"><label>GitHub 访问令牌（Fine-grained token）</label>'+
-   '<input id="tk-in" type="password" autocomplete="off" placeholder="github_pat_..." value=""></div>'+
+   '<div class="frow"><label>令牌 或 恢复链接（两种都可以）</label>'+
+   '<input id="tk-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_… 或 https://…/#t=…" value=""></div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px">'+
+   '<button type="button" class="mini-btn" onclick="readClipToken()">从剪贴板读取</button>'+
+   (has?'<button type="button" class="mini-btn" onclick="copyRestoreLink()">复制恢复链接</button>':'')+
+   '</div>'+
    '<div style="font-size:11.5px;color:var(--text-3);line-height:1.8;background:var(--gray-50);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0 14px">'+
    '<b>成员拿到令牌后</b>：粘贴到上面 → 点「保存并同步」→ 系统按令牌自动认出是谁，直接进工作台，<b>不用再输密码</b>。<br>'+
    '<b>CEO 发令牌</b>：GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token<br>'+
@@ -1316,16 +1320,45 @@ function openTokenDialog(){
    '3. Permissions → Repository permissions → <b>Contents: Read and write</b><br>'+
    '4. Expiration 选 <b>No expiration</b>（长期有效），生成后复制<br>'+
    '5. 回到「个人资料 → 令牌管理」登记归属，之后可随时作废。</div>'+
-   '<div class="row-actions" style="gap:8px">'+
+   '<div class="row-actions" style="gap:8px;flex-wrap:wrap">'+
    '<button class="btn btn-p" style="width:auto;margin:0;padding:10px 18px" onclick="saveTokenFromUI()">保存并同步</button>'+
-   (has?'<button class="mini-btn" onclick="copyRestoreLink()">复制恢复链接</button><button class="mini-btn d" onclick="clearTokenUI()">断开云端</button>':'')+
+   (has?'<button class="mini-btn d" onclick="clearTokenUI()">断开云端</button><button class="mini-btn" onclick="stripTokenFromUrl()">从地址栏移除令牌</button>':'')+
    '</div>'+
-   '<div style="font-size:11px;color:var(--hint);margin-top:12px">当前状态：'+(has?'已连接 · 令牌 ••••'+tokenTail(getToken()):'未连接，数据只保存在本机')+' · 运行方式：'+(isStandalone()?'主屏 App（登录状态可长期保留）':'浏览器标签（iOS 7 天不访问会清掉登录）')+'</div>');
+   '<div style="font-size:11px;color:var(--hint);margin-top:12px">当前状态：'+(has?'已连接 · 令牌 ••••'+tokenTail(getToken()):'未连接，数据只保存在本机')+' · 运行方式：'+(isStandalone()?'主屏 App':'浏览器标签')+
+   '<br>链接里的令牌：'+(((location.hash||'').includes('t='))?'<b>已写入地址栏</b>（点图标打开也能自动登录，建议保持）':'未写入（掉登录后需要重新粘贴）')+'</div>');
+}
+/* 允许粘贴三种东西：① 纯令牌 github_pat_xxx ② 恢复链接 https://…/#t=xxx ③ 带 ?t= 的查询串 */
+function extractToken(raw){
+  let v=(raw||'').trim();
+  if(!v)return '';
+  const m=v.match(/[#?&]t=([^&\s"'<>]+)/);
+  if(m)v=m[1];
+  try{v=decodeURIComponent(v);}catch(e){}
+  return v.replace(/^["'<>]+|["'<>]+$/g,'').trim();
+}
+/* 一键从剪贴板读取绑定链接（iOS 需要用户手势，点按钮即可） */
+async function readClipToken(){
+  try{
+    const t=await navigator.clipboard.readText();
+    const v=extractToken(t);
+    if(v.length<20){toast('剪贴板里没有可用的令牌或绑定链接');return;}
+    const inp=$('tk-in');if(inp)inp.value=v;
+    toast('已读取，点「保存并同步」完成绑定');
+  }catch(e){toast('读不到剪贴板：请长按输入框手动粘贴');}
+}
+/* 可选：把令牌从地址栏移除（本机仍保留，只是链接不再自带令牌） */
+function stripTokenFromUrl(){
+  try{history.replaceState(null,'',location.pathname);}catch(e){}
+  localStorage.setItem('av_keep_hash','0');
+  toast('已从地址栏移除令牌；本机仍保留，不影响本次使用');
 }
 async function saveTokenFromUI(){
-  const v=($('tk-in')&&$('tk-in').value||'').trim();
-  if(v.length<20){toast('令牌格式看起来不对');return;}
+  const raw=($('tk-in')&&$('tk-in').value||'').trim();
+  const v=extractToken(raw);
+  if(v.length<20){toast('看不清令牌：应为 github_pat_ 开头，或含 #t= 的整条链接');return;}
   setToken(v);TOKEN_REVOKED=false;
+  /* 绑定成功后把令牌写回地址栏：以后从主屏幕图标/书签打开，URL 本身就能证明身份 */
+  pinUrlToken(null);
   if(typeof CU!=='undefined'&&CU){closeModal();toast('已连接云端，正在同步…');updateSyncUI();syncNow();return;}
   // 未登录：先按令牌在台账里认人，认到就直接登录
   toast('正在校验令牌…');
@@ -1557,8 +1590,8 @@ function defaultPubAccounts(){return [
 ];}
 function defaultData(){return {
   users:{
-    jiashuo:{name:'张佳硕',enName:'Jasper Zhang',nick:'佳硕',role:'创始人 · CEO',bio:'Connecting AI creativity with global business.',av:'硕',isOwner:true,color:'#1a1f2e'},
-    lingling:{name:'张灵灵',enName:'Lingling Zhang',nick:'灵灵',role:'联合创始人',bio:'专注交付与品质。',av:'灵',color:'#1a1f2e'}
+    jiashuo:{name:'张佳硕',enName:'Jasper Zhang',nick:'佳硕',role:'创始人 · CEO',bio:'Connecting AI creativity with global business.',av:'硕',isOwner:true,color:'#1a1f2e',pwdHash:'pbkdf2$150000$UTKSojiMjpHw2lNcCeZnIw==$MV3FsjMWANUYuiYAXJVye7ZcWZQjRM+L/W6YaBQF/YY=',pwdAt:0},
+    lingling:{name:'张灵灵',enName:'Lingling Zhang',nick:'灵灵',role:'联合创始人',bio:'专注交付与品质。',av:'灵',color:'#1a1f2e',pwdHash:'pbkdf2$150000$83CoR5l1Ad8/Njt7LoKaWg==$2cUPcP5WndRhvGQ+ECppVSSnSd3GuVIwh7u+ivXjb1s=',pwdAt:0}
   },
   stage:1,clients:[],leads:[],vendors:[],samples:[],quotes:[],checklist:defaultChecklist(),
   roadmap:defaultRoadmap(),meetings:[],tasks:[],assignedTasks:[],memos:{},publicAccounts:defaultPubAccounts(),customModules:[],
@@ -1570,6 +1603,10 @@ function getLocal(){try{
   if(!d.users){d.users=def.users;dirty=true;}
   const _tomb=isPlainObj(d._deletedUsers)?d._deletedUsers:{};
   Object.keys(def.users).forEach(k=>{if(_tomb[k])return;if(!d.users[k]){d.users[k]=def.users[k];dirty=true;}else{['enName','nick','bio','av'].forEach(f=>{if(d.users[k][f]===undefined){d.users[k][f]=def.users[k][f];dirty=true;}});}});
+  /* 自愈：本机账号若没有任何密码记录（新设备/iOS 清过存储），补上内置哈希，
+     这样即使没有令牌、没有网络，也能用姓名+密码登录。云端有记录时由同步按 pwdAt 覆盖。 */
+  Object.keys(def.users).forEach(k=>{const u=d.users[k],v=def.users[k];if(_tomb[k]||!u||!v||!v.pwdHash)return;
+    if(!u.pwd&&!u.pwdHash){u.pwdHash=v.pwdHash;u.pwdAt=0;dirty=true;}});
   Object.keys(d.users||{}).forEach(k=>{const u=d.users[k];if(u&&u.pwdHash&&u.pwd){delete u.pwd;dirty=true;}});
   if(d.stage===undefined){d.stage=1;dirty=true;}
   ['clients','leads','vendors','samples','quotes','tasks','assignedTasks','activities','gameAccounts','incomeRecords','publicAccounts','customModules','roadmap','meetings','notifications','tokens'].forEach(k=>{if(!Array.isArray(d[k])){d[k]=def[k]||[];dirty=true;}});
@@ -1999,6 +2036,14 @@ async function login(){
   const name=normInput($('userIn').value);
   // 空密码 + 空姓名 + 本机已有登记过的令牌 → 直接用令牌认人进入
   if(!pw&&!name&&tokenReady()){
+    /* 链接里带了账号提示（#t=…&u=jiashuo）：直接认出是谁，弱网/无网也能一键进 */
+    let hint='';try{hint=localStorage.getItem('av_tok_hint')||'';}catch(e){}
+    if(hint&&getLocal().users[hint]){
+      const u=getLocal().users[hint];
+      localStorage.setItem(SESSION_KEY,hint);localStorage.setItem('av_remember','1');
+      $('lerr').textContent='';toast('已用链接里的令牌进入：'+(u.nick||u.name));
+      enterApp(hint);return;
+    }
     _loginPending=true;
     try{
       const r=await ghFetch();
@@ -2152,8 +2197,11 @@ function updateLoginStatus(){
   if(t){
     el.innerHTML='本机令牌：已绑定（尾号 <b>'+tokenTail(t)+'</b>）· 本机账号 '+n+' 个';
     el.style.color='';
+  }else if(isStandalone()){
+    el.innerHTML='你现在是用<b>主屏幕图标</b>打开的，主屏 App 和 Safari 是两个独立存储，所以这里还没有令牌。<br>一次解决：在 Safari 里打开工作台 →「云端同步设置」→「复制恢复链接」→ 回到这里点「有令牌？粘贴后直接进入」→「从剪贴板读取」→「保存并同步」。<b>只做一次</b>，以后点图标直接进。';
+    el.style.color='#b45309';
   }else{
-    el.innerHTML='本机<b>未绑定令牌</b>：密码登录需要令牌联网校验。请扫 CEO 的二维码，或点上面「有令牌？粘贴后直接进入」。<br>提示：把带令牌的链接用 Safari 打开后「添加到主屏幕」，以后点图标直接进，不易被清理。';
+    el.innerHTML='本机<b>未绑定令牌</b>：密码登录需要令牌联网校验。请扫二维码，或点「有令牌？粘贴后直接进入」粘贴恢复链接。<br>绑好后地址栏会带 <b>#t=</b>，这时再「添加到主屏幕」，图标本身就带令牌，掉登录几乎不会再发生。';
     el.style.color='#b45309';
   }
 }
@@ -2172,9 +2220,18 @@ async function changeMyPwd(){
 /* 手机端登录稳定性：iOS 会在 7 天不访问后清掉网页本地存储，令牌随之消失。
    把带令牌的链接「添加到主屏幕」后以独立 App 方式运行，可长期保住登录状态。 */
 function isStandalone(){return !!(window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches);}
+/* 把令牌（和可选的账号提示）钉在地址栏里：点主屏图标/书签打开也能自动认出是谁 */
+function pinUrlToken(uid){
+  const t=getToken();if(!t)return;
+  try{if(localStorage.getItem('av_keep_hash')==='0')return;}catch(e){}
+  try{
+    const h='#t='+encodeURIComponent(t)+(uid?('&u='+encodeURIComponent(uid)):'');
+    if((location.hash||'')!==h)history.replaceState(null,'',location.pathname+(location.search||'')+h);
+  }catch(e){}
+}
 function copyRestoreLink(){
   const t=getToken();if(!t){toast('本机没有令牌，无法生成恢复链接');return;}
-  const link=location.origin+location.pathname+'#t='+t;
+  const link=location.origin+location.pathname+'#t='+t+(typeof CU!=='undefined'&&CU?('&u='+encodeURIComponent(CU)):'');
   const done=()=>toast('恢复链接已复制，存到备忘录里，换机或掉登录时粘贴即可');
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done).catch(()=>{prompt('长按复制这个恢复链接：',link);});}
   else prompt('长按复制这个恢复链接：',link);
@@ -2188,7 +2245,7 @@ function maybeShowInstallHint(){
     const ov=document.createElement('div');
     ov.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99998;background:#111827;color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.35);font-size:13px;line-height:1.7';
     ov.innerHTML='<div style="font-weight:700;margin-bottom:4px">把工作台加到主屏幕，登录就不会再掉</div>'
-      +'<div style="color:#cbd5e1">iPhone：底部「分享」→「添加到主屏幕」；安卓：右上角菜单 →「添加到主屏幕」。<br>以后只点这个图标进来，别从微信链接点。</div>'
+      +'<div style="color:#cbd5e1">iPhone：底部「分享」→「添加到主屏幕」；安卓：右上角菜单 →「添加到主屏幕」。<br>加好后<b>从图标打开</b>：若提示未绑定令牌（图标和 Safari 存储是分开的），点「掉登录了？粘贴链接直接进」→「从剪贴板读取」一次即可，之后永久有效。</div>'
       +'<div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">'
       +'<button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid #374151;background:transparent;color:#cbd5e1">稍后</button>'
       +'<button type="button" style="padding:7px 12px;border-radius:8px;border:0;background:#fff;color:#111827;font-weight:600">复制恢复链接</button></div>';
@@ -2200,6 +2257,7 @@ function maybeShowInstallHint(){
 }
 async function enterApp(uid){
   CU=uid;$('loginPage').style.display='none';$('app').style.display='block';
+  pinUrlToken(uid);
   const rm=$('rememberMe');localStorage.setItem('av_remember',(rm&&rm.checked)?'1':'0');
   initApp();startAutoSync();resetIdle();updateSyncUI();
   if(tokenReady()){
@@ -3534,7 +3592,20 @@ function boot(){
   try{
     const m=(location.hash||'').match(/[#&]t=([^&]+)/)||(location.search||'').match(/[?&]t=([^&]+)/);
     if(m){const tk=decodeURIComponent(m[1]).trim();
-      if(tk.length>=20){setToken(tk);history.replaceState(null,'',location.pathname);tkImported=true;}}
+      if(tk.length>=20){
+        setToken(tk);tkImported=true;
+        const mu=(location.hash||'').match(/[#&]u=([^&]+)/)||(location.search||'').match(/[?&]u=([^&]+)/);
+        const hint=mu?decodeURIComponent(mu[1]).trim():'';
+        if(hint){try{localStorage.setItem('av_tok_hint',hint);}catch(e){}}
+        /* 关键（036）：不再把 #t= 从地址栏抹掉。URL 就是这台设备的身份证——
+           「添加到主屏幕」/存书签会把整条链接记住，即使 iOS 清空了网页本地存储，
+           点图标打开时也能凭链接里的令牌自动恢复，不会再报"用户名不存在/密码错误"。 */
+        try{
+          if(localStorage.getItem('av_keep_hash')!=='0'&&!(location.hash||'').includes('t=')){
+            pinUrlToken(hint||null);
+          }
+        }catch(e){}
+      }}
   }catch(e){}
   const saved=localStorage.getItem(SESSION_KEY);
   const remember=localStorage.getItem('av_remember');
@@ -3542,6 +3613,7 @@ function boot(){
   if(saved&&remember!=='0'&&getLocal().users[saved]){
     enterApp(saved);
   }else if(tkImported){
+    const e=$('lerr');if(e)e.textContent='已从链接读到令牌（尾号 '+tokenTail(getToken())+'），正在自动进入…';
     login();
   }else{
     if(!getLocal().users||!Object.keys(getLocal().users).length)toast('数据为空，请检查云端连接');
