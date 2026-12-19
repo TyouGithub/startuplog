@@ -325,6 +325,7 @@ function playVid(id,title,desc){
   document.getElementById('modal').classList.add('show');
   document.body.style.overflow='hidden';
   if(window.gtag)gtag('event','sample_play',{video_id:id,video_title:title||''});
+  if(window.avPost)avPost({event:'sample_play',video_id:id,video_title:title||''});
 }
 function closeVid(){document.getElementById('modal').classList.remove('show');document.getElementById('vidBox').innerHTML='';document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeVid();});
@@ -341,6 +342,35 @@ const GA_ID='G-36PLZMM0JV';
   window.gtag=function(){window.dataLayer.push(arguments);};
   window.gtag('js',new Date());
   window.gtag('config',GA_ID,{anonymize_ip:true});
+})();
+
+/* ═══ AIVISTA 自有统计（Cloudflare Workers 中转，供内部工作台读取）═══
+   ANALYTICS_URL 未回填（占位）时不加载、不发任何请求；不记录 IP 等个人信息。 */
+const ANALYTICS_URL='https://aivista-analytics.aivista.workers.dev';
+(function initAnalytics(){
+  if(!/^https:\/\/(script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec|[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev[^ ]*)\/?$/i.test(ANALYTICS_URL))return;
+  function visitorId(){
+    try{var v=localStorage.getItem('av_visitor');if(v)return v;
+      v='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+      localStorage.setItem('av_visitor',v);return v;}catch(e){return 'anon';}
+  }
+  function uaParts(){
+    var ua=navigator.userAgent||'';
+    var os=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Mac OS X|Macintosh/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'其他';
+    var br=/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':/Firefox\//.test(ua)?'Firefox':'其他';
+    return {os:os,browser:br};
+  }
+  window.avPost=function(payload){
+    try{
+      var p=uaParts();
+      var body=Object.assign({visitor:visitorId(),os:p.os,browser:p.browser,
+        source:document.referrer||'',lang:navigator.language||'',
+        tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')},payload||{});
+      fetch(ANALYTICS_URL,{method:'POST',mode:'cors',cache:'no-store',
+        headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).catch(function(){});
+    }catch(e){}
+  };
+  window.avPost({event:'page_view'});
 })();
 
 fetch('./showcase-data.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){DATA=d;setLang('ja');}).catch(function(){setLang('ja');});
