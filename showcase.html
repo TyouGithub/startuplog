@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#FBF9F5"/>
 <meta name="description" content="AIVISTA — 商品写真からSNS広告用ショート動画を制作。AI Video Production for Japanese brands."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="AIVISTA"/>
+<meta property="og:title" content="AIVISTA · 商品写真を、動く広告へ。"/>
+<meta property="og:description" content="商品写真と生成AIで、SNS広告用のショート動画（15秒・30秒）を制作します。自主制作サンプルを掲載。"/>
+<meta property="og:url" content="https://tyougithub.github.io/startuplog/showcase.html"/>
+<meta property="og:image" content="https://tyougithub.github.io/startuplog/icon512.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <title>AIVISTA · Showreel</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-025"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-025"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-025"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-026"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-026"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-026"/>
 <style>
 :root{
   --paper:#FBF9F5;--paper-2:#F4F1EA;--ink:#14161A;--ink-2:#54575E;--ink-3:#8B8E95;
@@ -173,7 +180,7 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
 <body>
 <header>
   <div class="wrap hd">
-    <a class="logo" href="./showcase.html"><img src="./icon192.png?v=20261218-025" alt="AIVISTA"/><span>AIVISTA<span class="sub">Showreel</span></span></a>
+    <a class="logo" href="./showcase.html"><img src="./icon192.png?v=20261218-026" alt="AIVISTA"/><span>AIVISTA<span class="sub">Showreel</span></span></a>
     <div class="hd-right">
       <div class="lang" role="group" aria-label="Language">
         <button data-l="zh" onclick="setLang('zh')">中</button>
@@ -218,7 +225,7 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <div class="logo"><img src="./icon192.png?v=20261218-025" alt="AIVISTA"/><span>AIVISTA<span class="sub">AI Video Production</span></span></div>
+        <div class="logo"><img src="./icon192.png?v=20261218-026" alt="AIVISTA"/><span>AIVISTA<span class="sub">AI Video Production</span></span></div>
         <p data-i18n="footDesc">AIの創造力とグローバルビジネスをつなぎます。日本のブランド様向けに、SNS広告用ショート動画を制作しています。</p>
       </div>
       <div class="foot-cta">
@@ -303,14 +310,14 @@ function render(){
   g.innerHTML='<div class="grid">'+samples.map(function(s){
       const way=s.tool||s.type||'';
       return '<div class="card" onclick="playVid(\''+esc(s.vimeoId)+'\',\''+esc(s.title).replace(/'/g,"\\'")+'\',\''+esc(fmtScene(s.scene||'')).replace(/'/g,"\\'")+'\')">'+
-        '<div class="thumb"><iframe src="https://player.vimeo.com/video/'+esc(s.vimeoId)+'?title=0&byline=0&portrait=0&background=1" loading="lazy" allow="autoplay;fullscreen" allowfullscreen></iframe>'+
+        '<div class="thumb"><iframe title="制作サンプル" src="https://player.vimeo.com/video/'+esc(s.vimeoId)+'?title=0&byline=0&portrait=0&background=1" loading="lazy" allow="autoplay;fullscreen" allowfullscreen></iframe>'+
         (way?'<span class="badge-type">'+esc(fmtTool(way))+'</span>':'')+'<div class="play"><div class="play-ico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>'+
         '<div class="card-body"><div class="card-title">'+esc(s.title)+'</div>'+(s.scene?'<div class="card-scene">'+esc(fmtScene(s.scene))+'</div>':'')+
         '<div class="card-tags"><span class="tag">'+esc(I18N[LANG].sampleTag)+'</span>'+(s.note?'<span class="tag">'+esc(s.note)+'</span>':'')+'</div></div></div>';
     }).join('')+'</div>'+(I18N[LANG].sampleNote?'<p class="g-note">'+esc(I18N[LANG].sampleNote)+'</p>':'');
 }
 function playVid(id,title,desc){
-  document.getElementById('vidBox').innerHTML='<iframe src="https://player.vimeo.com/video/'+id+'?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>';
+  document.getElementById('vidBox').innerHTML='<iframe title="制作サンプル" src="https://player.vimeo.com/video/'+id+'?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>';
   document.getElementById('vidTitle').textContent=title;
   document.getElementById('vidDesc').textContent=desc||'';
   document.getElementById('modal').classList.add('show');
