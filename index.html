@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-032"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-032"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-032"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-033"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-033"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-033"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261219-032"/>
+<link rel="manifest" href="./manifest.json?v=20261219-033"/>
 <script>
-var VER = '20261219-032';
+var VER = '20261219-033';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261219-032" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261219-033" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -783,6 +783,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       <button class="lbtn" type="submit">进入工作台</button>
       <div class="lcloud"><button type="button" class="llink" onclick="openTokenDialog()">有令牌？粘贴后直接进入</button> · <button type="button" class="llink" onclick="loginDiag()">登录不进去？点这里体检</button></div>
       <div class="lerr" id="lerr" role="alert" aria-live="polite"></div>
+      <div class="lhint" id="lstatus"></div>
       <div class="lhint">仅限 AIVISTA 授权成员使用 · 30 分钟无操作自动锁定</div>
     </form>
     <div class="lcard-foot"><div class="lcard-foot-l">Confidential</div><div class="lcard-foot-r">AIVISTA</div></div>
@@ -794,7 +795,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261219-032" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261219-033" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -2135,7 +2136,20 @@ async function loginDiag(){
   };
   bs[2].onclick=()=>ov.remove();
 }
-function logout(){showConfirm('退出登录','确定要退出当前账号吗？').then(ok=>{if(!ok)return;localStorage.removeItem(SESSION_KEY);if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}if(autoTimer){clearInterval(autoTimer);autoTimer=null;}if(pollTimer){clearInterval(pollTimer);pollTimer=null;}$('app').style.display='none';$('loginPage').style.display='flex';CU=null;$('userIn').value='';$('pwdIn').value='';});}
+/* 登录页顶部状态：一眼看出这台浏览器到底有没有令牌——没有令牌就不可能联网校验密码 */
+function updateLoginStatus(){
+  const el=$('lstatus');if(!el)return;
+  const t=getToken();
+  let n=0;try{n=Object.keys(getLocal().users||{}).length;}catch(e){}
+  if(t){
+    el.innerHTML='本机令牌：已绑定（尾号 <b>'+tokenTail(t)+'</b>）· 本机账号 '+n+' 个';
+    el.style.color='';
+  }else{
+    el.innerHTML='本机<b>未绑定令牌</b>：密码登录需要令牌联网校验。请扫 CEO 的二维码，或点上面「有令牌？粘贴后直接进入」。';
+    el.style.color='#b45309';
+  }
+}
+function logout(){showConfirm('退出登录','确定要退出当前账号吗？').then(ok=>{if(!ok)return;localStorage.removeItem(SESSION_KEY);if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}if(autoTimer){clearInterval(autoTimer);autoTimer=null;}if(pollTimer){clearInterval(pollTimer);pollTimer=null;}$('app').style.display='none';$('loginPage').style.display='flex';CU=null;$('userIn').value='';$('pwdIn').value='';updateLoginStatus();});}
 async function changeMyPwd(){
   const o=normInput($('oldPwd').value),n=normInput($('newPwd').value),n2=normInput($('newPwd2').value),s=getLocal(),u=s.users[CU];
   if(!await verifyPassword(u,o)){toast('当前密码错误');return;}
@@ -3494,6 +3508,7 @@ function boot(){
   }else{
     if(!getLocal().users||!Object.keys(getLocal().users).length)toast('数据为空，请检查云端连接');
   }
+  updateLoginStatus();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
 else setTimeout(boot,0);
