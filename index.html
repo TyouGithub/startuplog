@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-031"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-031"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-031"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-032"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-032"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-032"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261219-031"/>
+<link rel="manifest" href="./manifest.json?v=20261219-032"/>
 <script>
-var VER = '20261219-031';
+var VER = '20261219-032';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261219-031" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261219-032" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -781,7 +781,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       <input class="finp" id="pwdIn" type="password" placeholder="输入密码" autocomplete="current-password" aria-label="密码" required/>
       <label class="lremember"><input type="checkbox" id="rememberMe" checked/> 记住登录（公用电脑请取消）</label>
       <button class="lbtn" type="submit">进入工作台</button>
-      <div class="lcloud"><button type="button" class="llink" onclick="openTokenDialog()">有令牌？粘贴后直接进入</button></div>
+      <div class="lcloud"><button type="button" class="llink" onclick="openTokenDialog()">有令牌？粘贴后直接进入</button> · <button type="button" class="llink" onclick="loginDiag()">登录不进去？点这里体检</button></div>
       <div class="lerr" id="lerr" role="alert" aria-live="polite"></div>
       <div class="lhint">仅限 AIVISTA 授权成员使用 · 30 分钟无操作自动锁定</div>
     </form>
@@ -794,7 +794,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261219-031" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261219-032" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1274,6 +1274,12 @@ const ANALYTICS_URL='https://aivista-analytics.aivista.workers.dev';
    绝不写进网页源码或仓库，避免公开页面泄露团队数据写权限。 */
 function getToken(){try{return (localStorage.getItem(TOKEN_KEY)||'').trim();}catch(e){return '';}}
 function tokenReady(){return getToken().length>=20;}
+/* 手机输入法常见坑：全角数字/字母、首尾空格、零宽字符、换行——统一抹平后再校验 */
+function normInput(s){
+  let v=String(s==null?'':s);
+  try{v=v.normalize('NFKC');}catch(e){}
+  return v.replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/[\r\n\t]/g,' ').trim();
+}
 function setToken(t){const v=String(t||'').trim();try{if(v)localStorage.setItem(TOKEN_KEY,v);else localStorage.removeItem(TOKEN_KEY);}catch(e){}}
 function ghHdr(){return {'Authorization':'Bearer '+getToken(),'Accept':'application/vnd.github+json','Content-Type':'application/json'};}
 
@@ -1984,9 +1990,10 @@ let _loginPending=false;
 /* 登录：PBKDF2 校验 + 失败限流 + 自动升级旧明文密码 */
 async function login(){
   if(_loginPending)return;
-  const pw=$('pwdIn').value;
+  const pw=normInput($('pwdIn').value);
+  const name=normInput($('userIn').value);
   // 空密码 + 空姓名 + 本机已有登记过的令牌 → 直接用令牌认人进入
-  if(!pw&&!$('userIn').value.trim()&&tokenReady()){
+  if(!pw&&!name&&tokenReady()){
     _loginPending=true;
     try{
       const r=await ghFetch();
@@ -2005,17 +2012,24 @@ async function login(){
     finally{_loginPending=false;}
     $('lerr').textContent='请填姓名和密码，或先粘贴令牌';return;
   }
-  let uid=findUid($('userIn').value);
+  let uid=findUid(name);
   if(!uid){
     if(!tokenReady()){$('lerr').textContent=noUserMsg();return;}
     const b0=document.querySelector('.lbtn');if(b0){b0.disabled=true;b0.style.opacity='.7';}
+    let netTry='';
     try{
       const r=await ghFetch();
-      if(r&&r.value&&r.value.users){const key=findUidIn(r.value.users,$('userIn').value);
+      if(r==='timeout'||r==='error'||r==='noauth'){netTry='fail';}
+      else if(r&&r.value&&r.value.users){const key=findUidIn(r.value.users,name);
         if(key){mergeRemoteIntoLocal(r.value);uid=key;}}
-    }catch(e){console.warn('[AIVISTA] 新设备校验失败',e);}
+    }catch(e){netTry='fail';console.warn('[AIVISTA] 新设备校验失败',e);}
     finally{if(b0){b0.disabled=false;b0.style.opacity='1';}}
-    if(!uid){$('lerr').textContent=noUserMsg();return;}
+    if(!uid){
+      $('lerr').textContent=(netTry==='fail')
+        ?'读不到云端名单（网络或令牌问题）。请连网后重试，或点「有令牌？粘贴后直接进入」。'
+        :noUserMsg();
+      return;
+    }
   }
   const wait=lockSeconds(uid);
   if(wait){$('lerr').textContent='尝试次数过多，请 '+wait+' 秒后再试';return;}
@@ -2025,18 +2039,32 @@ async function login(){
   try{
     let store=getLocal(),user=store.users[uid];
     let ok=await verifyPassword(user,pw);
+    let netTry='';
     if(!ok&&tokenReady()){
       // 本地密码不对：再从云端校验（其他设备可能改过密码）
       const r=await ghFetch();
-      const remoteUser=(r&&r.value&&r.value.users)?r.value.users[uid]:null;
-      if(remoteUser&&await verifyPassword(remoteUser,pw)){
-        ok=true;mergeRemoteIntoLocal(r.value);store=getLocal();user=store.users[uid];
+      if(r==='timeout'||r==='error'||r==='noauth'){netTry='fail';}
+      else{
+        const remoteUser=(r&&r.value&&r.value.users)?r.value.users[uid]:null;
+        if(remoteUser&&await verifyPassword(remoteUser,pw)){
+          ok=true;mergeRemoteIntoLocal(r.value);store=getLocal();user=store.users[uid];
+        }else netTry='ok';
       }
     }
     if(!ok){
       noteFail(uid);
       const noPwd=!user||(!user.pwd&&!user.pwdHash);
-      $('lerr').textContent=(noPwd&&!tokenReady())?noUserMsg():'密码错误，请重试';
+      let msg;
+      if(noPwd){
+        msg=(netTry==='fail')
+          ?'这台手机没有该账号的密码记录，云端也读不到（网络问题）。请连网后重试，或点「有令牌？粘贴后直接进入」。'
+          :'这台手机没有该账号的密码记录。请点「有令牌？粘贴后直接进入」，或让 CEO 重新发一次二维码。';
+      }else if(netTry==='fail'){
+        msg='密码与本机记录不一致，云端此刻也读不到（网络问题）。请连网重试，或点「有令牌？粘贴后直接进入」。';
+      }else{
+        msg='密码错误，请重试';
+      }
+      $('lerr').textContent=msg;
       $('pwdIn').value='';return;
     }
     noteSuccess(uid);
@@ -2055,9 +2083,61 @@ async function login(){
     if(btn){btn.disabled=false;btn.style.opacity='1';}
   }
 }
+/* 登录体检：手机进不去时，一眼看出是网络、令牌、还是账号/密码的问题；可一键复制发我 */
+async function loginDiag(){
+  const L=[];
+  L.push('AIVISTA 登录诊断');
+  L.push('版本: '+(typeof VER!=='undefined'?VER:'?'));
+  L.push('时间: '+new Date().toLocaleString());
+  L.push('UA: '+navigator.userAgent);
+  L.push('安全上下文(https): '+(window.isSecureContext?'是':'否'));
+  L.push('WebCrypto: '+((window.crypto&&crypto.subtle&&crypto.subtle.importKey)?'可用':'不可用（走 JS 兜底）'));
+  const t=getToken();
+  L.push('本机令牌: '+(t?('有，尾号 '+tokenTail(t)):'无'));
+  let us={};try{us=getLocal().users||{};}catch(e){}
+  const ks=Object.keys(us);
+  L.push('本机账号: '+(ks.length?ks.map(k=>k+'('+(us[k].pwdHash?'有哈希':(us[k].pwd?'有明文':'无密码'))+')').join(', '):'空'));
+  let ms=0,txt='';
+  if(t){
+    const t0=Date.now();
+    try{const r=await ghFetch();ms=Date.now()-t0;
+      if(r==='timeout'||r==='error'||r==='noauth')txt='失败('+r+')';
+      else txt='成功，云端账号 '+(r&&r.value&&r.value.users?Object.keys(r.value.users).join('/'):'无数据');
+    }catch(e){ms=Date.now()-t0;txt='异常 '+e.message;}
+  }else txt='无令牌，未测试';
+  L.push('云端连通: '+txt+' · 耗时 '+ms+'ms');
+  L.push('上次提示: '+(($('lerr')&&$('lerr').textContent)||'—'));
+  const text=L.join('\n');
+  const ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;background:rgba(15,17,21,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.innerHTML='<div style="background:#fff;border-radius:12px;max-width:520px;width:100%;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.25)">'
+   +'<div style="font-weight:700;margin-bottom:2px">登录诊断</div>'
+   +'<div style="font-size:12px;color:#888;margin-bottom:8px">把里面的文字复制发我，就能定位问题</div>'
+   +'<textarea readonly style="width:100%;height:230px;font:12px/1.6 ui-monospace,Menlo,monospace;border:1px solid #e5e7eb;border-radius:8px;padding:8px;resize:none"></textarea>'
+   +'<div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">'
+   +'<button type="button" style="padding:8px 12px;border-radius:8px;border:1px solid #e5e7eb;background:#fff">强制更新</button>'
+   +'<button type="button" style="padding:8px 12px;border-radius:8px;border:0;background:#111;color:#fff">复制</button>'
+   +'<button type="button" style="padding:8px 12px;border-radius:8px;border:1px solid #e5e7eb;background:#fff">关闭</button></div></div>';
+  document.body.appendChild(ov);
+  const ta=ov.querySelector('textarea');ta.value=text;
+  const bs=ov.querySelectorAll('button');
+  bs[0].onclick=async()=>{
+    try{
+      if('caches' in window){const ks2=await caches.keys();await Promise.all(ks2.map(k=>caches.delete(k)));}
+      if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}
+    }catch(e){}
+    location.replace(location.pathname+'?v='+Date.now());
+  };
+  bs[1].onclick=()=>{
+    const done=()=>{toast('诊断信息已复制');};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>{ta.select();document.execCommand('copy');done();});}
+    else{ta.select();document.execCommand('copy');done();}
+  };
+  bs[2].onclick=()=>ov.remove();
+}
 function logout(){showConfirm('退出登录','确定要退出当前账号吗？').then(ok=>{if(!ok)return;localStorage.removeItem(SESSION_KEY);if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}if(autoTimer){clearInterval(autoTimer);autoTimer=null;}if(pollTimer){clearInterval(pollTimer);pollTimer=null;}$('app').style.display='none';$('loginPage').style.display='flex';CU=null;$('userIn').value='';$('pwdIn').value='';});}
 async function changeMyPwd(){
-  const o=$('oldPwd').value,n=$('newPwd').value,n2=$('newPwd2').value,s=getLocal(),u=s.users[CU];
+  const o=normInput($('oldPwd').value),n=normInput($('newPwd').value),n2=normInput($('newPwd2').value),s=getLocal(),u=s.users[CU];
   if(!await verifyPassword(u,o)){toast('当前密码错误');return;}
   if(n.length<8){toast('新密码至少 8 位');return;}
   if(n!==n2){toast('两次输入不一致');return;}
