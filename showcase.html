@@ -267,14 +267,14 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function fmtType(t){return t==='AI生成'?(LANG==='ja'?'AI生成':LANG==='zh'?'AI生成':'AI Generated'):t==='真人剪辑'?(LANG==='ja'?'実写編集':LANG==='zh'?'真人剪辑':'Live-action'):(LANG==='ja'?'ハイブリッド':LANG==='zh'?'混合':'Hybrid');}
 /* 作品卡文案：中文字段按语种翻译（画幅 / 题材 / 制作方式），未收录的词保持原样，绝不机翻 */
 const W_EN={'竖屏':'Vertical','横屏':'Landscape','方形':'Square','竖版':'Portrait','横版':'Landscape',
- '品牌广告':'Brand ad','品牌広告':'Brand ad','汽车广告':'Automotive ad','車広告':'Automotive ad','食品包装展示':'Food packaging','食品':'Food',
+ '品牌广告':'Brand ad','产品广告':'Product ad','品牌広告':'Brand ad','汽车广告':'Automotive ad','車広告':'Automotive ad','食品包装展示':'Food packaging','食品':'Food',
  '商品展示':'Product showcase','商品訴求':'Product showcase','店铺宣传':'Store promotion','店舗訴求':'Store promotion',
  '季节促销':'Seasonal promo','季節販促':'Seasonal promo','新商品':'New product','新商品发布':'New launch',
  '化妆品':'Cosmetics','コスメ':'Cosmetics','服装':'Apparel','雑貨':'Lifestyle goods','家电':'Home appliance',
  'AI 视频':'AI video','AI视频':'AI video','AI動画':'AI video','AI动画':'AI animation','AI能力混剪':'AI showreel','包装动画':'Packaging animation','实拍+AI':'Live action + AI','実写+AI':'Live action + AI',
  '实拍':'Live action','真人剪辑':'Live-action edit','混剪':'Montage','三维':'3D','3D':'3D','动画':'Animation'};
 const W_JA={'竖屏':'縦型','横屏':'横型','方形':'スクエア','竖版':'縦型','横版':'横型',
- '品牌广告':'ブランド広告','汽车广告':'自動車広告','食品包装展示':'食品パッケージ','食品':'食品',
+ '品牌广告':'ブランド広告','产品广告':'商品広告','汽车广告':'自動車広告','食品包装展示':'食品パッケージ','食品':'食品',
  '商品展示':'商品訴求','店铺宣传':'店舗訴求','季节促销':'季節販促','新商品':'新商品','新商品发布':'新商品発売',
  '化妆品':'コスメ','服装':'アパレル','家电':'家電',
  'AI 视频':'AI動画','AI视频':'AI動画','AI动画':'AIアニメーション','AI能力混剪':'AIショーケース','包装动画':'パッケージアニメーション','实拍+AI':'実写 + AI','実拍':'実写','实拍':'実写','真人剪辑':'実写編集','混剪':'ミックス編集','三维':'3DCG','3D':'3DCG','动画':'アニメーション'};
