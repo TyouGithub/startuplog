@@ -4,11 +4,11 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#FBF9F5"/>
-<meta name="description" content="AIVISTA — 商品写真からSNS広告用ショート動画を制作。AI Video Production for brands worldwide."/>
+<meta name="description" content="AIVISTA — 商品写真からSNS広告用ショート動画を制作。AI Video Production for Japanese brands."/>
 <title>AIVISTA · Showreel</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-021"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-021"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-021"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-023"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-023"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-023"/>
 <style>
 :root{
   --paper:#FBF9F5;--paper-2:#F4F1EA;--ink:#14161A;--ink-2:#54575E;--ink-3:#8B8E95;
@@ -55,7 +55,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,249,245,.82);backdro
 .hero h1{font-family:var(--serif);font-size:clamp(33px,5.2vw,62px);font-weight:500;letter-spacing:.01em;line-height:1.34;max-width:16em;color:var(--ink)}
 .hero h1 .hl{color:var(--gold);position:relative;white-space:nowrap}
 .hero h1 .hl::after{content:'';position:absolute;left:0;right:0;bottom:-.06em;height:1px;background:linear-gradient(90deg,rgba(176,141,87,.45),rgba(176,141,87,0) 92%)}
-.hero-desc{font-size:14.5px;color:var(--ink-2);max-width:620px;margin-top:30px;line-height:2.05;letter-spacing:.01em;text-wrap:pretty}
+.hero-desc{font-size:14.5px;color:var(--ink-2);max-width:660px;margin-top:30px;line-height:2.05;letter-spacing:.01em;text-wrap:pretty}
 .hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .hero-meta>div{padding:26px 52px 26px 0;margin-right:52px;border-right:1px solid var(--line)}
 .hero-meta>div:last-child{border-right:none;margin-right:0;padding-right:0}
@@ -91,6 +91,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,249,245,.82);backdro
 .card-scene{font-size:12px;color:var(--ink-3);line-height:1.7;margin-bottom:12px;letter-spacing:.02em}
 .card-tags{display:flex;gap:8px;flex-wrap:wrap}
 .tag{font-size:9.5px;color:var(--ink-3);letter-spacing:.12em;border:1px solid var(--line);padding:4px 9px;border-radius:2px}
+.g-note{margin-top:34px;padding-top:22px;border-top:1px solid var(--line-2);font-size:11px;color:var(--ink-3);letter-spacing:.04em;line-height:1.9;text-wrap:pretty}
 
 /* ── empty ── */
 .empty{text-align:center;padding:96px 20px;color:var(--ink-3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -172,7 +173,7 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
 <body>
 <header>
   <div class="wrap hd">
-    <a class="logo" href="./showcase.html"><img src="./icon192.png?v=20261218-021" alt="AIVISTA"/><span>AIVISTA<span class="sub">Showreel</span></span></a>
+    <a class="logo" href="./showcase.html"><img src="./icon192.png?v=20261218-023" alt="AIVISTA"/><span>AIVISTA<span class="sub">Showreel</span></span></a>
     <div class="hd-right">
       <div class="lang" role="group" aria-label="Language">
         <button data-l="zh" onclick="setLang('zh')">中</button>
@@ -217,8 +218,8 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <div class="logo"><img src="./icon192.png?v=20261218-021" alt="AIVISTA"/><span>AIVISTA<span class="sub">AI Video Production</span></span></div>
-        <p data-i18n="footDesc">AIの創造力とグローバルビジネスをつなぎます。世界中のブランド様向けに、SNS広告用ショート動画を制作しています。</p>
+        <div class="logo"><img src="./icon192.png?v=20261218-023" alt="AIVISTA"/><span>AIVISTA<span class="sub">AI Video Production</span></span></div>
+        <p data-i18n="footDesc">AIの創造力とグローバルビジネスをつなぎます。日本のブランド様向けに、SNS広告用ショート動画を制作しています。</p>
       </div>
       <div class="foot-cta">
         <h3 data-i18n="ctaTitle">ご相談はお気軽に</h3>
@@ -240,9 +241,9 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
 
 <script>
 const I18N={
-  ja:{eyebrow:'AI Video Production',heroTitle:'商品写真を<span class="pn-j">、</span><span class="hl">動く広告</span>へ。',heroDesc:'生成AIと商品写真を組み合わせ、SNS広告用のショート動画を月4本から制作します。以下は制作実績の一部です。',statWorks:'本の制作実績',statScenes:'種類の訴求',statLen:'標準尺',stripA:'対応尺 15s / 30s',stripB:'月4本から',stripC:'日本語ネイティブ校正',worksTitle:'制作実績',footDesc:'AIの創造力とグローバルビジネスをつなぎます。世界中のブランド様向けに、SNS広告用ショート動画を制作しています。',ctaTitle:'ご相談はお気軽に',ctaDesc:'サンプル制作・お見積りは無料です。まずはご相談ください。',ctaBtn:'お問い合わせ',updated:'最終更新',np:'未公開',noData:'作品集がまだ公開されていません',noDataDesc:'作品集が公開されると、ここに制作実績が表示されます。'},
-  zh:{eyebrow:'AI Video Production',heroTitle:'让商品图<span class="cjk-pn">，</span>变成<span class="hl">会动的广告</span>。',heroDesc:'用生成式 AI 结合商品图，制作社媒广告短视频，每月 4 条起。以下是部分制作案例。',statWorks:'条制作案例',statScenes:'种诉求方向',statLen:'标准时长',stripA:'时长 15s / 30s',stripB:'每月 4 条起',stripC:'中文母语校对',worksTitle:'制作案例',footDesc:'连接 AI 创造力与全球商业。为世界各地的品牌制作社媒广告短视频。',ctaTitle:'欢迎随时咨询',ctaDesc:'可先免费试做样片并提供报价，欢迎联系。',ctaBtn:'联系我们',updated:'最后更新',np:'尚未发布',noData:'作品集尚未发布',noDataDesc:'作品集发布后，这里会显示制作案例。'},
-  en:{eyebrow:'AI Video Production',heroTitle:'Turning product photos into <span class="hl">moving ads</span>.',heroDesc:'We combine generative AI with product photos to produce short-form social ads, from 4 videos per month. Here is a selection of our work.',statWorks:'videos produced',statScenes:'creative angles',statLen:'standard length',stripA:'15s / 30s formats',stripB:'From 4 videos / month',stripC:'Native English review',worksTitle:'Selected Work',footDesc:'Connecting AI creativity with global business. We produce social ad videos for brands worldwide.',ctaTitle:'Let’s talk',ctaDesc:'Sample production and quotes are free — get in touch.',ctaBtn:'Contact',updated:'Last updated',np:'Not published',noData:'Showreel not published yet',noDataDesc:'Our work will appear here once the showreel is published.'}
+  ja:{eyebrow:'AI Video Production',heroTitle:'商品写真を<span class="pn-j">、</span><span class="hl">動く広告</span>へ。',heroDesc:'商品写真と生成AIを組み合わせ、SNS広告用のショート動画（15秒・30秒）を制作しています。以下は、当方が自主制作したサンプルです。',statWorks:'本の自主制作サンプル',statScenes:'種類の訴求軸',statLen:'標準尺',stripA:'対応尺 15s / 30s',stripB:'月4本から',stripC:'日本語ネイティブ校正',worksTitle:'制作サンプル',footDesc:'商品写真と生成AIで、SNS広告用のショート動画を制作しています。人物の生成は行わず、商品の実写素材を差し替えることもありません。',ctaTitle:'ご相談はお気軽に',ctaDesc:'お見積りは無料です。まずはお気軽にご相談ください。',ctaBtn:'お問い合わせ',sampleTag:'自主制作',sampleNote:'※ 掲載している映像は、すべて自主制作のサンプルです。クライアント案件の公開は、許諾をいただいた範囲に限ります。',updated:'最終更新',np:'未公開',noData:'サンプルはまだ公開されていません',noDataDesc:'サンプルが公開されると、ここに表示されます。'},
+  zh:{eyebrow:'AI Video Production',heroTitle:'让商品图<span class="cjk-pn">，</span>变成<span class="hl">会动的广告</span>。',heroDesc:'用商品图配合生成式 AI，制作社媒广告短视频（15 秒 / 30 秒）。以下为本人自主制作的样片。',statWorks:'支自主制作样片',statScenes:'种诉求方向',statLen:'标准时长',stripA:'时长 15s / 30s',stripB:'每月 4 条起',stripC:'中文母语校对',worksTitle:'制作样片',footDesc:'以商品实拍与生成式 AI 制作社媒广告短视频。不生成人物，也不替换客户的商品实拍素材。',ctaTitle:'欢迎随时咨询',ctaDesc:'报价免费，欢迎先聊需求。',ctaBtn:'联系我们',sampleTag:'自主制作',sampleNote:'※ 页面影像均为自主制作样片；客户项目仅在获得许可的范围内公开。',updated:'最后更新',np:'尚未发布',noData:'样片尚未发布',noDataDesc:'样片发布后，会显示在这里。'},
+  en:{eyebrow:'AI Video Production',heroTitle:'Turning product photos into <span class="hl">moving ads</span>.',heroDesc:'Short-form social ads built from product photography and generative AI (15s / 30s). The videos below are self-initiated samples.',statWorks:'self-made samples',statScenes:'creative angles',statLen:'standard length',stripA:'15s / 30s formats',stripB:'From 4 videos / month',stripC:'Native English review',worksTitle:'Samples',footDesc:'Short-form social ads built from product photography and generative AI. No AI-generated people, and product footage is never replaced.',ctaTitle:'Let’s talk',ctaDesc:'Quotes are free — tell me what you need.',ctaBtn:'Contact',sampleTag:'Self-initiated',sampleNote:'※ All videos shown are self-initiated samples. Client work is published only where permission is given.',updated:'Last updated',np:'Not published',noData:'No samples published yet',noDataDesc:'Samples will appear here once published.'}
 };
 let LANG='ja',DATA=null;
 function setLang(l){
@@ -272,6 +273,8 @@ const W_JA={'竖屏':'縦型','横屏':'横型','方形':'スクエア','竖版'
  'AI 视频':'AI動画','AI视频':'AI動画','实拍+AI':'実写 + AI','実拍':'実写','实拍':'実写','真人剪辑':'実写編集','混剪':'ミックス編集','三维':'3DCG','3D':'3DCG','动画':'アニメーション'};
 function trWord(w){
   var key=String(w||'').replace(/\s+/g,'').replace(/／/g,'/');
+  var sec=key.match(/^(\d+)秒$/);
+  if(sec&&LANG!=='zh')return LANG==='en'?sec[1]+'s':sec[1]+'秒';
   if(LANG==='zh')return String(w||'').trim();
   var dict=LANG==='ja'?W_JA:W_EN;
   if(dict[key])return dict[key];
@@ -296,18 +299,15 @@ function render(){
     g.innerHTML='<div class="empty"><div class="e-ico"></div><h3>'+I18N[LANG].noData+'</h3><p>'+I18N[LANG].noDataDesc+'</p><a class="empty-cta" href="mailto:aivista.business@gmail.com">'+I18N[LANG].ctaTitle+' →</a></div>';
     return;
   }
-  // 按类型分组
-  const groups={};samples.forEach(function(s){(groups[s.type||'other']=groups[s.type||'other']||[]).push(s);});
-  g.innerHTML=Object.keys(groups).map(function(k,i){
-    const items=groups[k];
-    return '<div style="margin-bottom:64px"><div class="sec-head"><h2>'+esc(fmtType(k))+'</h2><div class="line"></div><div class="cnt">'+items.length+'</div></div><div class="grid">'+items.map(function(s){
+  // 单列网格：卡片上的「制作方式」徽标即说明，不再按类型分组重复一遍
+  g.innerHTML='<div class="grid">'+samples.map(function(s){
+      const way=s.tool||s.type||'';
       return '<div class="card" onclick="playVid(\''+esc(s.vimeoId)+'\',\''+esc(s.title).replace(/'/g,"\\'")+'\',\''+esc(fmtScene(s.scene||'')).replace(/'/g,"\\'")+'\')">'+
         '<div class="thumb"><iframe src="https://player.vimeo.com/video/'+esc(s.vimeoId)+'?title=0&byline=0&portrait=0&background=1" loading="lazy" allow="autoplay;fullscreen" allowfullscreen></iframe>'+
-        '<span class="badge-type">'+esc(fmtType(s.type))+'</span><div class="play"><div class="play-ico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>'+
+        (way?'<span class="badge-type">'+esc(fmtTool(way))+'</span>':'')+'<div class="play"><div class="play-ico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>'+
         '<div class="card-body"><div class="card-title">'+esc(s.title)+'</div>'+(s.scene?'<div class="card-scene">'+esc(fmtScene(s.scene))+'</div>':'')+
-        '<div class="card-tags">'+(s.tool?'<span class="tag">'+esc(fmtTool(s.tool))+'</span>':'')+(s.note?'<span class="tag">'+esc(s.note)+'</span>':'')+'</div></div></div>';
-    }).join('')+'</div></div>';
-  }).join('');
+        '<div class="card-tags"><span class="tag">'+esc(I18N[LANG].sampleTag)+'</span>'+(s.note?'<span class="tag">'+esc(s.note)+'</span>':'')+'</div></div></div>';
+    }).join('')+'</div>'+(I18N[LANG].sampleNote?'<p class="g-note">'+esc(I18N[LANG].sampleNote)+'</p>':'');
 }
 function playVid(id,title,desc){
   document.getElementById('vidBox').innerHTML='<iframe src="https://player.vimeo.com/video/'+id+'?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>';
