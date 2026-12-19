@@ -1,7 +1,7 @@
 {
   "brand": "AIVISTA",
   "tagline": "AI Video Production & Creative Solutions",
-  "updated": "2026-12-19 12:56",
+  "updated": "2026-12-19 15:35",
   "samples": [
     {
       "title": "Sample 01",
@@ -25,6 +25,14 @@
       "type": "AI生成",
       "tool": "AI动画",
       "vimeoId": "1256535995",
+      "note": ""
+    },
+    {
+      "title": "Sample 04",
+      "scene": "横屏 16:9 · 47秒 · 产品广告",
+      "type": "AI生成",
+      "tool": "AI 视频",
+      "vimeoId": "1256667856",
       "note": ""
     }
   ]
