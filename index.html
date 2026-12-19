@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-034"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-034"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-034"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-035"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-035"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-035"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261219-034"/>
+<link rel="manifest" href="./manifest.json?v=20261219-035"/>
 <script>
-var VER = '20261219-034';
+var VER = '20261219-035';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261219-034" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261219-035" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -795,7 +795,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261219-034" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261219-035" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1318,9 +1318,9 @@ function openTokenDialog(){
    '5. 回到「个人资料 → 令牌管理」登记归属，之后可随时作废。</div>'+
    '<div class="row-actions" style="gap:8px">'+
    '<button class="btn btn-p" style="width:auto;margin:0;padding:10px 18px" onclick="saveTokenFromUI()">保存并同步</button>'+
-   (has?'<button class="mini-btn d" onclick="clearTokenUI()">断开云端</button>':'')+
+   (has?'<button class="mini-btn" onclick="copyRestoreLink()">复制恢复链接</button><button class="mini-btn d" onclick="clearTokenUI()">断开云端</button>':'')+
    '</div>'+
-   '<div style="font-size:11px;color:var(--hint);margin-top:12px">当前状态：'+(has?'已连接 · 令牌 ••••'+tokenTail(getToken()):'未连接，数据只保存在本机')+'</div>');
+   '<div style="font-size:11px;color:var(--hint);margin-top:12px">当前状态：'+(has?'已连接 · 令牌 ••••'+tokenTail(getToken()):'未连接，数据只保存在本机')+' · 运行方式：'+(isStandalone()?'主屏 App（登录状态可长期保留）':'浏览器标签（iOS 7 天不访问会清掉登录）')+'</div>');
 }
 async function saveTokenFromUI(){
   const v=($('tk-in')&&$('tk-in').value||'').trim();
@@ -2102,6 +2102,7 @@ async function loginDiag(){
   L.push('WebCrypto: '+((window.crypto&&crypto.subtle&&crypto.subtle.importKey)?'可用':'不可用（走 JS 兜底）'));
   const t=getToken();
   L.push('本机令牌: '+(t?('有，尾号 '+tokenTail(t)):'无'));
+  L.push('运行方式: '+(isStandalone()?'主屏 App':'浏览器标签（iOS 7 天不访问会清理存储）'));
   let us={};try{us=getLocal().users||{};}catch(e){}
   const ks=Object.keys(us);
   L.push('本机账号: '+(ks.length?ks.map(k=>k+'('+(us[k].pwdHash?'有哈希':(us[k].pwd?'有明文':'无密码'))+')').join(', '):'空'));
@@ -2168,6 +2169,35 @@ async function changeMyPwd(){
   $('oldPwd').value=$('newPwd').value=$('newPwd2').value='';
   toast('密码已更新');
 }
+/* 手机端登录稳定性：iOS 会在 7 天不访问后清掉网页本地存储，令牌随之消失。
+   把带令牌的链接「添加到主屏幕」后以独立 App 方式运行，可长期保住登录状态。 */
+function isStandalone(){return !!(window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches);}
+function copyRestoreLink(){
+  const t=getToken();if(!t){toast('本机没有令牌，无法生成恢复链接');return;}
+  const link=location.origin+location.pathname+'#t='+t;
+  const done=()=>toast('恢复链接已复制，存到备忘录里，换机或掉登录时粘贴即可');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done).catch(()=>{prompt('长按复制这个恢复链接：',link);});}
+  else prompt('长按复制这个恢复链接：',link);
+}
+function maybeShowInstallHint(){
+  try{
+    if(isStandalone())return;                       // 已经是主屏 App
+    if(localStorage.getItem('av_hint_install')==='1')return;
+    if(!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent))return;
+    if(!tokenReady())return;
+    const ov=document.createElement('div');
+    ov.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99998;background:#111827;color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.35);font-size:13px;line-height:1.7';
+    ov.innerHTML='<div style="font-weight:700;margin-bottom:4px">把工作台加到主屏幕，登录就不会再掉</div>'
+      +'<div style="color:#cbd5e1">iPhone：底部「分享」→「添加到主屏幕」；安卓：右上角菜单 →「添加到主屏幕」。<br>以后只点这个图标进来，别从微信链接点。</div>'
+      +'<div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">'
+      +'<button type="button" style="padding:7px 12px;border-radius:8px;border:1px solid #374151;background:transparent;color:#cbd5e1">稍后</button>'
+      +'<button type="button" style="padding:7px 12px;border-radius:8px;border:0;background:#fff;color:#111827;font-weight:600">复制恢复链接</button></div>';
+    document.body.appendChild(ov);
+    const bs=ov.querySelectorAll('button');
+    bs[0].onclick=()=>{localStorage.setItem('av_hint_install','1');ov.remove();};
+    bs[1].onclick=()=>copyRestoreLink();
+  }catch(e){}
+}
 async function enterApp(uid){
   CU=uid;$('loginPage').style.display='none';$('app').style.display='block';
   const rm=$('rememberMe');localStorage.setItem('av_remember',(rm&&rm.checked)?'1':'0');
@@ -2179,6 +2209,7 @@ async function enterApp(uid){
   }else{
     setTimeout(()=>{if(CU)toast('提示：点击右上角同步图标，连接团队云端数据');},900);
   }
+  setTimeout(maybeShowInstallHint,1500);
 }
 
 function addActivity(text,target){const s=target||getLocal();s.activities=s.activities||[];s.activities.unshift({time:nowStr(),text,by:CU});if(s.activities.length>60)s.activities.length=60;if(!target)setLocal(s);return s;}
