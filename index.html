@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-033"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-033"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-033"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261219-034"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261219-034"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261219-034"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261219-033"/>
+<link rel="manifest" href="./manifest.json?v=20261219-034"/>
 <script>
-var VER = '20261219-033';
+var VER = '20261219-034';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261219-033" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261219-034" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -795,7 +795,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261219-033" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261219-034" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -1982,10 +1982,14 @@ function findUidIn(users,input){
 }
 function findUid(input){return findUidIn(getLocal().users,input);}
 function deviceBound(){try{return Object.keys((getLocal().users)||{}).length>0;}catch(e){return false;}}
+function localNameList(){
+  try{const us=getLocal().users||{};return Object.keys(us).map(k=>(us[k].nick||us[k].name||k)).slice(0,6).join('、');}catch(e){return '';}
+}
 function noUserMsg(){
-  return deviceBound()
-    ?'用户名不存在，请检查输入（可用中/英姓名或昵称）'
-    :'这台设备还没绑定令牌：扫 CEO 给的二维码，或点下方「有令牌？粘贴后直接进入」';
+  const names=localNameList();
+  if(!tokenReady())
+    return '这台手机没有绑定令牌，密码无法联网校验。请扫 CEO 给的二维码，或点上面「有令牌？粘贴后直接进入」'+(names?('（本机已有：'+names+'）'):'');
+  return '用户名不存在，请检查输入（可用中/英姓名或昵称）';
 }
 let _loginPending=false;
 /* 登录：PBKDF2 校验 + 失败限流 + 自动升级旧明文密码 */
@@ -2026,9 +2030,12 @@ async function login(){
     }catch(e){netTry='fail';console.warn('[AIVISTA] 新设备校验失败',e);}
     finally{if(b0){b0.disabled=false;b0.style.opacity='1';}}
     if(!uid){
-      $('lerr').textContent=(netTry==='fail')
-        ?'读不到云端名单（网络或令牌问题）。请连网后重试，或点「有令牌？粘贴后直接进入」。'
-        :noUserMsg();
+      if(netTry==='fail'){
+        $('lerr').textContent='读不到云端名单（网络或令牌问题）。请连网后重试，或点「有令牌？粘贴后直接进入」。';
+        return;
+      }
+      let rn='';try{const us=getLocal().users||{};rn=Object.keys(us).map(k=>(us[k].nick||us[k].name||k)).slice(0,8).join('、');}catch(e){}
+      $('lerr').textContent='用户名不存在。'+(rn?('云端可选：'+rn):'')+'（中/英姓名、昵称都认）';
       return;
     }
   }
@@ -2145,7 +2152,7 @@ function updateLoginStatus(){
     el.innerHTML='本机令牌：已绑定（尾号 <b>'+tokenTail(t)+'</b>）· 本机账号 '+n+' 个';
     el.style.color='';
   }else{
-    el.innerHTML='本机<b>未绑定令牌</b>：密码登录需要令牌联网校验。请扫 CEO 的二维码，或点上面「有令牌？粘贴后直接进入」。';
+    el.innerHTML='本机<b>未绑定令牌</b>：密码登录需要令牌联网校验。请扫 CEO 的二维码，或点上面「有令牌？粘贴后直接进入」。<br>提示：把带令牌的链接用 Safari 打开后「添加到主屏幕」，以后点图标直接进，不易被清理。';
     el.style.color='#b45309';
   }
 }
