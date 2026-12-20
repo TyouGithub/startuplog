@@ -15,9 +15,9 @@
 <meta name="application-name" content="AIVISTA"/>
 <link rel="preconnect" href="https://aivista-analytics.aivista.workers.dev" crossorigin/>
 <link rel="dns-prefetch" href="//aivista-analytics.aivista.workers.dev"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-049"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-049"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-049"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-050"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-050"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-050"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -27,9 +27,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-049"/>
+<link rel="manifest" href="./manifest.json?v=20261220-050"/>
 <script>
-var VER = '20261220-049';
+var VER = '20261220-050';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -773,7 +773,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-049" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-050" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -798,7 +798,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-049" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-050" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -878,7 +878,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
         <div id="anlyNote" style="font-size:11.5px;color:var(--text-3);margin:0 2px 14px;line-height:1.6"></div>
         <div id="analyticsBody">
           <div style="margin-bottom:14px"><div class="anly-sub">近 7 天 · 日本客户进入次数</div><div id="anlyTrend"></div></div>
-          <div><div class="anly-sub">日本客户用什么设备</div><div id="anlyDev"></div></div>
+          <div id="anlyDevWrap"><div class="anly-sub">日本客户用什么设备</div><div id="anlyDev"></div></div>
         </div>
         <div id="analyticsEmpty" style="display:none"></div>
       </div>
@@ -2385,7 +2385,8 @@ function paintAnalytics(a,note){
   $('anlyTrend').innerHTML=last7.length?last7.map(function(x){var v=Number(x.jp||0);return '<div class="anly-row"><span class="anly-lbl" style="width:44px">'+esc(String(x.date||'').slice(5))+'</span><div class="anly-track"><div class="anly-fill" style="width:'+(v?Math.max(4,v/mx*100):2)+'%;background:'+(v?'var(--blue)':'var(--gray-100)')+'"></div></div><span class="anly-num">'+v+'</span></div>';}).join(''):'<div class="empty">暂无数据</div>';
   const DEV={'iOS':'iPhone / iPad','Android':'Android 手机','Mac':'Mac 电脑','Windows':'Windows 电脑','Linux':'Linux 电脑','未知':'未知设备'};
   const rows=(a.jpByOs||[]).map(function(x){return {k:DEV[x.k]||x.k,n:x.n};});
-  $('anlyDev').innerHTML=rows.length?_anlyRows(rows,'var(--cyan)'):'<div class="empty">还没有日本客户访问</div>';
+  const dw=$('anlyDevWrap');if(dw)dw.style.display=rows.length?'':'none';
+  if(rows.length)$('anlyDev').innerHTML=_anlyRows(rows,'var(--cyan)');
   $('analyticsUpdated').textContent=anaTime(a)+(note?' · '+note:'');
 }
 function loadAnalytics(force){
