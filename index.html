@@ -2572,16 +2572,16 @@ function loadAnalytics(force){
       if(body&&empty){body.style.display='none';empty.style.display='block';
         empty.innerHTML='<div class="empty">统计服务暂时连不上（海外中转在国内不稳定），会在后台自动重试。</div>';}
     }
-    if(!_anlyRetryTimer)_anlyRetryTimer=setTimeout(function(){_anlyRetryTimer=null;loadAnalytics(true);},120000);
+    if(!_anlyRetryTimer)_anlyRetryTimer=setTimeout(function(){_anlyRetryTimer=null;loadAnalytics(true);},90000);
   };
   // 先要实时数（worker），要不到才退到同源快照
-  anlyFetch(ANALYTICS_URL+'?t='+now,15000).then(function(a){
+  anlyFetch(ANALYTICS_URL+'?t='+now,8000).then(function(a){
     if(!a||typeof a.jp!=='object')throw new Error('bad payload');
     ok(a,'');
   }).catch(function(){
     return anlyFetch(ANLY_SNAPSHOT,6000).then(function(a){
       if(!a||typeof a.jp!=='object')throw new Error('bad snapshot');
-      ok(a,'快照数据');
+      ok(a,'快照 · 10 分钟自动更新');
     });
   }).catch(fail);
 }
