@@ -15,9 +15,9 @@
 <meta name="application-name" content="AIVISTA"/>
 <link rel="preconnect" href="https://aivista-analytics.aivista.workers.dev" crossorigin/>
 <link rel="dns-prefetch" href="//aivista-analytics.aivista.workers.dev"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-050"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-050"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-050"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-051"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-051"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-051"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -27,9 +27,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-050"/>
+<link rel="manifest" href="./manifest.json?v=20261220-051"/>
 <script>
-var VER = '20261220-050';
+var VER = '20261220-051';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -773,7 +773,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-050" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-051" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -798,7 +798,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-050" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-051" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -2394,12 +2394,11 @@ function loadAnalytics(force){
   const now=Date.now();
   if(!force&&now-_anlyLastTry<45000)return;
   _anlyBusy=true;_anlyLastTry=now;
-  anlyFetch(ANLY_SNAPSHOT,6000).then(function(a){
-    if(typeof a.totalPv!=='number')throw new Error('bad snapshot');return a;
-  }).catch(function(){return anlyFetch(ANALYTICS_URL+'?t='+now,9000);}).then(function(a){
-    _anlyBusy=false;anlyCacheSet(a);paintAnalytics(a,'');
+  const ok=function(a,note){
+    _anlyBusy=false;anlyCacheSet(a);paintAnalytics(a,note||'');
     if(_anlyRetryTimer){clearTimeout(_anlyRetryTimer);_anlyRetryTimer=null;}
-  }).catch(function(){
+  };
+  const fail=function(){
     _anlyBusy=false;
     const c=anlyCacheGet();
     if(c){paintAnalytics(c.d,'数据为缓存，后台重试中');}
@@ -2409,7 +2408,17 @@ function loadAnalytics(force){
         empty.innerHTML='<div class="empty">统计服务暂时连不上（海外中转在国内不稳定），会在后台自动重试。</div>';}
     }
     if(!_anlyRetryTimer)_anlyRetryTimer=setTimeout(function(){_anlyRetryTimer=null;loadAnalytics(true);},120000);
-  });
+  };
+  // 先要实时数（worker），要不到才退到同源快照
+  anlyFetch(ANALYTICS_URL+'?t='+now,9000).then(function(a){
+    if(!a||typeof a.jp!=='object')throw new Error('bad payload');
+    ok(a,'');
+  }).catch(function(){
+    return anlyFetch(ANLY_SNAPSHOT,6000).then(function(a){
+      if(!a||typeof a.jp!=='object')throw new Error('bad snapshot');
+      ok(a,'快照数据');
+    });
+  }).catch(fail);
 }
 function renderAnalytics(){
   const body=$('analyticsBody'),empty=$('analyticsEmpty');if(!body||!empty)return;
