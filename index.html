@@ -15,9 +15,9 @@
 <meta name="application-name" content="AIVISTA"/>
 <link rel="preconnect" href="https://aivista-analytics.aivista.workers.dev" crossorigin/>
 <link rel="dns-prefetch" href="//aivista-analytics.aivista.workers.dev"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-048"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-048"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-048"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-049"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-049"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-049"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -27,9 +27,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-048"/>
+<link rel="manifest" href="./manifest.json?v=20261220-049"/>
 <script>
-var VER = '20261220-048';
+var VER = '20261220-049';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -231,6 +231,7 @@ a{color:inherit;text-decoration:none}
 .anly-kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
 .anly-kpi .v{font-size:22px;font-weight:750;margin:2px 0}
 .anly-kpi .l{font-size:11.5px;color:var(--text-3)}
+#analyticsKpi{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 
 /* data table */
 .dtable{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -772,7 +773,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-048" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-049" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -797,7 +798,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-048" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-049" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -873,17 +874,11 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
     <div class="panel" id="analyticsPanel" style="margin:0 0 18px">
       <div class="panel-hd"><div class="panel-title">网站访问统计</div><div class="panel-action" id="analyticsUpdated"></div></div>
       <div class="panel-body" style="padding:14px 18px">
-        <div class="stat-grid" id="analyticsKpi" style="margin-bottom:8px"></div>
+        <div class="stat-grid" id="analyticsKpi" style="margin-bottom:10px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div>
         <div id="anlyNote" style="font-size:11.5px;color:var(--text-3);margin:0 2px 14px;line-height:1.6"></div>
         <div id="analyticsBody">
-          <div class="dash-grid">
-            <div><div class="anly-sub">近 7 天浏览（日本客户）</div><div id="anlyTrend"></div></div>
-            <div><div class="anly-sub">热门样片</div><div id="anlyVideos"></div></div>
-          </div>
-          <div class="dash-grid" style="margin-top:14px">
-            <div><div class="anly-sub">日本访客设备 / 浏览器</div><div id="anlyDev"></div></div>
-            <div><div class="anly-sub">访客地区 / 来源（日本）</div><div id="anlySource"></div></div>
-          </div>
+          <div style="margin-bottom:14px"><div class="anly-sub">近 7 天 · 日本客户进入次数</div><div id="anlyTrend"></div></div>
+          <div><div class="anly-sub">日本客户用什么设备</div><div id="anlyDev"></div></div>
         </div>
         <div id="analyticsEmpty" style="display:none"></div>
       </div>
@@ -976,13 +971,13 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
     </div>
     <div id="leadSyncAt" style="font-size:11.5px;color:var(--text-3);margin:-6px 0 10px"></div>
     <div class="quick-stats" id="leadStats" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px"></div>
-    <div class="panel" style="margin-bottom:14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 0"><div style="font-size:13px;font-weight:700">线索跟进台</div><div id="leadFollowBoardSub" style="font-size:11px;color:var(--text-3)"></div></div>
-      <div style="padding:4px 18px 14px"><div id="leadFollowBoard"></div></div>
-    </div>
     <div id="leadSrc" style="margin-bottom:14px"></div>
     <div style="margin-bottom:14px"><input id="leadSearch" placeholder="搜索品牌/官网/品类..." oninput="renderLeads()" style="padding:8px 12px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;width:260px;outline:none;background:var(--card)"/></div>
     <div id="leadList"></div>
+    <div class="panel" style="margin-top:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 0"><div style="font-size:13px;font-weight:700">线索跟进台</div><div id="leadFollowBoardSub" style="font-size:11px;color:var(--text-3)"></div></div>
+      <div style="padding:4px 18px 14px"><div id="leadFollowBoard"></div></div>
+    </div>
   </div>
 
   <!-- VENDORS -->
@@ -2361,7 +2356,7 @@ function _anlyRows(arr,color){
 /* ═══ 网站访问统计：本机缓存秒开 → 同源快照（./analytics/stats.json）→ worker 兜底 ═══
    背景：worker 域（*.workers.dev）在国内常被阻断，直接请求要等 20 秒以上才超时。
    现在先画缓存，再后台刷新；快照由 GitHub Actions 每 15 分钟从 worker 抓一次写到本站同源，国内秒开。 */
-const ANLY_CACHE_KEY='av_anly_cache_v2';
+const ANLY_CACHE_KEY='av_anly_cache_v3';
 const ANLY_SNAPSHOT='./analytics/stats.json';
 let _anlyBusy=false,_anlyLastTry=0,_anlyRetryTimer=null,_anlyTimerOn=false;
 function anlyCacheGet(){try{const o=JSON.parse(localStorage.getItem(ANLY_CACHE_KEY)||'null');return (o&&o.d)?o:null;}catch(e){return null;}}
@@ -2376,28 +2371,21 @@ function anlyFetch(url,ms){
     .catch(function(e){clearTimeout(t);throw e;});
 }
 function anaTime(a){const up=a&&a.updated?new Date(a.updated):null;return up&&!isNaN(up.getTime())?'更新于 '+up.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):'';}
-const COUNTRY_LABEL={JP:'日本',CN:'中国',HK:'中国香港',MO:'中国澳门',TW:'中国台湾',US:'美国',SG:'新加坡',MY:'马来西亚',TH:'泰国',VN:'越南',KR:'韩国',GB:'英国',DE:'德国',FR:'法国',AU:'澳大利亚',CA:'加拿大',IN:'印度',ID:'印尼',PH:'菲律宾',BR:'巴西',RU:'俄罗斯',IT:'意大利',ES:'西班牙',NL:'荷兰',NZ:'新西兰',AE:'阿联酋',SA:'沙特'};
-function countryLabel(c){c=String(c||'').toUpperCase();if(!c||c==='未知')return '未知';return COUNTRY_LABEL[c]||c;}
 function paintAnalytics(a,note){
   if(!a)return;
   const body=$('analyticsBody'),empty=$('analyticsEmpty');if(!body||!empty)return;
   body.style.display='';empty.style.display='none';
-  // 口径：只看日本客户（中国访问单独计数、不计入主数字）
-  const jp=a.jp||{pv:a.totalPv||0,uv:a.uv||0,todayPv:a.todayPv||0,todayUv:a.todayUv||0};
-  const cn=a.cn||{pv:0,uv:0,todayPv:0,todayUv:0,uv2:0};
+  const jp=a.jp||{pv:0,uv:0,todayPv:0,todayUv:0};
+  const cn=a.cn||{pv:0,uv:0,todayPv:0,todayUv:0};
   const ot=a.other||{pv:0,uv:0,todayPv:0,todayUv:0};
-  const kpis=[['日本客户浏览',jp.pv||0,'PV','var(--blue)'],['日本访客',jp.uv||0,'UV','var(--violet)'],['今日日本浏览',jp.todayPv||0,'PV','var(--cyan)'],['今日日本访客',jp.todayUv||0,'UV','var(--gold)']];
-  $('analyticsKpi').innerHTML=kpis.map(function(k){return '<div class="anly-kpi"><div class="l">'+k[0]+'</div><div class="v" style="color:'+k[3]+'">'+k[1]+'</div><div class="l">'+k[2]+'</div></div>';}).join('');
-  $('anlyNote').innerHTML='口径：只统计日本客户的进入次数。中国访问 '+Number(cn.pv||0)+' 次'+(ot.pv?'、其他地区 '+ot.pv+' 次':'')+'，<b>不计入</b>上面的数字。';
-  const last7=a.last7||[];const jpSeries=last7.map(function(x){return Number(x.jp||0);});const maxPv=Math.max(1,...jpSeries);
-  $('anlyTrend').innerHTML=last7.length?last7.map(function(x){const v=Number(x.jp||0);return '<div class="anly-row"><span class="anly-lbl">'+esc(String(x.date||'').slice(5))+'</span><div class="anly-track"><div class="anly-fill" style="width:'+(v?Math.max(3,v/maxPv*100):2)+'%;background:'+(v?'var(--blue)':'var(--gray-100)')+'"></div></div><span class="anly-num">'+v+'</span></div>';}).join(''):'<div class="empty">暂无数据</div>';
-  const vids=a.byVideo||[];const maxV=Math.max(1,...vids.map(function(x){return x.n;}));
-  $('anlyVideos').innerHTML=vids.length?vids.slice(0,6).map(function(x){return '<div class="anly-row"><span class="anly-lbl" title="'+esc(x.title||x.id)+'">'+esc(x.title||x.id)+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.n/maxV*100)+'%;background:var(--violet)"></div></div><span class="anly-num">'+x.n+'</span></div>';}).join(''):'<div class="empty">还没有样片点击记录</div>';
-  const devOs=a.jpByOs||a.byOs||[],devBr=a.jpByBrowser||a.byBrowser||[];
-  $('anlyDev').innerHTML=(devOs.length||devBr.length)?_anlyRows(devOs,'var(--cyan)')+_anlyRows(devBr,'var(--blue)'):'<div class="empty">暂无日本访客记录</div>';
-  const countries=(a.byCountry||[]).map(function(x){return {k:countryLabel(x.k),n:x.n};});
-  const src=(a.jpBySource||a.bySource||[]);
-  $('anlySource').innerHTML=_anlyRows(countries,'var(--gold)')+_anlyRows(src,'var(--sub)');
+  const card=function(lb,v,sub,color){return '<div class="anly-kpi" style="padding:11px 9px"><div class="l" style="font-size:11px">'+lb+'</div><div class="v" style="color:'+color+';font-size:20px;margin:3px 0">'+(Number(v)||0)+'</div><div class="l" style="font-size:10.5px">'+sub+'</div></div>';};
+  $('analyticsKpi').innerHTML=card('日本客户',jp.pv,'次进入','var(--blue)')+card('中国（不算）',cn.pv,'次进入','var(--text-3)')+card('其他国家',ot.pv,'次进入','var(--violet)');
+  $('anlyNote').innerHTML='数字是「进入次数」。今日：日本 '+(Number(jp.todayPv)||0)+' 次 · 中国 '+(Number(cn.todayPv)||0)+' 次 · 其他 '+(Number(ot.todayPv)||0)+' 次。';
+  const last7=a.last7||[];const vals=last7.map(function(x){return Number(x.jp||0);});const mx=Math.max(1,...vals);
+  $('anlyTrend').innerHTML=last7.length?last7.map(function(x){var v=Number(x.jp||0);return '<div class="anly-row"><span class="anly-lbl" style="width:44px">'+esc(String(x.date||'').slice(5))+'</span><div class="anly-track"><div class="anly-fill" style="width:'+(v?Math.max(4,v/mx*100):2)+'%;background:'+(v?'var(--blue)':'var(--gray-100)')+'"></div></div><span class="anly-num">'+v+'</span></div>';}).join(''):'<div class="empty">暂无数据</div>';
+  const DEV={'iOS':'iPhone / iPad','Android':'Android 手机','Mac':'Mac 电脑','Windows':'Windows 电脑','Linux':'Linux 电脑','未知':'未知设备'};
+  const rows=(a.jpByOs||[]).map(function(x){return {k:DEV[x.k]||x.k,n:x.n};});
+  $('anlyDev').innerHTML=rows.length?_anlyRows(rows,'var(--cyan)'):'<div class="empty">还没有日本客户访问</div>';
   $('analyticsUpdated').textContent=anaTime(a)+(note?' · '+note:'');
 }
 function loadAnalytics(force){
@@ -2568,7 +2556,9 @@ function followRows(scope){
     else if(d===null){pri=3;why='未排下一步';}
     rows.push({c:c,pri:pri,why:why,d:d,k:k,sla:sla,lt:lt});
   });
-  rows.sort((a,b)=>a.pri-b.pri||((a.d===null?99:a.d)-(b.d===null?99:b.d))||String(b.c.levelScore||0)-String(a.c.levelScore||0));
+  // 排序口径与线索表一致：最近动作倒序（最新的在最前、最早的在最后）；同一天再按优先级
+  const lastOf=r=>String((r.lt&&r.lt.date)||r.c.createdAt||'');
+  rows.sort((a,b)=>lastOf(b).localeCompare(lastOf(a))||a.pri-b.pri);
   return rows;
 }
 function renderFollowBoard(scope){
@@ -2583,7 +2573,7 @@ function renderFollowBoard(scope){
   page=clampPage(page,rows.length);
   if(isLead)leadFollowPage=page;else followPage=page;
   const sub=$(isLead?'leadFollowBoardSub':'followBoardSub');
-  if(sub)sub.textContent='共 '+rows.length+' 家'+(isLead?'线索':'成交客户')+'在跟 · 每页 '+PAGE_SIZE+' 条 · 按优先级排队';
+  if(sub)sub.textContent='共 '+rows.length+' 家'+(isLead?'线索':'成交客户')+' · 按最近动作倒序（最新在最前）· 每页 '+PAGE_SIZE+' 条';
   const chips=[['P0 逾期/超时',over+slaN,'var(--red)'],['今天到期',today,'var(--gold)'],['7 天内',week,'var(--blue)'],[isLead?'在跟线索':'成交客户',rows.length,'var(--text-2)']];
   let html='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px">'+chips.map(x=>'<div style="background:var(--gray-50);border:1px solid var(--border2);border-radius:8px;padding:8px 10px"><div style="font-size:18px;font-weight:700;color:'+x[2]+'">'+x[1]+'</div><div style="font-size:10.5px;color:var(--text-3)">'+x[0]+'</div></div>').join('')+'</div>';
   if(!rows.length){box.innerHTML=html+'<div class="empty" style="padding:22px">'+(isLead?'没有需要处理的线索 —— 全部按节奏排好了':'还没有成交客户 —— 线索在「获客线索」推进，签下第一笔订单后自动进这里')+'</div>';return;}
