@@ -15,9 +15,9 @@
 <meta name="application-name" content="AIVISTA"/>
 <link rel="preconnect" href="https://aivista-analytics.aivista.workers.dev" crossorigin/>
 <link rel="dns-prefetch" href="//aivista-analytics.aivista.workers.dev"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-053"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-053"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-053"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-054"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-054"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-054"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -27,9 +27,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-053"/>
+<link rel="manifest" href="./manifest.json?v=20261220-054"/>
 <script>
-var VER = '20261220-053';
+var VER = '20261220-054';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -231,7 +231,8 @@ a{color:inherit;text-decoration:none}
 .anly-kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
 .anly-kpi .v{font-size:22px;font-weight:750;margin:2px 0}
 .anly-kpi .l{font-size:11.5px;color:var(--text-3)}
-#analyticsKpi{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#analyticsKpi{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+@media(min-width:760px){#analyticsKpi{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 #analyticsKpi .anly-kpi{cursor:pointer;transition:border-color .15s,box-shadow .15s}
 #analyticsKpi .anly-kpi:hover,#analyticsKpi .anly-kpi:focus-visible{border-color:var(--blue);box-shadow:0 4px 14px rgba(17,24,39,.07);outline:none}
 .anly-hide{display:none}
@@ -778,7 +779,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-053" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-054" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -803,7 +804,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-053" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-054" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -880,7 +881,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
     <div class="panel" id="analyticsPanel" style="margin:0 0 18px">
       <div class="panel-hd"><div class="panel-title">网站访问统计</div><div class="panel-action" id="analyticsUpdated"></div></div>
       <div class="panel-body" style="padding:14px 18px">
-        <div class="stat-grid" id="analyticsKpi" style="margin-bottom:10px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div>
+        <div class="stat-grid" id="analyticsKpi" style="margin-bottom:10px;gap:8px"></div>
         <div id="anlyNote" style="font-size:11.5px;color:var(--text-3);margin:0 2px 14px;line-height:1.6"></div>
         <div id="analyticsBody">
           <div style="margin-bottom:14px"><div class="anly-sub">近 7 天 · 日本客户进入次数</div><div id="anlyTrend"></div></div>
@@ -2430,6 +2431,15 @@ function anlyDetail(kind){
     openSheet('日本客户 · 用什么设备',
       '<div class="anly-sub">共 '+(Number(jp.pv)||0)+' 次进入，今日 '+(Number(jp.todayPv)||0)+' 次。日本 IP + 日语浏览器 才算一次。</div>'+
       (rows.length?anlyRowsHTML(rows,'var(--blue)'):'<div class="empty">还没有日本客户进来。<br/>有日本 IP 且日语浏览器访问时，这里会立刻出数。</div>'));
+  }else if(kind==='gat'){
+    const gat=a.gat||{};
+    const cRows=(a.gatByCountry||[]).map(function(x){return {k:anlyCC(x.k),n:x.n};});
+    const dRows=(a.gatByOs||[]).map(function(x){return {k:ANLY_DEV[x.k]||x.k,n:x.n};});
+    openSheet('港澳台 · 明细',
+      '<div class="anly-sub">共 '+(Number(gat.pv)||0)+' 次进入，今日 '+(Number(gat.todayPv)||0)+' 次。港澳台可开发，算客户。</div>'+
+      (cRows.length?'<div class="anly-sub" style="margin-top:6px">按地区</div>'+anlyRowsHTML(cRows,'var(--cyan)'):'')+
+      (dRows.length?'<div class="anly-sub" style="margin-top:12px">用什么设备</div>'+anlyRowsHTML(dRows,'var(--blue)'):'')+
+      (cRows.length?'':'<div class="empty">还没有港澳台访问。<br/>香港 / 澳门 / 台湾 IP + 中文浏览器 即计入。</div>'));
   }else if(kind==='cn'){
     const rows=(a.cnByOs||[]).map(function(x){return {k:ANLY_DEV[x.k]||x.k,n:x.n};});
     openSheet('中国（不算）',
@@ -2448,11 +2458,12 @@ function paintAnalytics(a,note){
   const body=$('analyticsBody'),empty=$('analyticsEmpty');if(!body||!empty)return;
   body.style.display='';empty.style.display='none';
   const jp=a.jp||{pv:0,uv:0,todayPv:0,todayUv:0};
+  const gat=a.gat||{pv:0,uv:0,todayPv:0,todayUv:0};
   const cn=a.cn||{pv:0,uv:0,todayPv:0,todayUv:0};
   const ot=a.other||{pv:0,uv:0,todayPv:0,todayUv:0};
   const card=function(k,lb,v,sub,color){return '<div class="anly-kpi" role="button" tabindex="0" aria-label="'+lb+' 明细" onclick="anlyDetail(\''+k+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();anlyDetail(\''+k+'\')}" style="padding:11px 9px"><div class="l" style="font-size:11px">'+lb+'</div><div class="v" style="color:'+color+';font-size:20px;margin:3px 0">'+(Number(v)||0)+'</div><div class="l" style="font-size:10.5px">'+sub+' ›</div></div>';};
-  $('analyticsKpi').innerHTML=card('jp','日本客户',jp.pv,'次进入','var(--blue)')+card('cn','中国（不算）',cn.pv,'次进入','var(--text-3)')+card('other','其他国家',ot.pv,'次进入','var(--violet)');
-  $('anlyNote').innerHTML='数字是「进入次数」。今日：日本 '+(Number(jp.todayPv)||0)+' 次 · 中国 '+(Number(cn.todayPv)||0)+' 次 · 其他 '+(Number(ot.todayPv)||0)+' 次。';
+  $('analyticsKpi').innerHTML=card('jp','日本客户',jp.pv,'次进入','var(--blue)')+card('gat','港澳台',gat.pv,'次进入','var(--cyan)')+card('other','其他国家',ot.pv,'次进入','var(--violet)')+card('cn','中国大陆（不算）',cn.pv,'次进入','var(--text-3)');
+  $('anlyNote').innerHTML='数字是「进入次数」。今日：日本 '+(Number(jp.todayPv)||0)+' · 港澳台 '+(Number(gat.todayPv)||0)+' · 其他 '+(Number(ot.todayPv)||0)+' · 中国大陆 '+(Number(cn.todayPv)||0)+'。';
   const last7=a.last7||[];const vals=last7.map(function(x){return Number(x.jp||0);});const mx=Math.max(1,...vals);
   $('anlyTrend').innerHTML=last7.length?last7.map(function(x){var v=Number(x.jp||0);return '<div class="anly-row"><span class="anly-lbl" style="width:44px">'+esc(String(x.date||'').slice(5))+'</span><div class="anly-track"><div class="anly-fill" style="width:'+(v?Math.max(4,v/mx*100):2)+'%;background:'+(v?'var(--blue)':'var(--gray-100)')+'"></div></div><span class="anly-num">'+v+'</span></div>';}).join(''):'<div class="empty">暂无数据</div>';
   const dw=$('anlyDevWrap');if(dw)dw.style.display='none';
