@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-045"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-045"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-045"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-046"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-046"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-046"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-045"/>
+<link rel="manifest" href="./manifest.json?v=20261220-046"/>
 <script>
-var VER = '20261220-045';
+var VER = '20261220-046';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-045" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-046" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -795,7 +795,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-045" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-046" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -948,12 +948,12 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
 
   <!-- CLIENTS -->
   <div class="pg" id="pg-clients">
-    <div class="page-hdr"><div><div class="page-hdr-title">客户管理 · 成交客户</div><div class="page-hdr-sub">有订单才进客户管理 · 级别按「公司规模 + 订单量」自动评定 · 跟进台与客户表均每页 10 条</div></div>
+    <div class="page-hdr"><div><div class="page-hdr-title">客户管理 · 成交客户</div><div class="page-hdr-sub">只收有订单的客户 · 级别按「公司规模 + 订单量」自动评定 · 下方的跟进台与客户表都只含成交客户，各每页 10 条</div></div>
       <div class="btn-row"><button class="mini-btn" onclick="recalcAllLevels()">↻ 重算级别</button><button class="mini-btn" onclick="exportClientsExcel()">⤓ Excel</button><button class="mini-btn" onclick="printView()">⤓ PDF</button></div>
     </div>
     <div class="quick-stats" id="clientKpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px"></div>
     <div class="panel" style="margin-bottom:16px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 0"><div style="font-size:13px;font-weight:700">跟进台</div><div id="followBoardSub" style="font-size:11px;color:var(--text-3)"></div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 0"><div style="font-size:13px;font-weight:700">成交客户跟进台</div><div id="followBoardSub" style="font-size:11px;color:var(--text-3)"></div></div>
       <div style="padding:4px 18px 14px"><div id="followBoard"></div></div>
     </div>
     <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
@@ -972,6 +972,10 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       <div class="btn-row"><button class="mini-btn" onclick="exportLeadsExcel()">⤓ Excel</button><button class="mini-btn" onclick="printView()">⤓ PDF</button><button class="page-hdr-action" onclick="openLeadForm()">＋ 新增线索</button></div>
     </div>
     <div class="quick-stats" id="leadStats" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px"></div>
+    <div class="panel" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 0"><div style="font-size:13px;font-weight:700">线索跟进台</div><div id="leadFollowBoardSub" style="font-size:11px;color:var(--text-3)"></div></div>
+      <div style="padding:4px 18px 14px"><div id="leadFollowBoard"></div></div>
+    </div>
     <div id="leadSrc" style="margin-bottom:14px"></div>
     <div style="margin-bottom:14px"><input id="leadSearch" placeholder="搜索品牌/官网/品类..." oninput="renderLeads()" style="padding:8px 12px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;width:260px;outline:none;background:var(--card)"/></div>
     <div id="leadList"></div>
@@ -2409,7 +2413,7 @@ function autoLevel(c){if(!c)return c;const r=custScore(c);c.levelScore=r.total;i
 function recalcAllLevels(){const s=getLocal();let n=0;(s.clients||[]).forEach(c=>{if(hasOrder(c)){autoLevel(c);n++;}});setLocal(s);pushLater();renderClients();renderHome();toast('已按规模与订单重算 '+n+' 家客户级别');}
 /* ═══ 分页：客户管理 / 获客线索，每页 10 条 ═══ */
 const PAGE_SIZE=10;
-let clientPage=1,leadPage=1,followPage=1,_lastClientQ='',_lastLeadQ='';
+let clientPage=1,leadPage=1,followPage=1,leadFollowPage=1,_lastClientQ='',_lastLeadQ='';
 function clampPage(p,total){const pages=Math.max(1,Math.ceil((total||0)/PAGE_SIZE));return Math.min(Math.max(1,parseInt(p,10)||1),pages);}
 function pagerHtml(kind,total,page){
   if(!total||total<=PAGE_SIZE)return '';
@@ -2425,7 +2429,8 @@ function pagerHtml(kind,total,page){
     '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">'+btn('上一页',page-1,page<=1,false)+numHtml+btn('下一页',page+1,page>=pages,false)+'</div></div>';
 }
 function gotoPage(kind,p){
-  if(kind==='follow'){followPage=clampPage(p,(window._followTotal||0));renderFollowBoard();return;}
+  if(kind==='follow'){followPage=clampPage(p,(window._followTotal||0));renderFollowBoard('deal');return;}
+  if(kind==='leadfollow'){leadFollowPage=clampPage(p,(window._leadFollowTotal||0));renderFollowBoard('lead');return;}
   if(kind==='clients'){clientPage=clampPage(p,(window._clientTotal||0));renderClients();}
   else{leadPage=clampPage(p,(window._leadTotal||0));renderLeads();}
   const el=document.getElementById(kind==='clients'?'clientList':'leadList');
@@ -2444,7 +2449,7 @@ function renderClients(){
     ['合同总额',fmtMoney(amt),'累计报价'],
     ['复购客户',repeat,'家 · ≥2 单']
   ].map(x=>'<div class="qstat"><div><div class="qstat-val" style="font-size:20px">'+x[1]+'</div><div class="qstat-lbl">'+x[0]+'</div><div style="font-size:10px;color:var(--text-3);margin-top:2px">'+x[2]+'</div></div></div>').join('');
-  renderFollowBoard();
+  renderFollowBoard('deal');
   if(clientFilterVal!=='all')cs=cs.filter(c=>c.status===clientFilterVal);
   const se=$('clientSearch');const q=se?se.value.trim().toLowerCase():'';
   if(q)cs=cs.filter(c=>(c.name||'').toLowerCase().includes(q)||(c.contact||'').toLowerCase().includes(q)||(c.platform||'').toLowerCase().includes(q));
@@ -2485,9 +2490,12 @@ function renderClients(){
 }
 
 /* ── 跟进台：所有在跟客户按优先级排队，一键处理 ── */
-function followRows(){
+function followRows(scope){
   const s=getLocal(),rows=[];
   (s.clients||[]).forEach(c=>{
+    const hasOrd=((c.orders||[]).length)>0;
+    if(scope==='deal'&&!hasOrd)return;
+    if(scope==='lead'&&hasOrd)return;
     const d=daysBetween(c.nextFollow),sla=slaState(c),k=levelShort(c.level),lt=lastTouchOf(c);
     let pri=3,why='节奏正常';
     if(sla&&sla.state==='over'){pri=1;why='S 级回信超时 '+sla.hours+'h';}
@@ -2499,18 +2507,24 @@ function followRows(){
   rows.sort((a,b)=>a.pri-b.pri||((a.d===null?99:a.d)-(b.d===null?99:b.d))||String(b.c.levelScore||0)-String(a.c.levelScore||0));
   return rows;
 }
-function renderFollowBoard(){
-  const box=$('followBoard');if(!box)return;const s=getLocal(),rows=followRows();
+function renderFollowBoard(scope){
+  scope=scope||'deal';
+  const isLead=scope==='lead';
+  const box=$(isLead?'leadFollowBoard':'followBoard');if(!box)return;
+  const s=getLocal(),rows=followRows(scope);
   const today=rows.filter(r=>r.d===0).length,over=rows.filter(r=>r.d!==null&&r.d<0).length,
         slaN=rows.filter(r=>r.sla&&r.sla.state==='over').length,week=rows.filter(r=>r.d!==null&&r.d>0&&r.d<=7).length;
-  window._followTotal=rows.length;
-  followPage=clampPage(followPage,rows.length);
-  if($('followBoardSub'))$('followBoardSub').textContent='共 '+rows.length+' 家在跟（含线索）· 每页 '+PAGE_SIZE+' 条 · 按优先级排队';
-  const chips=[['P0 逾期/超时',over+slaN,'var(--red)'],['今天到期',today,'var(--gold)'],['7 天内',week,'var(--blue)'],['在跟客户',rows.length,'var(--text-2)']];
+  let page=isLead?leadFollowPage:followPage;
+  if(isLead)window._leadFollowTotal=rows.length;else window._followTotal=rows.length;
+  page=clampPage(page,rows.length);
+  if(isLead)leadFollowPage=page;else followPage=page;
+  const sub=$(isLead?'leadFollowBoardSub':'followBoardSub');
+  if(sub)sub.textContent='共 '+rows.length+' 家'+(isLead?'线索':'成交客户')+'在跟 · 每页 '+PAGE_SIZE+' 条 · 按优先级排队';
+  const chips=[['P0 逾期/超时',over+slaN,'var(--red)'],['今天到期',today,'var(--gold)'],['7 天内',week,'var(--blue)'],[isLead?'在跟线索':'成交客户',rows.length,'var(--text-2)']];
   let html='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px">'+chips.map(x=>'<div style="background:var(--gray-50);border:1px solid var(--border2);border-radius:8px;padding:8px 10px"><div style="font-size:18px;font-weight:700;color:'+x[2]+'">'+x[1]+'</div><div style="font-size:10.5px;color:var(--text-3)">'+x[0]+'</div></div>').join('')+'</div>';
-  if(!rows.length){box.innerHTML=html+'<div class="empty" style="padding:22px">还没有在跟客户 —— 先去「获客线索」捞人</div>';return;}
+  if(!rows.length){box.innerHTML=html+'<div class="empty" style="padding:22px">'+(isLead?'没有需要处理的线索 —— 全部按节奏排好了':'还没有成交客户 —— 线索在「获客线索」推进，签下第一笔订单后自动进这里')+'</div>';return;}
   html+='<table class="dtable"><thead><tr><th style="width:44px">优先</th><th>客户</th><th>阶段</th><th>上次触点</th><th>为什么现在动</th><th>下一步</th><th style="text-align:right">一键处理</th></tr></thead><tbody>';
-  rows.slice((followPage-1)*PAGE_SIZE,followPage*PAGE_SIZE).forEach(r=>{const c=r.c;
+  rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE).forEach(r=>{const c=r.c;
     html+='<tr'+(r.pri===1?' style="background:#fff5f5"':'')+'><td><span class="badge '+(r.pri===1?'red':r.pri===2?'gold':'gray')+'">P'+(r.pri-1)+'</span></td>'+
       '<td><div class="cell-strong" style="cursor:pointer;color:var(--blue)" onclick="openClientView(\''+c.id+'\')">'+esc(c.name)+'</div><div class="cell-sub">'+esc(levelShort(c.level))+' · '+esc(c.status)+'</div></td>'+
       '<td><span class="badge '+cmStatus(c.status)+'">'+esc(c.status)+'</span></td>'+
@@ -2519,12 +2533,12 @@ function renderFollowBoard(){
       '<td style="font-size:11.5px">'+esc(c.nextFollow||'未排')+'</td>'+
       '<td style="text-align:right"><button class="mini-btn p" onclick="openTouchForm(\''+c.id+'\')">记触点</button> <button class="mini-btn" onclick="delayFollow(\''+c.id+'\')">+1営業日</button> <button class="mini-btn" onclick="markReplied(\''+c.id+'\')">✓已回复</button></td></tr>';
   });
-  html+='</tbody></table>'+pagerHtml('follow',rows.length,followPage);
+  html+='</tbody></table>'+pagerHtml(isLead?'leadfollow':'follow',rows.length,page);
   box.innerHTML=html;
 }
 function delayFollow(id){const s=getLocal(),c=s.clients.find(x=>x.id===id);if(!c)return;
   c.nextFollow=bizAdd(todayStr(),1);c.updatedAt=nowStr();addActivity('推迟跟进：「'+c.name+'」→ '+c.nextFollow,s);
-  setLocal(s);pushLater();renderFollowBoard();renderClients();renderHome();toast('已推到 '+c.nextFollow);}
+  setLocal(s);pushLater();renderFollowBoard('deal');renderFollowBoard('lead');renderClients();renderHome();toast('已推到 '+c.nextFollow);}
 
 /* ═══ 分包商：按分钟/秒/条/项目计价 + 状态与合作分离 ═══ */
 const V_STATUS=['洽谈中','试单','合作中','暂停','已结束'];
@@ -3304,7 +3318,7 @@ function leadLast(c){const ts=(c.touches||[]).filter(t=>t.date).sort((a,b)=>Stri
 function leadCool(c){const l=leadLast(c);if(!l)return null;const d=daysBetween(String(l).slice(0,10));return d===null?null:Math.max(0,-d);}
 function leadBatch(c){const t=(c.touches||[]).filter(x=>x.dir==='out'&&x.date).sort((a,b)=>String(a.date).localeCompare(String(b.date)))[0];return String((t&&t.date)||c.createdAt||'').slice(0,10);}
 function renderLeads(){
-  const el=$('leadList');if(!el)return;const s=getLocal();const all=(s&&s.clients)||[];
+  const el=$('leadList');if(!el)return;renderFollowBoard('lead');const s=getLocal();const all=(s&&s.clients)||[];
   const ls=all.filter(c=>!((c.orders||[]).length));
   const cnt={'待筛选':0,'待首触':0,'触达':0,'已回复':0,'报价中':0,'搁置':0};
   ls.forEach(l=>{cnt[l.status]=cnt[l.status]===undefined?0:cnt[l.status]+1;});
