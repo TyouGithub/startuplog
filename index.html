@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-040"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-040"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-040"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-041"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-041"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-041"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-040"/>
+<link rel="manifest" href="./manifest.json?v=20261220-041"/>
 <script>
-var VER = '20261220-040';
+var VER = '20261220-041';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-040" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-041" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -795,7 +795,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-040" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-041" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -3273,10 +3273,32 @@ function leadSite(c){
   if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
   return u;
 }
-function srcGroup(x){const v=String(x||'').trim();if(!v)return '未标注';
-  if(v.indexOf('自动入库')>=0)return '开发信自动入库';
-  if(v.indexOf('自主')>=0||v.indexOf('自我')>=0)return '自主开发';
-  return v;}
+/* 来源渠道＝「在哪儿找到这个客户」（Meta 广告库 / X / 官网 / 展会…），不是记录方式 */
+const SRC_CH=[
+  {k:'meta',   label:'Meta 広告ライブラリ', sub:'FB/IG 广告库筛到'},
+  {k:'x',      label:'X（Twitter）',        sub:'X 上发现'},
+  {k:'instagram',label:'Instagram（自然投稿）', sub:'IG 非广告内容'},
+  {k:'tiktok', label:'TikTok / YouTube',    sub:'短视频平台'},
+  {k:'google', label:'Google / Yahoo! 検索', sub:'关键词搜到'},
+  {k:'site',   label:'自社サイト・EC 直訪',  sub:'官网/独立站直接看到'},
+  {k:'mall',   label:'楽天・Amazon 等モール', sub:'平台店铺'},
+  {k:'fair',   label:'展示会・商談会',       sub:'线下/线上展会'},
+  {k:'refer',  label:'紹介・口コミ',         sub:'客户或朋友介绍'},
+  {k:'mail',   label:'对方主动来信',         sub:'对方先发来咨询'},
+  {k:'other',  label:'その他',              sub:'其他渠道'},
+  {k:'none',   label:'未标注（待补）',       sub:'需要补填来源'}
+];
+function chOf(k){return SRC_CH.filter(x=>x.k===k)[0]||SRC_CH[SRC_CH.length-1];}
+function chLabel(k){return chOf(k).label;}
+function chanOf(c){
+  const m=leadMetaOf(c);const v=String(m.channel||'').trim();
+  if(v&&SRC_CH.some(x=>x.k===v))return v;
+  // 老数据推断：走 Meta 广告库建档的，表单里带广告条数/天数/素材类型字段
+  if(m.site&&('adsCount' in m||'adsDays' in m||'material' in m))return 'meta';
+  const sp=String(c.source||'');
+  if(sp.indexOf('X（')>=0||sp==='X')return 'x';
+  return 'none';
+}
 function leadFirst(c){const ts=(c.touches||[]).filter(t=>t.date).sort((a,b)=>String(a.date).localeCompare(String(b.date)));return (ts[0]&&ts[0].date)||c.createdAt||'';}
 function leadLast(c){const ts=(c.touches||[]).filter(t=>t.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));return (ts[0]&&ts[0].date)||c.lastTouch||c.createdAt||'';}
 function leadCool(c){const l=leadLast(c);if(!l)return null;const d=daysBetween(String(l).slice(0,10));return d===null?null:Math.max(0,-d);}
@@ -3289,11 +3311,12 @@ function renderLeads(){
   if($('leadStats'))$('leadStats').innerHTML=[['待筛选',cnt['待筛选']],['待首触',cnt['待首触']],['已联系',cnt['触达']],['有回复',cnt['已回复']],['报价中',cnt['报价中']],['搁置',cnt['搁置']]]
     .map(x=>'<div class="qstat" style="cursor:pointer" onclick="filterLead(\''+x[0]+'\')"><div><div class="qstat-val">'+x[1]+'</div><div class="qstat-lbl">'+x[0]+'</div></div></div>').join('');
 
-  // 来源汇总：线索数 / 已回信 / 成交 / 成交率（按全部客户算，含已成交）
+  // 来源渠道汇总：从哪个渠道找到的客户 / 回信 / 成交 / 成交率（含已成交）
   const srcMap={};
-  all.forEach(c=>{const g=srcGroup(c.source);const o=srcMap[g]||(srcMap[g]={n:0,rep:0,deal:0});
+  all.forEach(c=>{const g=chanOf(c);const o=srcMap[g]||(srcMap[g]={n:0,rep:0,deal:0});
     o.n++;if((c.orders||[]).length)o.deal++;else if(['已回复','报价中','试单'].includes(c.status))o.rep++;});
   const srcRows=Object.entries(srcMap).sort((a,b)=>b[1].n-a[1].n);
+  const noneN=(srcMap['none']||{n:0}).n;
   const curSrc=window._leadSrc||'all';
   // 批次效果：按首封日期分组，看哪天的信质量最高
   const bMap={};
@@ -3310,13 +3333,17 @@ function renderLeads(){
 
   if($('leadSrc')){
     $('leadSrc').innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;align-items:start"><div>'+
-      '<div class="panel" style="padding:0"><div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px"><div style="font-size:12.5px;font-weight:700">来源与成交率</div><div style="font-size:11px;color:var(--text-3)">点一行筛选 · 成交率＝该来源成交客户 ÷ 该来源全部线索</div></div>'+
-      '<table class="dtable" style="margin-top:0"><thead><tr><th>来源</th><th style="width:90px">线索</th><th style="width:90px">已回信</th><th style="width:90px">成交</th><th style="width:150px">成交率</th></tr></thead><tbody>'+
-      srcRows.map(([g,o])=>{const rate=o.n?Math.round(o.deal/o.n*100):0;const on=curSrc===g;
-        return '<tr style="cursor:pointer'+(on?';background:var(--blue-50)':'')+'" onclick="filterLeadSrc('+JSON.stringify(g).replace(/"/g,'&quot;')+')"><td class="cell-strong">'+esc(g)+(on?' <span class="badge blue" style="font-size:9px">筛选中</span>':'')+'</td>'+
+      '<div class="panel" style="padding:0"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 6px;flex-wrap:wrap"><div style="font-size:12.5px;font-weight:700">来源渠道 · 在哪找到的 / 成交率</div><div style="font-size:11px;color:var(--text-3)">点一行筛选 · 成交率＝该渠道成交 ÷ 该渠道全部线索</div></div>'+
+      '<table class="dtable" style="margin-top:0"><thead><tr><th>渠道（在哪找到）</th><th style="width:64px">线索</th><th style="width:64px">回信</th><th style="width:64px">成交</th><th style="width:140px">成交率</th></tr></thead><tbody>'+
+      srcRows.map(([g,o])=>{const rate=o.n?Math.round(o.deal/o.n*100):0;const on=curSrc===g;const ch=chOf(g);
+        return '<tr style="cursor:pointer'+(on?';background:var(--blue-50)':'')+'" onclick="filterLeadSrc('+JSON.stringify(g).replace(/"/g,'&quot;')+')"><td><div class="cell-strong"'+(g==='none'?' style="color:var(--text-3)"':'')+'>'+esc(ch.label)+(on?' <span class="badge blue" style="font-size:9px">筛选中</span>':'')+'</div><div class="cell-sub">'+esc(ch.sub)+'</div></td>'+
           '<td class="mono">'+o.n+'</td><td class="mono">'+o.rep+'</td><td class="mono">'+o.deal+'</td>'+
           '<td><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:5px;background:var(--gray-100,#eee);border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:'+rate+'%;background:'+(rate>0?'var(--green)':'var(--border)')+'"></i></div><span class="mono" style="font-size:11px">'+rate+'%</span></div></td></tr>';
-      }).join('')+'</tbody></table>'+(curSrc!=='all'?'<div style="padding:8px 14px 10px"><button class="mini-btn" onclick="filterLeadSrc(\'\')">× 清除来源筛选</button></div>':'')+'</div></div>'+batchPanel+'</div>';
+      }).join('')+'</tbody></table>'+
+      '<div style="display:flex;align-items:center;gap:6px;padding:8px 14px 10px;flex-wrap:wrap">'+
+        (curSrc!=='all'?'<button class="mini-btn" onclick="filterLeadSrc(\'\')">× 清除筛选</button>':'')+
+        (noneN>0?'<span style="font-size:11px;color:var(--text-3)">未标注 '+noneN+' 家统一标为</span><select id="bulkCh" class="q-sel" style="padding:3px 6px;border:1px solid var(--border);border-radius:6px;font-size:11px">'+SRC_CH.filter(x=>x.k!=='none').map(x=>'<option value="'+x.k+'">'+esc(x.label)+'</option>').join('')+'</select><button class="mini-btn p" onclick="bulkSetChannel()">应用</button>':'')+
+      '</div></div></div>'+batchPanel+'</div>';
   }
 
   const q=($('leadSearch')&&$('leadSearch').value||'').trim().toLowerCase();
@@ -3324,7 +3351,7 @@ function renderLeads(){
   const coolF=window._leadCool||'all';
   let rows=ls.slice().sort((a,b)=>String(leadLast(b)).localeCompare(String(leadLast(a))));
   if(filter!=='all')rows=rows.filter(l=>stageLabel(l.status)===filter||l.status===filter);
-  if(curSrc!=='all')rows=rows.filter(l=>srcGroup(l.source)===curSrc);
+  if(curSrc!=='all')rows=rows.filter(l=>chanOf(l)===curSrc);
   if(coolF==='cold')rows=rows.filter(l=>{const c=leadCool(l);return c!==null&&c>=8;});
   if(coolF==='warm')rows=rows.filter(l=>{const c=leadCool(l);return c!==null&&c<8;});
   if(q)rows=rows.filter(l=>(l.name||'').toLowerCase().includes(q)||String(leadSite(l)).toLowerCase().includes(q)||(l.contact||'').toLowerCase().includes(q)||(leadMetaOf(l).category||'').toLowerCase().includes(q));
@@ -3337,14 +3364,14 @@ function renderLeads(){
   const coolBar=[['all','全部 '+(rows.length||0)],['cold','已冷却 ≥8 天 '+coldN],['warm','7 天内有动作']]
     .map(x=>'<button class="fbtn'+(coolF===x[0]?' on':'')+'" onclick="filterLeadCool(\''+x[0]+'\')">'+x[1]+'</button>').join('');
   el.innerHTML='<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 4px;flex-wrap:wrap"><div class="fbar" style="margin:0">'+coolBar+'</div><div style="font-size:11px;color:var(--text-3)">按最近动作倒序 · 最新的在最前</div></div>'+
-    '<table class="dtable"><thead><tr><th>品牌 / 官网</th><th style="width:120px">来源</th><th style="width:110px">阶段</th><th style="width:96px">首次联系</th><th style="width:96px">最近动作</th><th style="width:110px">下一步</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
+    '<table class="dtable"><thead><tr><th>品牌 / 官网</th><th style="width:132px">来源渠道</th><th style="width:110px">阶段</th><th style="width:96px">首次联系</th><th style="width:96px">最近动作</th><th style="width:110px">下一步</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
     rowsPage.map(l=>{const m=leadMetaOf(l);const d=daysBetween(l.nextFollow);const site=leadSite(l);
       const stageSel=FUNNEL_ALL.map(x=>'<option value="'+x+'" '+(l.status===x?'selected':'')+'>'+esc(stageLabel(x))+'</option>').join('');
       const lt=leadLast(l);
       return '<tr><td><div class="cell-strong lead-lnk" style="cursor:pointer;color:var(--blue)" onclick="openClientView(\''+l.id+'\')">'+esc(l.name)+'</div>'+
         '<div class="cell-sub">'+(site?'<a href="'+safeUrl(site)+'" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:var(--blue)">'+esc(site.replace(/^https?:\/\//,'').replace(/\/$/,''))+' ↗</a>':esc(l.contact||'—'))+'</div>'+
         '<div class="cell-sub" style="color:var(--text-3)">'+esc(m.category||'未分类')+(m.adsCount?' · 广告 '+m.adsCount+' 条':'')+'</div></td>'+
-        '<td style="font-size:11px">'+esc(srcGroup(l.source))+'</td>'+
+        '<td><div style="font-size:11.5px">'+esc(chLabel(chanOf(l)))+'</div><div class="cell-sub">'+esc(chOf(chanOf(l)).sub)+'</div></td>'+
         '<td><select class="q-sel" data-qset="clients" data-qid="'+l.id+'" data-qf="status" style="padding:4px 7px;border:1px solid var(--border);border-radius:6px;font-size:11.5px">'+stageSel+'</select></td>'+
         '<td class="mono" style="font-size:11px">'+esc(String(leadFirst(l)).slice(0,10)||'—')+'</td>'+
         '<td class="mono" style="font-size:11px">'+esc(String(lt).slice(0,10)||'—')+coolBadge(l)+'</td>'+
@@ -3357,7 +3384,10 @@ function coolBadge(c){const d=leadCool(c);if(d===null)return '';
   if(d>=4)return '<div class="cell-sub"><span class="badge gold" style="font-size:9px">'+d+' 天未动</span></div>';
   return '<div class="cell-sub"><span class="badge gray" style="font-size:9px">'+(d===0?'今天有动作':d+' 天前')+'</span></div>';}
 function filterLeadCool(k){window._leadCool=(window._leadCool===k?'all':k);leadPage=1;renderLeads();}
-function filterLeadSrc(g){window._leadSrc=(g&&window._leadSrc!==g)?g:'all';leadPage=1;renderLeads();toast('来源：'+(window._leadSrc==='all'?'全部':window._leadSrc));}
+function filterLeadSrc(g){window._leadSrc=(g&&window._leadSrc!==g)?g:'all';leadPage=1;renderLeads();toast('渠道：'+(window._leadSrc==='all'?'全部':chLabel(window._leadSrc)));}
+function bulkSetChannel(){const box=$('bulkCh');const v=box&&box.value;if(!v)return;const s=getLocal();let n=0;
+  s.clients.forEach(c=>{if(chanOf(c)==='none'){c.leadMeta=Object.assign({},c.leadMeta||{},{channel:v});c.updatedAt=nowStr();n++;}});
+  setLocal(s);pushLater();renderLeads();renderClients();renderHome();toast('已把 '+n+' 家标为「'+chLabel(v)+'」');}
 function filterLead(stage){window._leadFilter=(window._leadFilter===stage?'all':stage);leadPage=1;renderLeads();toast('筛选：'+(window._leadFilter==='all'?'全部':window._leadFilter));}
 function openLeadForm(id){const s=getLocal(),c=id?s.clients.find(x=>x.id===id):null;if(id&&!c)return;const m=leadMetaOf(c);
   const sel=(arr,cur)=>arr.map(x=>'<option value="'+x+'" '+(cur===x?'selected':'')+'>'+esc(stageLabel(x))+'</option>').join('');
@@ -3365,18 +3395,19 @@ function openLeadForm(id){const s=getLocal(),c=id?s.clients.find(x=>x.id===id):n
     '<div class="fgrid"><div class="frow"><label>官网</label><input id="l-site" value="'+esc(m.site||'')+'" placeholder="https://"/></div><div class="frow"><label>品类</label><input id="l-cat" value="'+esc(m.category||'')+'" placeholder="露营 / 调味料 / 土产"/></div></div>'+
     '<div class="fgrid"><div class="frow"><label>在投广告数</label><input id="l-count" type="number" value="'+esc(m.adsCount||'')+'" placeholder="1-3 条为宜"/></div><div class="frow"><label>已投放天数</label><input id="l-days" type="number" value="'+esc(m.adsDays||'')+'" placeholder="跑1-2个月优先"/></div></div>'+
     '<div class="fgrid"><div class="frow"><label>阶段</label><select id="l-stage">'+sel(FUNNEL_ALL,c&&c.status||'待筛选')+'</select></div><div class="frow"><label>素材类型</label><select id="l-mat">'+['商品图为主','有少量视频','视频已成熟'].map(x=>'<option '+(m.material===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div></div>'+
+    '<div class="frow"><label>来源渠道（在哪找到这个客户）</label><select id="l-ch">'+SRC_CH.map(x=>'<option value="'+x.k+'" '+((c?chanOf(c):'meta')===x.k?'selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select></div>'+
     '<div class="frow"><label>联系邮箱 / 表单</label><input id="l-contact" value="'+esc(c&&c.contact||'')+'" placeholder="mail@example.jp"/></div>'+
     '<div class="frow"><label>下一步日期</label><input id="l-date" type="date" value="'+esc(c&&c.nextFollow||'')+'"/></div>'+
     '<div class="frow"><label>切入点 / 备注</label><textarea id="l-note" placeholder="例：独立站、广告跑2个月素材疲劳、无视频">'+esc(c&&c.note||'')+'</textarea></div>'+
     '<button class="btn btn-p" onclick="saveLead(\''+(c&&c.id||'')+'\')">保存</button>');}
 function saveLead(id){const brand=$('l-name').value.trim();if(!brand){toast('请填品牌名');return;}
   const s=getLocal();
-  const meta={site:$('l-site').value.trim(),category:$('l-cat').value.trim(),adsCount:$('l-count').value,adsDays:$('l-days').value,material:$('l-mat').value};
+  const meta={site:$('l-site').value.trim(),category:$('l-cat').value.trim(),adsCount:$('l-count').value,adsDays:$('l-days').value,material:$('l-mat').value,channel:($('l-ch')?$('l-ch').value:'meta')};
   const status=$('l-stage').value||'待筛选',contact=$('l-contact').value.trim(),nextFollow=$('l-date').value,note=$('l-note').value.trim();
   if(id){const c=s.clients.find(x=>x.id===id);if(!c)return;
     Object.assign(c,{name:brand,contact,nextFollow,note,status,leadMeta:meta,updatedAt:nowStr()});
   }else{
-    s.clients.unshift({id:uid('c'),name:brand,platform:String(meta.site||'').replace(/^https?:\/\//,''),country:'日本',contact,status,level:'B · 成长客户',source:'Meta广告库',devStage:'初步接触',nextFollow,owner:CU,founder:CU,by:CU,note,leadMeta:meta,touches:[],orders:[],createdAt:nowStr(),updatedAt:nowStr()});
+    s.clients.unshift({id:uid('c'),name:brand,platform:String(meta.site||'').replace(/^https?:\/\//,''),country:'日本',contact,status,level:'B · 成长客户',source:chLabel(meta.channel),devStage:'初步接触',nextFollow,owner:CU,founder:CU,by:CU,note,leadMeta:meta,touches:[],orders:[],createdAt:nowStr(),updatedAt:nowStr()});
     addActivity('新增获客线索「'+brand+'」',s);
   }
   setLocal(s);pushLater();closeModal();renderLeads();renderClients();renderHome();toast('已保存');}
