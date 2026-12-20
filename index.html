@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-044"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-044"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-044"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-045"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-045"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-045"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +25,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-044"/>
+<link rel="manifest" href="./manifest.json?v=20261220-045"/>
 <script>
-var VER = '20261220-044';
+var VER = '20261220-045';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +770,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-044" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-045" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -795,7 +795,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-044" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-045" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -3352,18 +3352,30 @@ function renderLeads(){
   let rows=ls.slice().sort((a,b)=>String(leadLast(b)).localeCompare(String(leadLast(a))));
   if(filter!=='all')rows=rows.filter(l=>stageLabel(l.status)===filter||l.status===filter);
   if(curSrc!=='all')rows=rows.filter(l=>chanOf(l)===curSrc);
-  if(coolF==='cold')rows=rows.filter(l=>{const c=leadCool(l);return c!==null&&c>=8;});
-  if(coolF==='warm')rows=rows.filter(l=>{const c=leadCool(l);return c!==null&&c<8;});
+  if(coolF==='cold')rows=rows.filter(l=>{const c=leadCool(l);return c!==null&&c>=7;});
+  if(coolF==='warm')rows=rows.filter(l=>{const c=leadCool(l);return c!==null&&c<7;});
   if(q)rows=rows.filter(l=>(l.name||'').toLowerCase().includes(q)||String(leadSite(l)).toLowerCase().includes(q)||(l.contact||'').toLowerCase().includes(q)||(leadMetaOf(l).category||'').toLowerCase().includes(q));
   if(q!==_lastLeadQ){_lastLeadQ=q;leadPage=1;}
   window._leadTotal=rows.length;
   leadPage=clampPage(leadPage,rows.length);
   const rowsPage=rows.slice((leadPage-1)*PAGE_SIZE,leadPage*PAGE_SIZE);
-  if(!rows.length){el.innerHTML='<div class="panel"><div class="empty"><span class="empty-ico">◌</span>没有在跟线索<br/>点右下角 ＋ 记录新线索；有订单的客户已进「客户管理」</div></div>';return;}
-  const coldN=ls.filter(l=>{const c=leadCool(l);return c!==null&&c>=8;}).length;
-  const coolBar=[['all','全部 '+(rows.length||0)],['cold','已冷却 ≥8 天 '+coldN],['warm','7 天内有动作']]
-    .map(x=>'<button class="fbtn'+(coolF===x[0]?' on':'')+'" onclick="filterLeadCool(\''+x[0]+'\')">'+x[1]+'</button>').join('');
-  el.innerHTML='<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 4px;flex-wrap:wrap"><div class="fbar" style="margin:0">'+coolBar+'</div><div style="font-size:11px;color:var(--text-3)">按最近动作倒序 · 最新的在最前</div></div>'+
+  const coldThr=7;
+  const coldN=ls.filter(l=>{const c=leadCool(l);return c!==null&&c>=coldThr;}).length;
+  const coolBar=[['all','全部 '+ls.length],['cold','已冷却 ≥'+coldThr+' 天 '+coldN],['warm','(coldThr-1) 天内有动作 '+(ls.length-coldN)]]
+    .map(x=>'<button class="fbtn'+(coolF===x[0]?' on':'')+'" onclick="filterLeadCool(\''+x[0]+'\')">'+x[1].replace('(coldThr-1)',String(coldThr-1))+'</button>').join('');
+  const activeTags=[];
+  if(filter!=='all')activeTags.push('阶段：'+stageLabel(filter));
+  if(curSrc!=='all')activeTags.push('渠道：'+chLabel(curSrc));
+  if(coolF==='cold')activeTags.push('已冷却 ≥'+coldThr+' 天');
+  if(coolF==='warm')activeTags.push((coldThr-1)+' 天内有动作');
+  if(q)activeTags.push('搜索「'+q+'」');
+  const headHtml='<div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 4px;flex-wrap:wrap"><div class="fbar" style="margin:0">'+coolBar+'</div><div style="font-size:11px;color:var(--text-3)">按最近动作倒序 · 最新的在最前'+(activeTags.length?' · <a href="javascript:clearLeadFilters()" style="color:var(--blue);text-decoration:underline">清除筛选</a>':'')+'</div></div>'+
+    (activeTags.length?'<div style="padding:0 14px 6px;font-size:11px;color:var(--text-3)">当前筛选：'+esc(activeTags.join(' ＋ '))+' → '+rows.length+' 家</div>':'');
+  if(!rows.length){
+    el.innerHTML=headHtml+'<div class="empty" style="padding:34px 20px"><span class="empty-ico">◌</span>没有符合条件的线索'+
+      (activeTags.length?'<div style="font-size:11.5px;color:var(--text-3);margin-top:8px">当前筛选：'+esc(activeTags.join(' ＋ '))+'</div><button class="mini-btn p" style="margin-top:14px" onclick="clearLeadFilters()">清除全部筛选</button>':'<br/>点右下角 ＋ 记录新线索；有订单的客户已进「客户管理」')+'</div></div>';
+    return;}
+  el.innerHTML=headHtml+
     '<table class="dtable"><thead><tr><th>品牌 / 官网</th><th style="width:132px">来源渠道</th><th style="width:110px">阶段</th><th style="width:96px">首次联系</th><th style="width:96px">最近动作</th><th style="width:110px">下一步</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
     rowsPage.map(l=>{const m=leadMetaOf(l);const d=daysBetween(l.nextFollow);const site=leadSite(l);
       const stageSel=FUNNEL_ALL.map(x=>'<option value="'+x+'" '+(l.status===x?'selected':'')+'>'+esc(stageLabel(x))+'</option>').join('');
@@ -3380,9 +3392,11 @@ function renderLeads(){
     }).join('')+'</tbody></table>'+pagerHtml('leads',rows.length,leadPage)+'</div>';
 }
 function coolBadge(c){const d=leadCool(c);if(d===null)return '';
-  if(d>=8)return '<div class="cell-sub"><span class="badge red" style="font-size:9px">已冷却 '+d+' 天</span></div>';
+  if(d>=7)return '<div class="cell-sub"><span class="badge red" style="font-size:9px">已冷却 '+d+' 天</span></div>';
   if(d>=4)return '<div class="cell-sub"><span class="badge gold" style="font-size:9px">'+d+' 天未动</span></div>';
   return '<div class="cell-sub"><span class="badge gray" style="font-size:9px">'+(d===0?'今天有动作':d+' 天前')+'</span></div>';}
+function clearLeadFilters(){window._leadFilter='all';window._leadSrc='all';window._leadCool='all';
+  const sb=$('leadSearch');if(sb)sb.value='';window._lastLeadQ='';leadPage=1;renderLeads();toast('已清除全部筛选');}
 function filterLeadCool(k){window._leadCool=(window._leadCool===k?'all':k);leadPage=1;renderLeads();}
 function filterLeadSrc(g){window._leadSrc=(g&&window._leadSrc!==g)?g:'all';leadPage=1;renderLeads();toast('渠道：'+(window._leadSrc==='all'?'全部':chLabel(window._leadSrc)));}
 function bulkSetChannel(){const box=$('bulkCh');const v=box&&box.value;if(!v)return;const s=getLocal();let n=0;
