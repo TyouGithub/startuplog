@@ -15,9 +15,9 @@
 <meta name="application-name" content="AIVISTA"/>
 <link rel="preconnect" href="https://aivista-analytics.aivista.workers.dev" crossorigin/>
 <link rel="dns-prefetch" href="//aivista-analytics.aivista.workers.dev"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-054"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-054"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-054"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-055"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-055"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-055"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -27,9 +27,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-054"/>
+<link rel="manifest" href="./manifest.json?v=20261220-055"/>
 <script>
-var VER = '20261220-054';
+var VER = '20261220-055';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -233,6 +233,12 @@ a{color:inherit;text-decoration:none}
 .anly-kpi .l{font-size:11.5px;color:var(--text-3)}
 #analyticsKpi{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
 @media(min-width:760px){#analyticsKpi{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.anly-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:2px 2px 12px;font-size:12px;color:var(--text-2);line-height:1.5}
+.anly-total b{font-size:22px;font-weight:750;color:var(--text);letter-spacing:-.5px}
+.anly-total .u{font-size:11.5px;color:var(--text-3);margin-left:2px}
+.anly-total .sep{color:var(--border);margin:0 4px}
+.anly-total .muted{color:var(--hint)}
+.anly-empty{text-align:center;padding:22px 10px;color:var(--hint);font-size:12px;line-height:1.8}
 #analyticsKpi .anly-kpi{cursor:pointer;transition:border-color .15s,box-shadow .15s}
 #analyticsKpi .anly-kpi:hover,#analyticsKpi .anly-kpi:focus-visible{border-color:var(--blue);box-shadow:0 4px 14px rgba(17,24,39,.07);outline:none}
 .anly-hide{display:none}
@@ -779,7 +785,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-054" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-055" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -804,7 +810,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-054" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-055" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -854,7 +860,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
         <kbd>⌘ K</kbd>
       </div>
       <div class="tb-right">
-        <button class="tb-tip" id="offlineTip" type="button" onclick="openTokenDialog()" title="未连接云端 · 点击配置访问令牌">未连接云端</button>
+        <button class="tb-tip" id="offlineTip" type="button" onclick="openTokenDialog()" title="未连接云端 · 点一下配置">未连接云端</button>
         <span class="tb-icon" id="themeToggle" onclick="toggleTheme()" title="切换深浅主题" role="button" tabindex="0" aria-label="切换主题"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
         <span class="tb-icon" id="syncIcon" onclick="onSyncClick()" onkeydown="if(event.key==='Enter')onSyncClick()" title="同步云端" role="button" tabindex="0" aria-label="同步云端数据"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16m0 5v-5h5M3 12a9 9 0 0 1 15-6.7l3 2.7m0-5v5h-5"/></svg></span>
         <span class="tb-icon" onclick="goPage('notifications')" title="消息" role="button" tabindex="0" aria-label="消息通知"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge-dot" id="bellDot" style="display:none"></span></span>
@@ -873,18 +879,19 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       <div>
         <div class="eyebrow">Workspace Overview</div>
         <div class="dash-title" id="bnrTitle"></div>
-        <div class="dash-sub">今天是 <span id="bnrDate"></span> · 保持节奏，稳定交付</div>
+        <div class="dash-sub">今天是 <span id="bnrDate"></span> · 先把最要紧的那一件推进一步</div>
       </div>
       <div class="banner-tag" id="bnrTag" style="background:var(--blue-50);color:var(--blue);border:1px solid var(--blue-100);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:650"></div>
     </div>
     <div class="stat-grid" id="homeKpi"></div>
     <div class="panel" id="analyticsPanel" style="margin:0 0 18px">
-      <div class="panel-hd"><div class="panel-title">网站访问统计</div><div class="panel-action" id="analyticsUpdated"></div></div>
+      <div class="panel-hd"><div class="panel-title">客户到访</div><div class="panel-action" id="analyticsUpdated"></div></div>
       <div class="panel-body" style="padding:14px 18px">
+        <div id="anlyTotal" class="anly-total" style="display:none"></div>
         <div class="stat-grid" id="analyticsKpi" style="margin-bottom:10px;gap:8px"></div>
         <div id="anlyNote" style="font-size:11.5px;color:var(--text-3);margin:0 2px 14px;line-height:1.6"></div>
         <div id="analyticsBody">
-          <div style="margin-bottom:14px"><div class="anly-sub">近 7 天 · 日本客户进入次数</div><div id="anlyTrend"></div></div>
+          <div style="margin-bottom:14px"><div class="anly-sub">最近 7 天 · 客户到访</div><div id="anlyTrend"></div></div>
           <div id="anlyDevWrap"><div class="anly-sub">日本客户用什么设备</div><div id="anlyDev"></div></div>
         </div>
         <div id="analyticsEmpty" style="display:none"></div>
@@ -903,7 +910,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       </div>
       <div>
         <div class="panel">
-          <div class="panel-hd"><div class="panel-title">客户漏斗</div></div>
+          <div class="panel-hd"><div class="panel-title">客户进度</div></div>
           <div class="panel-body"><div class="funnel" id="homeFunnel"></div></div>
         </div>
         <div class="panel" style="margin-top:16px">
@@ -1419,7 +1426,7 @@ function updateSyncUI(){
   const tip=$('offlineTip'),ic=$('syncIcon');
   if(!tokenReady()){
     if(tip)tip.classList.toggle('show',!!CU);
-    if(ic)ic.title='未连接云端 · 点击配置';
+    if(ic)ic.title='未连接云端 · 点一下配置';
   }else if(TOKEN_REVOKED){
     if(tip){tip.classList.toggle('show',!!CU);tip.textContent='令牌已作废 · 只能查看';}
     if(ic)ic.title='令牌已被管理员作废，只能查看';
@@ -2354,36 +2361,36 @@ function renderHome(){
   const s=getLocal(),m=calcMetrics();
   $('homeStage').innerHTML='<div class="stage-track">'+
     [1,2,3].map(i=>'<div class="stage-step '+(s.stage===i?'cur':(s.stage>i?'done':''))+'" onclick="setStage('+i+')"><span class="stage-num">阶段 '+i+'</span>'+['验证期','公司化','自建产能'][i-1]+'</div>').join('')+
-    '</div><div style="font-size:11px;color:var(--sub);line-height:1.7;margin-top:10px">'+stageDesc(s.stage)+'</div><div class="pbar"><i style="width:'+(m.paid?Math.min(100,Math.round(m.paid/10*100)):0)+'%"></i></div><div style="font-size:10px;color:var(--hint);margin-top:6px">验证期门槛：付费试单 '+m.paid+'/10 · 复购 '+m.repurchase+'/'+s.settings.goalRepurchase+'</div>';
+    '</div><div style="font-size:11px;color:var(--sub);line-height:1.7;margin-top:10px">'+stageDesc(s.stage)+'</div><div class="pbar"><i style="width:'+(m.paid?Math.min(100,Math.round(m.paid/10*100)):0)+'%"></i></div><div style="font-size:10px;color:var(--hint);margin-top:6px">再拿下 '+(Math.max(0,10-m.paid))+' 单付费试单、'+(Math.max(0,s.settings.goalRepurchase-m.repurchase))+' 家复购，就能进阶段 2</div>';
   const icoUser='<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>';
   const icoMoney='<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
   const icoChart='<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>';
   const icoCheck='<svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>';
   const ks=[['触达客户',m.reached,'回复率 '+m.replyRate+'%','var(--blue)','var(--blue-50)',icoUser],
     ['付费试单',m.paid,'复购 '+m.repurchase+' 家','var(--violet)','var(--violet-50)',icoMoney],
-    ['平均毛利率',m.margin+'%','门槛 ≥'+s.settings.goalMargin+'%',m.margin>=s.settings.goalMargin?'var(--green)':'var(--red)','var(--green-50)',icoChart],
-    ['平均改稿',m.rounds+' 轮','门槛 ≤'+s.settings.goalRounds+' 轮',m.rounds<=s.settings.goalRounds?'var(--green)':'var(--red)','var(--amber-50)',icoCheck]];
+    ['平均毛利率',m.margin+'%','目标 ≥'+s.settings.goalMargin+'%',m.margin>=s.settings.goalMargin?'var(--green)':'var(--red)','var(--green-50)',icoChart],
+    ['平均改稿',m.rounds+' 轮','目标 ≤'+s.settings.goalRounds+' 轮',m.rounds<=s.settings.goalRounds?'var(--green)':'var(--red)','var(--amber-50)',icoCheck]];
   const drill=['all','paid','risk','all'];
-  $('homeKpi').innerHTML=ks.map((k,i)=>'<div class="stat" style="cursor:pointer" onclick="kpiDrill(\''+drill[i]+'\')" title="点击下钻"><div class="stat-top"><span class="stat-label">'+k[0]+'</span><span class="stat-ico" style="background:'+k[4]+';color:'+k[3]+'">'+k[5]+'</span></div><div class="stat-val" style="color:'+k[3]+'">'+k[1]+'</div><div class="stat-foot">'+k[2]+' · 点击下钻 →</div></div>').join('');
+  $('homeKpi').innerHTML=ks.map((k,i)=>'<div class="stat" style="cursor:pointer" onclick="kpiDrill(\''+drill[i]+'\')" title="点击下钻"><div class="stat-top"><span class="stat-label">'+k[0]+'</span><span class="stat-ico" style="background:'+k[4]+';color:'+k[3]+'">'+k[5]+'</span></div><div class="stat-val" style="color:'+k[3]+'">'+k[1]+'</div><div class="stat-foot">'+k[2]+' ›</div></div>').join('');
   // 客户漏斗
   const stages=[['待首触',s.clients.filter(c=>['待首触','待筛选'].includes(c.status)).length,'var(--gray-400)'],['触达',s.clients.filter(c=>c.status==='触达').length,'var(--gray-400)'],['已回复',s.clients.filter(c=>c.status==='已回复').length,'var(--blue)'],['报价中',s.clients.filter(c=>c.status==='报价中').length,'var(--gold)'],['试单',s.clients.filter(c=>c.status==='试单').length,'var(--cyan)'],['付费',s.clients.filter(c=>c.status==='付费').length,'var(--violet)'],['复购',s.clients.filter(c=>c.status==='复购').length,'var(--green)']];
   const maxF=Math.max(1,...stages.map(x=>x[1]));
   const totalF=Math.max(1,s.clients.length);
-  $('homeFunnel').innerHTML='<div style="font-size:10px;color:var(--text-3);margin-bottom:4px;text-align:right">条内＝数量 · 右侧＝占比</div>'+stages.map(x=>{
+  $('homeFunnel').innerHTML=stages.map(x=>{
     const rate=Math.round(x[1]/totalF*100);
     return '<div class="funnel-row"><span class="funnel-lbl">'+x[0]+'</span><div class="funnel-track"><div class="funnel-fill" style="width:'+Math.max(6,x[1]/maxF*100)+'%;background:'+x[2]+'">'+x[1]+'</div></div><span class="funnel-num">'+rate+'%</span></div>';}).join('');
   $('homeSoup').textContent=soupOfDay();
   const pending=[];s.clients.forEach(c=>(c.orders||[]).forEach(o=>{if(o.payStatus!=='结清')pending.push({c,o});}));
   $('homeOrders').innerHTML=pending.length?pending.slice(0,5).map(({c,o})=>{const mg=o.quote>0?Math.round((o.quote-o.cost)/o.quote*100):0;
     return '<div class="item" style="margin-bottom:7px"><div class="item-top"><div class="item-title">'+esc(c.name)+' · '+esc(o.title)+'</div><span style="display:flex;gap:5px;align-items:center">'+deliveryBadge(o)+'<span class="badge '+(o.payStatus==='结清'?'green':'gold')+'">'+esc(o.payStatus)+'</span></span></div><div class="order-nums" style="margin-top:6px"><span>报价 <b>'+fmtMoney(o.quote)+'</b></span><span>成本 <b>'+fmtMoney(o.cost)+'</b></span><span>毛利 <b class="'+(mg>=s.settings.goalMargin?'margin-ok':'margin-low')+'">'+mg+'%</b></span></div></div>';
-  }).join(''):'<div class="empty">暂无待交付 / 待回款订单</div>';
+  }).join(''):'<div class="empty">还没有在跑的订单。第一单进来，这里会显示交付和回款进度。</div>';
   const mineTasks=s.assignedTasks.filter(t=>t.to===CU&&!t.done);
-  $('homeTasks').innerHTML=mineTasks.length?mineTasks.slice(0,5).map(t=>'<div class="item" style="margin-bottom:7px"><div class="item-title" style="font-size:12px">'+esc(t.title)+'</div><div class="item-meta">来自 '+esc(s.users[t.from]?s.users[t.from].nick:'CEO')+' · '+esc(t.createdAt||'')+'</div></div>').join(''):'<div class="empty">暂无指派给你的任务</div>';
-  $('homeActs').innerHTML=s.activities.length?s.activities.slice(0,6).map(a=>'<div style="display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border2)"><span style="font-size:10px;color:var(--hint);white-space:nowrap">'+esc(a.time||'')+'</span><span style="font-size:12px;color:var(--sub);line-height:1.5">'+esc(a.text||'')+'</span></div>').join(''):'<div class="empty"><span class="empty-ico">◌</span>暂无动态<br/>新增客户、派发任务或记录跟进后，这里会显示时间线</div>';
+  $('homeTasks').innerHTML=mineTasks.length?mineTasks.slice(0,5).map(t=>'<div class="item" style="margin-bottom:7px"><div class="item-title" style="font-size:12px">'+esc(t.title)+'</div><div class="item-meta">来自 '+esc(s.users[t.from]?s.users[t.from].nick:'CEO')+' · '+esc(t.createdAt||'')+'</div></div>').join(''):'<div class="empty">今天没有派给你的任务。</div>';
+  $('homeActs').innerHTML=s.activities.length?s.activities.slice(0,6).map(a=>'<div style="display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border2)"><span style="font-size:10px;color:var(--hint);white-space:nowrap">'+esc(a.time||'')+'</span><span style="font-size:12px;color:var(--sub);line-height:1.5">'+esc(a.text||'')+'</span></div>').join(''):'<div class="empty"><span class="empty-ico">◌</span>还没有动态。<br/>新增客户、派任务、记一次跟进，都会按时间排在这里。</div>';
   renderQuickStats(m);renderRisk();renderNextActions();renderKeyClients();renderWeekBoard();renderAnalytics();
 }
 function _anlyRows(arr,color){
-  if(!arr||!arr.length)return '<div class="empty">暂无</div>';
+  if(!arr||!arr.length)return '<div class="empty">还没有数据</div>';
   const max=Math.max(1,...arr.map(x=>x.n));
   return arr.slice(0,5).map(x=>'<div class="anly-row"><span class="anly-lbl" title="'+esc(x.k)+'">'+esc(x.k)+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.n/max*100)+'%;background:'+color+'"></div></div><span class="anly-num">'+x.n+'</span></div>').join('');
 }
@@ -2429,27 +2436,27 @@ function anlyDetail(kind){
   if(kind==='jp'){
     const rows=(a.jpByOs||[]).map(function(x){return {k:ANLY_DEV[x.k]||x.k,n:x.n};});
     openSheet('日本客户 · 用什么设备',
-      '<div class="anly-sub">共 '+(Number(jp.pv)||0)+' 次进入，今日 '+(Number(jp.todayPv)||0)+' 次。日本 IP + 日语浏览器 才算一次。</div>'+
-      (rows.length?anlyRowsHTML(rows,'var(--blue)'):'<div class="empty">还没有日本客户进来。<br/>有日本 IP 且日语浏览器访问时，这里会立刻出数。</div>'));
+      '<div class="anly-sub">一共 '+(Number(jp.pv)||0)+' 次到访，今天 '+(Number(jp.todayPv)||0)+' 次。日本 IP 且日语浏览器，才算一位日本客户。</div>'+
+      (rows.length?anlyRowsHTML(rows,'var(--blue)'):'<div class="anly-empty">还没有日本客户来过。<br/>等第一位日本客户点进链接，这里会马上有数字。</div>'));
   }else if(kind==='gat'){
     const gat=a.gat||{};
     const cRows=(a.gatByCountry||[]).map(function(x){return {k:anlyCC(x.k),n:x.n};});
     const dRows=(a.gatByOs||[]).map(function(x){return {k:ANLY_DEV[x.k]||x.k,n:x.n};});
     openSheet('港澳台 · 明细',
-      '<div class="anly-sub">共 '+(Number(gat.pv)||0)+' 次进入，今日 '+(Number(gat.todayPv)||0)+' 次。港澳台可开发，算客户。</div>'+
+      '<div class="anly-sub">一共 '+(Number(gat.pv)||0)+' 次到访，今天 '+(Number(gat.todayPv)||0)+' 次。港澳台是重点可开发市场，计入客户数。</div>'+
       (cRows.length?'<div class="anly-sub" style="margin-top:6px">按地区</div>'+anlyRowsHTML(cRows,'var(--cyan)'):'')+
       (dRows.length?'<div class="anly-sub" style="margin-top:12px">用什么设备</div>'+anlyRowsHTML(dRows,'var(--blue)'):'')+
-      (cRows.length?'':'<div class="empty">还没有港澳台访问。<br/>香港 / 澳门 / 台湾 IP + 中文浏览器 即计入。</div>'));
+      (cRows.length?'':'<div class="anly-empty">还没有港澳台的客户来过。<br/>香港、澳门、台湾的 IP 用中文浏览器打开，就会算进来。</div>'));
   }else if(kind==='cn'){
     const rows=(a.cnByOs||[]).map(function(x){return {k:ANLY_DEV[x.k]||x.k,n:x.n};});
     openSheet('中国（不算）',
-      '<div class="anly-sub">中国来源已归零，不计入客户数，只做参照。</div>'+
-      (Number(cn.pv)?anlyRowsHTML(rows,'var(--text-3)'):'<div class="empty">当前 0 次。国内访问不计入客户统计。</div>'));
+      '<div class="anly-sub">中国大陆的访问单独记着，好知道有多少是国内在看，但不算客户数。</div>'+
+      (Number(cn.pv)?anlyRowsHTML(rows,'var(--text-3)'):'<div class="anly-empty">还没有国内访问记录。</div>'));
   }else{
     const rows=(a.otherByCountry||[]).map(function(x){return {k:anlyCC(x.k),n:x.n};});
     openSheet('其他国家',
-      '<div class="anly-sub">共 '+(Number(ot.pv)||0)+' 次进入，今日 '+(Number(ot.todayPv)||0)+' 次。按国家看，每个国家一个数字。</div>'+
-      (rows.length?anlyRowsHTML(rows,'var(--violet)'):'<div class="empty">当前 0 次。</div>'));
+      '<div class="anly-sub">一共 '+(Number(ot.pv)||0)+' 次到访，今天 '+(Number(ot.todayPv)||0)+' 次。按国家分开看，默认三位，多的收在下面。</div>'+
+      (rows.length?anlyRowsHTML(rows,'var(--violet)'):'<div class="anly-empty">还没有其他国家的客户来过。</div>'));
   }
 }
 function paintAnalytics(a,note){
@@ -2462,10 +2469,18 @@ function paintAnalytics(a,note){
   const cn=a.cn||{pv:0,uv:0,todayPv:0,todayUv:0};
   const ot=a.other||{pv:0,uv:0,todayPv:0,todayUv:0};
   const card=function(k,lb,v,sub,color){return '<div class="anly-kpi" role="button" tabindex="0" aria-label="'+lb+' 明细" onclick="anlyDetail(\''+k+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();anlyDetail(\''+k+'\')}" style="padding:11px 9px"><div class="l" style="font-size:11px">'+lb+'</div><div class="v" style="color:'+color+';font-size:20px;margin:3px 0">'+(Number(v)||0)+'</div><div class="l" style="font-size:10.5px">'+sub+' ›</div></div>';};
-  $('analyticsKpi').innerHTML=card('jp','日本客户',jp.pv,'次进入','var(--blue)')+card('gat','港澳台',gat.pv,'次进入','var(--cyan)')+card('other','其他国家',ot.pv,'次进入','var(--violet)')+card('cn','中国大陆（不算）',cn.pv,'次进入','var(--text-3)');
-  $('anlyNote').innerHTML='数字是「进入次数」。今日：日本 '+(Number(jp.todayPv)||0)+' · 港澳台 '+(Number(gat.todayPv)||0)+' · 其他 '+(Number(ot.todayPv)||0)+' · 中国大陆 '+(Number(cn.todayPv)||0)+'。';
-  const last7=a.last7||[];const vals=last7.map(function(x){return Number(x.jp||0);});const mx=Math.max(1,...vals);
-  $('anlyTrend').innerHTML=last7.length?last7.map(function(x){var v=Number(x.jp||0);return '<div class="anly-row"><span class="anly-lbl" style="width:44px">'+esc(String(x.date||'').slice(5))+'</span><div class="anly-track"><div class="anly-fill" style="width:'+(v?Math.max(4,v/mx*100):2)+'%;background:'+(v?'var(--blue)':'var(--gray-100)')+'"></div></div><span class="anly-num">'+v+'</span></div>';}).join(''):'<div class="empty">暂无数据</div>';
+  $('analyticsKpi').innerHTML=card('jp','日本客户',jp.pv,'次到访','var(--blue)')+card('gat','港澳台',gat.pv,'次到访','var(--cyan)')+card('other','其他地区',ot.pv,'次到访','var(--violet)')+card('cn','中国大陆',cn.pv,'仅参考 · 不计入','var(--text-3)');
+  const cust=(Number(jp.pv)||0)+(Number(gat.pv)||0)+(Number(ot.pv)||0);
+  const ct=$('anlyTotal');
+  if(ct){ct.style.display='';ct.innerHTML='<span>累计</span><b>'+cust+'</b><span class="u">次客户到访</span>'+
+    '<span class="sep">|</span><span class="muted">中国大陆 '+(Number(cn.pv)||0)+' 次，不计入</span>';}
+  $('anlyNote').innerHTML='今天新增：日本 '+(Number(jp.todayPv)||0)+' · 港澳台 '+(Number(gat.todayPv)||0)+' · 其他地区 '+(Number(ot.todayPv)||0)+' · 中国大陆 '+(Number(cn.todayPv)||0)+'（不计入）';
+  const last7=a.last7||[];
+  const dayVal=function(x){return (Number(x.jp||0))+(Number(x.gat||0))+(Number(x.other||0));};
+  const mx=Math.max(1,...last7.map(dayVal));
+  const sum7=last7.reduce(function(t,x){return t+dayVal(x);},0);
+  $('anlyTrend').innerHTML=(last7.length&&sum7)?last7.map(function(x){var v=dayVal(x);
+    return '<div class="anly-row"><span class="anly-lbl" style="width:44px">'+esc(String(x.date||'').slice(5))+'</span><div class="anly-track"><div class="anly-fill" style="width:'+(v?Math.max(4,v/mx*100):0)+'%;background:'+(v?'var(--blue)':'transparent')+'"></div></div><span class="anly-num" style="color:'+(v?'var(--text)':'var(--hint)')+'">'+(v||'—')+'</span></div>';}).join(''):'<div class="anly-empty">最近 7 天还没有客户来访。<br/>把链接发给日本、港澳台的客户，或让广告跑起来，这里会一天天长出来。</div>';
   const dw=$('anlyDevWrap');if(dw)dw.style.display='none';
   $('analyticsUpdated').textContent=anaTime(a)+(note?' · '+note:'');
 }
@@ -2532,9 +2547,9 @@ function renderQuickStats(m){const s=getLocal(),el=$('homeQuickStats');if(!el)re
   el.innerHTML=items.map(i=>'<div class="qstat"><span class="qstat-ico">'+i.ico+'</span><div><div class="qstat-val">'+i.val+'</div><div class="qstat-lbl">'+i.lbl+'</div></div></div>').join('');
 }
 function stageDesc(st){return [
-  '个人身份起步：跑 10–20 单跨境电商短视频，分包给 3–5 个靠谱团队。门槛：≥3 客户复购、毛利率≥25%、改稿≤2 轮、尾款全收回。',
-  '注册公司 + 建 SOP（需求问卷 / brief / 交付规范 / 版本管理 / 验收 / 版权审核）+ 官网案例包。门槛：月度包月客户≥5 家、分包稳定、现金流为正。',
-  '招 AI 视频 / 剪辑 / 提示词 / 后期，沉淀工作流与素材库，拓展数字人与多语种配音。门槛：自有产能稳定承接 40–50% 以上订单。'][st-1];}
+  '一个人先跑通：做 10–20 单跨境短视频，执行分给 3–5 个固定团队。做到 3 家复购、毛利 25% 以上、改稿不超过 2 轮、尾款全部收回，这关就算过。',
+  '把一个人的活变成公司的活：注册主体，把需求问卷、brief、交付规范、验收和版权审核写成 SOP，官网挂上案例。月费客户稳定 5 家以上、分包不掉链子、现金流为正，再往下走。',
+  '自己养产能：招 AI 视频、剪辑、提示词和后期，把工作流和素材库沉淀下来，再拓数字人与多语种配音。自有团队能稳定吃掉 40–50% 的订单，就算站稳。'][st-1];}
 function setStage(n){const s=getLocal();s.stage=n;setLocal(s);pushLater();renderHome();toast('已切换到'+['验证期','公司化期','自建期'][n-1]);}
 
 /* ── 成交客户：有订单才进客户管理；级别＝公司规模＋订单量 ── */
@@ -2651,7 +2666,7 @@ function saveAgent(id){const name=$('a-name').value.trim();if(!name){toast('请�
   setLocal(s);pushLater();closeModal();renderAgents();toast('已保存');}
 function setAgentStatus(id,v){const s=getLocal(),a=agentsOf(s).filter(x=>x.id===id)[0];if(!a)return;a.status=v;a.updatedAt=nowStr();setLocal(s);pushLater();renderAgents();toast('状态：'+v);}
 function delAgent(id){showConfirm('删除代理店','删除后该记录无法恢复。').then(ok=>{if(!ok)return;const s=getLocal();s.agents=agentsOf(s).filter(x=>x.id!==id);setLocal(s);pushLater();renderAgents();toast('已删除');});}
-function exportAgentsExcel(){const s=getLocal();if(!agentsOf(s).length){toast('暂无代理店数据');return;}loadXLSX(()=>doExportAgents());}
+function exportAgentsExcel(){const s=getLocal();if(!agentsOf(s).length){toast('还没有代理店数据');return;}loadXLSX(()=>doExportAgents());}
 function doExportAgents(){const s=getLocal();
   const head=['代理店','类型','国家','状态','应募入口','邮箱','联系人','来源','来源链接','抓取日','备注'];
   const rows=agentsOf(s).map(a=>[a.name,a.type||'',countryLabel(a.country),a.status||'',a.entry||'',a.email||'',a.contact||'',a.source||'',a.sourceUrl||'',a.capturedAt||'',a.note||'']);
@@ -2832,7 +2847,7 @@ function renderVendors(){
       '<div class="row-actions"><select class="mini-btn" style="padding:4px 8px" onchange="setVendorStatus(\''+v.id+'\',this.value)" title="改合作状态">'+
         V_STATUS.map(x=>'<option '+(v.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select>'+
       '<button class="mini-btn" onclick="openEditVendor(\''+v.id+'\')">编辑</button><button class="mini-btn d" onclick="delVendor(\''+v.id+'\')">删除</button></div></div>';
-  }).join(''):'<div class="empty">暂无分包商<br/>早期只分包不养人，先测 3–5 个团队</div>';
+  }).join(''):'<div class="empty">还没有分包商。<br/>早期不养人，先试 3–5 个固定团队。</div>';
 }
 
 function renderPortfolio(){const s=getLocal();
@@ -3009,7 +3024,7 @@ function renderMeetings(){const s=getLocal(),ms=s.meetings.slice().sort((a,b)=>{
     ((m.topics&&m.topics.length)?'<div class="item-note"><b>议题：</b>'+m.topics.map(esc).join(' / ')+'</div>':'')+
     (m.conclusion?'<div class="item-note"><b>结论：</b>'+esc(m.conclusion)+'</div>':'')+
     '<div class="row-actions"><button class="mini-btn" onclick="openEditMeeting(\''+m.id+'\')">编辑</button><button class="mini-btn d" onclick="delMeeting(\''+m.id+'\')">删除</button></div></div>';
-  }).join(''):'<div class="empty"><div class="empty-ico">◷</div>暂无会议记录<br/>点右上角 ＋ 新增，可开启会前提醒</div>';
+  }).join(''):'<div class="empty"><div class="empty-ico">◷</div>还没有会议记录。<br/>点右上角 ＋ 记一场，还能设会前提醒。</div>';
 }
 /* ═══ ROADMAP ═══ */
 function renderRoadmap(){const s=getLocal();const color={g:'green',o:'gold',p:'purple'};
@@ -3154,7 +3169,7 @@ function renderGameAcc(){if(CU!==OWNER)return;const s=getLocal();let gs=s.gameAc
       '<div class="ga-card-bottom-item"><span class="ga-card-bottom-label">密保</span><span class="ga-card-bottom-val">'+esc(g.phone||'-')+'</span></div>'+
       '<div class="ga-card-bottom-item"><span class="ga-card-bottom-label">成本</span><span class="ga-card-bottom-val">¥'+(g.cost||0)+(g.sellPrice!=null?' → ¥'+g.sellPrice:'')+'</span></div>'+
       (g.note?'<div class="ga-card-bottom-item" style="grid-column:1/-1"><span class="ga-card-bottom-label">备注</span><span style="color:var(--sub)">'+esc(g.note)+'</span></div>':'')+'</div></div>';};
-  $('gameaccList').innerHTML=gs.length?gs.map(build).join(''):'<div class="empty">暂无游戏账号</div>';
+  $('gameaccList').innerHTML=gs.length?gs.map(build).join(''):'<div class="empty">还没有存账号。</div>';
   $('incomeList').innerHTML=inc.length?'<table class="income-table"><thead><tr><th>日期</th><th>金额</th><th>手续费</th><th>到手</th></tr></thead><tbody>'+inc.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(r=>'<tr><td>'+esc(r.date)+'</td><td>'+fmtMoney(r.amount)+'</td><td>'+fmtMoney(r.fee)+'</td><td style="color:#4ade80">'+fmtMoney(r.net)+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">暂无收入记录</div>';
 }
 function toggleGaPwd(id,pwd){const el=$('gpwd-'+id);el.textContent=el.textContent.includes('•')?(pwd||'—'):'••••••••';}
@@ -3848,7 +3863,7 @@ function computeRisk(){const s=getLocal(),list=[];const today=new Date();today.s
   const order={'高':0,'中':1,'低':2};list.sort((a,b)=>order[a.level]-order[b.level]);return list;
 }
 function renderRisk(){const el=$('homeRiskList');if(!el)return;const list=computeRisk();
-  if(!list.length){el.innerHTML='<div class="empty" style="padding:20px"><span class="empty-ico">✓</span>暂无风险项，节奏良好</div>';return;}
+  if(!list.length){el.innerHTML='<div class="empty" style="padding:20px"><span class="empty-ico">✓</span>目前没有风险项，节奏正常。</div>';return;}
   el.innerHTML=list.slice(0,12).map(r=>'<div class="risk-row"><span class="badge '+(r.level==='高'?'red':r.level==='中'?'gold':'gray')+'">'+r.level+'</span><div style="flex:1"><div style="font-size:12.5px;font-weight:650">'+esc(r.type)+' · '+esc(r.name)+'</div><div style="font-size:11.5px;color:var(--text-3);margin-top:3px">'+esc(r.issue)+' → '+esc(r.fix)+'</div></div><button class="mini-btn" onclick="'+r.act+'">处理</button></div>').join('');
   if($('riskCount'))$('riskCount').textContent=list.length;
 }
@@ -3856,7 +3871,7 @@ function renderNextActions(){const el=$('nextActions');if(!el)return;const s=get
   (s.clients||[]).forEach(c=>{if(c.nextFollow)arr.push({date:c.nextFollow,text:c.name+' · '+(c.nextAction||'回访跟进'),act:"openClientView('"+c.id+"')"});});
   (s.assignedTasks||[]).forEach(t=>{if(!t.done&&t.due)arr.push({date:t.due,text:t.title,act:"goPage('tasks')"});});
   arr.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-  if(!arr.length){el.innerHTML='<div class="empty" style="padding:20px">暂无待办行动</div>';return;}
+  if(!arr.length){el.innerHTML='<div class="empty" style="padding:20px">暂时没有要马上做的事。</div>';return;}
   el.innerHTML=arr.slice(0,10).map(x=>{const d=daysBetween(x.date);
     return '<div class="feed-item" style="cursor:pointer" onclick="'+x.act+'"><span class="feed-dot" style="background:'+(d<0?'var(--red)':'var(--blue)')+'"></span><div class="feed-body"><div class="feed-text">'+esc(x.text)+'</div><div class="feed-time">'+esc(x.date)+(d<0?' · 逾期'+Math.abs(d)+'天':d===0?' · 今天':' · '+d+'天后')+'</div></div></div>';
   }).join('');
@@ -3865,7 +3880,7 @@ function renderKeyClients(){const el=$('keyClients');if(!el)return;const s=getLo
   const key=(s.clients||[]).filter(c=>levelShort(c.level)==='S');
   const other=(s.clients||[]).filter(c=>levelShort(c.level)!=='S'&&['试单','付费','复购'].includes(c.status));
   const arr=key.concat(other).slice(0,6);
-  if(!arr.length){el.innerHTML='<div class="empty" style="padding:20px">暂无 S · 重点跟进客户<br/><span style="font-size:11px">客户一有回信会自动升级到 S 级</span></div>';return;}
+  if(!arr.length){el.innerHTML='<div class="empty" style="padding:20px">还没有 S 级客户。<br/><span style="font-size:11px">客户一有回信，会自动升到 S 级。</span></div>';return;}
   el.innerHTML=arr.map(c=>{const tq=(c.orders||[]).reduce((a,o)=>a+Number(o.quote||0),0);const k=levelShort(c.level);const sla=slaState(c);
     let foot='累计 '+fmtMoney(tq);
     if(k==='S')foot=sla&&sla.state==='over'?('⚠ 回复超时 '+sla.hours+'h · 立即回信'):sla&&sla.state==='ok'?('回信已用 '+(sla.hours||0)+'h · 24h 内答复'):'待回信 · 24h 内答复';
@@ -3889,7 +3904,7 @@ function applyKpiFilter(){const f=window._clientStatusFilter;if(f&&$('clientSear
 
 /* ── 导出 Excel / PDF ── */
 function exportClientsExcel(){const s=getLocal();
-  if(!(s.clients||[]).length){toast('暂无客户数据，无需导出');return;}
+  if(!(s.clients||[]).length){toast('还没有客户，不用导出');return;}
   loadXLSX(()=>doExportClients());}
 function doExportClients(){const s=getLocal();
   const head=['客户','平台/官网','国家','状态','类别','来源','开发阶段','归属人','发现人','下次回访','对接人','累计报价','综合毛利','切入点'];
@@ -3899,7 +3914,7 @@ function doExportClients(){const s=getLocal();
   XLSX.writeFile(wb,'AIVISTA_客户_'+todayStr()+'.xlsx');toast('已导出 Excel');addActivity('导出客户 Excel');
 }
 function exportLeadsExcel(){const s=getLocal();
-  if(!funnelList(s).length){toast('漏斗前段暂无客户，无需导出');return;}
+  if(!funnelList(s).length){toast('前面几层还没有客户，先不用导出');return;}
   loadXLSX(()=>doExportLeads());}
 function doExportLeads(){const s=getLocal();
   const head=['品牌','国家','官网','品类','在投广告','投放天数','素材类型','阶段','联系渠道','下一步日期','切入点'];
@@ -3979,7 +3994,7 @@ function exportICS(){const s=getLocal(),evs=[];
   (s.clients||[]).forEach(c=>{if(c.nextFollow)evs.push({title:'回访 · '+c.name,date:new Date(c.nextFollow+'T10:00:00'),dur:30,desc:c.note||''});});
   (s.tasks||[]).forEach(t=>{if(t.due&&t.status!=='done')evs.push({title:'待办 · '+t.title,date:new Date(t.due+'T09:00:00'),dur:30,desc:t.cat||''});});
   (s.assignedTasks||[]).forEach(t=>{if(t.due&&!t.done)evs.push({title:'任务 · '+t.title,date:new Date(t.due+'T09:00:00'),dur:30,desc:t.note||''});});
-  if(!evs.length){toast('暂无可导出的日程');return;}
+  if(!evs.length){toast('没有可导出的日程');return;}
   const fmt=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AIVISTA//Workbench//CN','CALSCALE:GREGORIAN'];
   evs.forEach(e=>{const end=new Date(e.date.getTime()+e.dur*60000);
