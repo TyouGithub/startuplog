@@ -15,9 +15,9 @@
 <meta name="application-name" content="AIVISTA"/>
 <link rel="preconnect" href="https://aivista-analytics.aivista.workers.dev" crossorigin/>
 <link rel="dns-prefetch" href="//aivista-analytics.aivista.workers.dev"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-059"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-059"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-059"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-060"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-060"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-060"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-059"/>
+<link rel="manifest" href="./manifest.json?v=20261220-060"/>
 <script>
 var VER = '20261220-061';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
@@ -796,7 +796,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-059" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-060" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -821,7 +821,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-059" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-060" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -3757,20 +3757,54 @@ function coolBadge(c){const d=leadCool(c);if(d===null)return '';
   if(d>=7)return '<div class="cell-sub"><span class="badge red" style="font-size:9px">已冷却 '+d+' 天</span></div>';
   if(d>=4)return '<div class="cell-sub"><span class="badge gold" style="font-size:9px">'+d+' 天未动</span></div>';
   return '<div class="cell-sub"><span class="badge gray" style="font-size:9px">'+(d===0?'今天有动作':d+' 天前')+'</span></div>';}
+/* 等云端 lastSync 变化：本机脚本抓完信会写 data.json 的 lastSync */
+async function waitCloudSync(before,ms){
+  const t0=Date.now();
+  while(Date.now()-t0<(ms||150000)){
+    await new Promise(r=>setTimeout(r,5000));
+    const cur=await ghFetch();
+    if(cur==='noauth')return 'noauth';
+    if(cur==='timeout'||cur==='error')continue;
+    const at=cur.value&&cur.value.lastSync;
+    if(at&&at!==before)return 'changed';
+  }
+  return 'timeout';
+}
+function isMacDesktop(){
+  const ua=navigator.userAgent||'';
+  if(/iPhone|iPad|iPod|Android/.test(ua))return false;
+  return /Macintosh/.test(ua)||/Mac OS X/.test(navigator.platform||'');
+}
 async function syncMailNow(){
   const btn=$('syncMailBtn');
   if(typeof pushOnce!=='function'){toast('当前版本不支持在线同步');return;}
+  const before=((getLocal()||{}).lastSync)||'';
   if(btn){btn.disabled=true;btn.textContent='↻ 同步中…';}
-  try{
-    const r=await pushOnce();
+  const finish=async(r)=>{
     if(r==='noauth'){toast('未登录云端，先点右上角同步图标配置令牌');return;}
     if(r==='neterr'||r==='timeout'){toast('网络不通，稍后再试（数据未变）');return;}
+    if(r==='revoked'){toast('这台设备的令牌已作废，去「设置 → 同步令牌」重新登记');return;}
     const d=getLocal();
     if(typeof renderHome==='function')renderHome();
     renderLeads();renderClients();updateSyncUI&&updateSyncUI();
     const st=d.lastSyncStats||{};
     toast('已更新：邮件同步至 '+(d.lastSync||'—')+
-      (st.sent!==undefined?'（今日发信 '+st.sent+' · 回信 '+st.reply+'）':''));
+      (st.sent!==undefined?'（今日发信 '+st.sent+' · 回信 '+st.reply+' · 线索 '+st.leads+'）':''));
+  };
+  try{
+    if(isMacDesktop()){
+      // ① 先唤起本机 AIVISTA同步.app（aivistasync:// → local_sync.sh → Gmail → 云端）
+      try{window.location.href='aivistasync://sync';}catch(e){}
+      toast('已唤起本机同步，正在抓 Gmail…约 40–90 秒，抓到会自动刷新');
+      const got=await waitCloudSync(before,150000);
+      if(got==='changed'){await finish(await pushOnce());return;}
+      if(got==='noauth'){toast('未登录云端，先点右上角同步图标配置令牌');return;}
+      toast('本机同步 150 秒没回音，先显示云端现有数据（可再点一次）');
+    }else{
+      // ② 手机 / 其他设备：直接取云端最新（同步由本机每 10 分钟自动跑）
+      toast('取云端最新…（这台设备唤不起本机，抓信由你的 Mac 自动跑）');
+    }
+    await finish(await pushOnce());
   }catch(e){
     toast('更新失败：'+(e&&e.message?e.message:'网络问题'));
   }finally{
@@ -3780,11 +3814,11 @@ async function syncMailNow(){
 function leadSyncLine(){
   const d=getLocal(),at=d.lastSync;
   const el=$('leadSyncAt');if(!el)return;
-  if(!at){el.innerHTML='邮件同步：尚未同步 · 点「↻ 更新邮件」拉最新（本机每 30 分钟也会自动同步一次）';return;}
+  if(!at){el.innerHTML='邮件同步：尚未同步 · 点「↻ 更新邮件」拉最新（Mac 上会立刻唤起本机抓信；本机每 10 分钟也会自动同步一次）';return;}
   const st=d.lastSyncStats||{};
   el.innerHTML='邮件同步：<b style="color:var(--text-2)">'+esc(at)+'</b> · 今日发信 '+(st.sent!==undefined?st.sent:'—')+
     ' / 回信 '+(st.reply!==undefined?st.reply:'—')+' · 线索 '+(st.leads!==undefined?st.leads:'—')+
-    (st.deals?' · 成交 '+st.deals:'')+' · 点「↻ 更新邮件」拉最新';
+    (st.deals?' · 成交 '+st.deals:'')+' · 点「↻ 更新邮件」：Mac 上立刻唤起本机抓信，手机只取云端最新';
 }
 function clearLeadFilters(){window._leadFilter='all';window._leadSrc='all';window._leadCool='all';leadCountryFilter='all';
   const sb=$('leadSearch');if(sb)sb.value='';window._lastLeadQ='';leadPage=1;renderLeads();toast('已清除全部筛选');}
