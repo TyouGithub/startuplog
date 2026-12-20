@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="manifest" href="./manifest.json?v=20261220-060"/>
 <script>
-var VER = '20261220-061';
+var VER = '20261220-062';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -3817,7 +3817,8 @@ function leadSyncLine(){
   if(!at){el.innerHTML='邮件同步：尚未同步 · 点「↻ 更新邮件」拉最新（Mac 上会立刻唤起本机抓信；本机每 10 分钟也会自动同步一次）';return;}
   const st=d.lastSyncStats||{};
   el.innerHTML='邮件同步：<b style="color:var(--text-2)">'+esc(at)+'</b> · 今日发信 '+(st.sent!==undefined?st.sent:'—')+
-    ' / 回信 '+(st.reply!==undefined?st.reply:'—')+' · 线索 '+(st.leads!==undefined?st.leads:'—')+
+    ' / 回信 '+(st.reply!==undefined?st.reply:'—')+
+    ((st.auto||st.bounce)?'（已剔自动回复 '+(st.auto||0)+' · 退信 '+(st.bounce||0)+'）':'')+' · 线索 '+(st.leads!==undefined?st.leads:'—')+
     (st.deals?' · 成交 '+st.deals:'')+' · 点「↻ 更新邮件」：Mac 上立刻唤起本机抓信，手机只取云端最新';
 }
 function clearLeadFilters(){window._leadFilter='all';window._leadSrc='all';window._leadCool='all';leadCountryFilter='all';
@@ -3867,7 +3868,7 @@ function openClientView(id){const s=getLocal(),c=s.clients.find(x=>x.id===id);if
   const nextDays=daysBetween(c.nextFollow),sla=slaState(c);
   const tlist=(c.touches||[]).slice().sort((x,y)=>String(x.date)<String(y.date)?1:-1).slice(0,12);
   const touchHtml=!tlist.length?'<div style="font-size:11.5px;color:var(--text-3)">还没有触点记录</div>':tlist.map(function(t){
-    return '<div class="dv-row"><span style="max-width:74%"><span class="badge '+(t.dir==='in'?'blue':'gray')+'" style="margin-right:6px">'+(t.dir==='in'?'回信':'发信')+'</span>'+esc(t.subject||'')+'<div style="font-size:11px;color:var(--text-3);margin-top:2px">'+esc(t.date||'')+' · '+esc(t.ch||'')+(t.note?' · '+esc(t.note):'')+'</div></span></div>';
+    return '<div class="dv-row"><span style="max-width:74%"><span class="badge '+(t.dir!=='in'?'gray':(t.kind==='auto'?'gold':(t.kind==='bounce'?'red':'blue')))+'" style="margin-right:6px">'+(t.dir!=='in'?'发信':(t.kind==='auto'?'自动回复':(t.kind==='bounce'?'退信':'回信')))+'</span>'+esc(t.subject||'')+'<div style="font-size:11px;color:var(--text-3);margin-top:2px">'+esc(t.date||'')+' · '+esc(t.ch||'')+(t.note?' · '+esc(t.note):'')+'</div></span></div>';
   }).join('');
   openSheet('客户 · '+c.name,
     '<div class="dv-head"><div><div style="font-size:17px;font-weight:750">'+esc(c.name)+'</div><div style="font-size:11.5px;color:var(--text-3);margin-top:4px">'+esc(c.platform||'')+(c.country?' · '+esc(c.country):'')+'</div></div><span class="badge '+(cmStatus(c.status))+'">'+esc(c.status||'—')+'</span></div>'+
