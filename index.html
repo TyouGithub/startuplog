@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="manifest" href="./manifest.json?v=20261220-059"/>
 <script>
-var VER = '20261220-060';
+var VER = '20261220-061';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -1670,6 +1670,13 @@ function getLocal(){try{
   if(!d._countryV1){(d.clients||[]).forEach(function(c){if(c&&!c.country)c.country='JP';});d._countryV1=true;dirty=true;}
   // 一次性迁移：补入团队默认公用账号（仅当从未初始化过）
   if(!d._paSeeded){d.publicAccounts=(d.publicAccounts&&d.publicAccounts.length)?d.publicAccounts:def.publicAccounts;d._paSeeded=true;dirty=true;}
+  /* 路线图四阶段迁移：老版本缺第 4 阶段「日本法人化」时补入，已有节点以用户删改为准 */
+  if(!d._roadmapV4){
+    if(Array.isArray(d.roadmap)&&!d.roadmap.find(x=>x.id==='r4')){
+      d.roadmap.push({id:'r4',dot:'b',label:'日本法人化',text:'日本市场稳定后在日设立法人，以法人名义签约开票，拓展本地渠道、扩大品牌知名度'});
+    }
+    d._roadmapV4=true;dirty=true;
+  }
   if(!d.memos||typeof d.memos!=='object'){d.memos={};dirty=true;}
   /* 分包商 2.0 迁移：状态口径统一（备选→洽谈中、停用→已结束），并补默认按分钟计价 */
   if(!d._vendorV2){
