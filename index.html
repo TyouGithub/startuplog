@@ -13,9 +13,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="AIVISTA"/>
 <meta name="application-name" content="AIVISTA"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-046"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-046"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-046"/>
+<link rel="preconnect" href="https://aivista-analytics.aivista.workers.dev" crossorigin/>
+<link rel="dns-prefetch" href="//aivista-analytics.aivista.workers.dev"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-047"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-047"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-047"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -25,9 +27,9 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-046"/>
+<link rel="manifest" href="./manifest.json?v=20261220-047"/>
 <script>
-var VER = '20261220-046';
+var VER = '20261220-047';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -770,7 +772,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-046" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261220-047" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -795,7 +797,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-046" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261220-047" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
@@ -2354,6 +2356,60 @@ function _anlyRows(arr,color){
   const max=Math.max(1,...arr.map(x=>x.n));
   return arr.slice(0,5).map(x=>'<div class="anly-row"><span class="anly-lbl" title="'+esc(x.k)+'">'+esc(x.k)+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.n/max*100)+'%;background:'+color+'"></div></div><span class="anly-num">'+x.n+'</span></div>').join('');
 }
+/* ═══ 网站访问统计：本机缓存秒开 → 同源快照（./analytics/stats.json）→ worker 兜底 ═══
+   背景：worker 域（*.workers.dev）在国内常被阻断，直接请求要等 20 秒以上才超时。
+   现在先画缓存，再后台刷新；快照由 GitHub Actions 每 15 分钟从 worker 抓一次写到本站同源，国内秒开。 */
+const ANLY_CACHE_KEY='av_anly_cache_v1';
+const ANLY_SNAPSHOT='./analytics/stats.json';
+let _anlyBusy=false,_anlyLastTry=0,_anlyRetryTimer=null,_anlyTimerOn=false;
+function anlyCacheGet(){try{const o=JSON.parse(localStorage.getItem(ANLY_CACHE_KEY)||'null');return (o&&o.d)?o:null;}catch(e){return null;}}
+function anlyCacheSet(a){try{localStorage.setItem(ANLY_CACHE_KEY,JSON.stringify({d:a,at:Date.now()}));}catch(e){}}
+function anlyFetch(url,ms){
+  const ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  const t=setTimeout(function(){try{if(ctl)ctl.abort();}catch(e){}},ms||8000);
+  return fetch(url,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(j){clearTimeout(t);if(!j||typeof j!=='object')throw new Error('empty');return j;})
+    .catch(function(e){clearTimeout(t);throw e;});
+}
+function anaTime(a){const up=a&&a.updated?new Date(a.updated):null;return up&&!isNaN(up.getTime())?'更新于 '+up.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):'';}
+function paintAnalytics(a,note){
+  if(!a)return;
+  const body=$('analyticsBody'),empty=$('analyticsEmpty');if(!body||!empty)return;
+  body.style.display='';empty.style.display='none';
+  const kpis=[['总浏览',a.totalPv||0,'PV','var(--blue)'],['独立访客',a.uv||0,'UV','var(--violet)'],['今日浏览',a.todayPv||0,'PV','var(--cyan)'],['今日访客',a.todayUv||0,'UV','var(--gold)']];
+  $('analyticsKpi').innerHTML=kpis.map(function(k){return '<div class="anly-kpi"><div class="l">'+k[0]+'</div><div class="v" style="color:'+k[3]+'">'+k[1]+'</div><div class="l">'+k[2]+'</div></div>';}).join('');
+  const last7=a.last7||[];const maxPv=Math.max(1,...last7.map(function(x){return x.pv;}));
+  $('anlyTrend').innerHTML=last7.length?last7.map(function(x){return '<div class="anly-row"><span class="anly-lbl">'+esc(String(x.date||'').slice(5))+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.pv/maxPv*100)+'%;background:var(--blue)"></div></div><span class="anly-num">'+x.pv+'</span></div>';}).join(''):'<div class="empty">暂无数据</div>';
+  const vids=a.byVideo||[];const maxV=Math.max(1,...vids.map(function(x){return x.n;}));
+  $('anlyVideos').innerHTML=vids.length?vids.slice(0,6).map(function(x){return '<div class="anly-row"><span class="anly-lbl" title="'+esc(x.title||x.id)+'">'+esc(x.title||x.id)+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.n/maxV*100)+'%;background:var(--violet)"></div></div><span class="anly-num">'+x.n+'</span></div>';}).join(''):'<div class="empty">还没有样片点击记录</div>';
+  $('anlyDev').innerHTML=_anlyRows(a.byOs,'var(--cyan)')+_anlyRows(a.byBrowser,'var(--blue)');
+  $('anlySource').innerHTML=_anlyRows(a.bySource,'var(--gold)')+_anlyRows(a.byLang,'var(--sub)');
+  $('analyticsUpdated').textContent=anaTime(a)+(note?' · '+note:'');
+}
+function loadAnalytics(force){
+  if(_anlyBusy)return;
+  const now=Date.now();
+  if(!force&&now-_anlyLastTry<45000)return;
+  _anlyBusy=true;_anlyLastTry=now;
+  anlyFetch(ANLY_SNAPSHOT,6000).then(function(a){
+    if(typeof a.totalPv!=='number')throw new Error('bad snapshot');return a;
+  }).catch(function(){return anlyFetch(ANALYTICS_URL+'?t='+now,9000);}).then(function(a){
+    _anlyBusy=false;anlyCacheSet(a);paintAnalytics(a,'');
+    if(_anlyRetryTimer){clearTimeout(_anlyRetryTimer);_anlyRetryTimer=null;}
+  }).catch(function(){
+    _anlyBusy=false;
+    const c=anlyCacheGet();
+    if(c){paintAnalytics(c.d,'数据为缓存，后台重试中');}
+    else{
+      const body=$('analyticsBody'),empty=$('analyticsEmpty');
+      if(body&&empty){body.style.display='none';empty.style.display='block';
+        empty.innerHTML='<div class="empty">统计服务暂时连不上（海外中转在国内不稳定），会在后台自动重试。</div>';}
+    }
+    if(!_anlyRetryTimer)_anlyRetryTimer=setTimeout(function(){_anlyRetryTimer=null;loadAnalytics(true);},120000);
+  });
+}
 function renderAnalytics(){
   const body=$('analyticsBody'),empty=$('analyticsEmpty');if(!body||!empty)return;
   if(!/^https:\/\/(script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec|[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev[^ ]*)\/?$/i.test(ANALYTICS_URL)){
@@ -2361,20 +2417,16 @@ function renderAnalytics(){
     empty.innerHTML='<div class="empty">统计后端尚未部署：回填中转地址后，这里会显示访客、热门样片与来源分布。</div>';
     return;
   }
-  fetch(ANALYTICS_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(a){
-    if(!a)throw 0;
-    body.style.display='';empty.style.display='none';
-    const kpis=[['总浏览',a.totalPv||0,'PV','var(--blue)'],['独立访客',a.uv||0,'UV','var(--violet)'],['今日浏览',a.todayPv||0,'PV','var(--cyan)'],['今日访客',a.todayUv||0,'UV','var(--gold)']];
-    $('analyticsKpi').innerHTML=kpis.map(function(k){return '<div class="anly-kpi"><div class="l">'+k[0]+'</div><div class="v" style="color:'+k[3]+'">'+k[1]+'</div><div class="l">'+k[2]+'</div></div>';}).join('');
-    const last7=a.last7||[];const maxPv=Math.max(1,...last7.map(function(x){return x.pv;}));
-    $('anlyTrend').innerHTML=last7.length?last7.map(function(x){return '<div class="anly-row"><span class="anly-lbl">'+esc(x.date.slice(5))+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.pv/maxPv*100)+'%;background:var(--blue)"></div></div><span class="anly-num">'+x.pv+'</span></div>';}).join(''):'<div class="empty">暂无数据</div>';
-    const vids=a.byVideo||[];const maxV=Math.max(1,...vids.map(function(x){return x.n;}));
-    $('anlyVideos').innerHTML=vids.length?vids.slice(0,6).map(function(x){return '<div class="anly-row"><span class="anly-lbl" title="'+esc(x.title||x.id)+'">'+esc(x.title||x.id)+'</span><div class="anly-track"><div class="anly-fill" style="width:'+Math.max(3,x.n/maxV*100)+'%;background:var(--violet)"></div></div><span class="anly-num">'+x.n+'</span></div>';}).join(''):'<div class="empty">还没有样片点击记录</div>';
-    $('anlyDev').innerHTML=_anlyRows(a.byOs,'var(--cyan)')+_anlyRows(a.byBrowser,'var(--blue)');
-    $('anlySource').innerHTML=_anlyRows(a.bySource,'var(--gold)')+_anlyRows(a.byLang,'var(--sub)');
-    const up=a.updated?new Date(a.updated):null;
-    $('analyticsUpdated').textContent=up?'更新于 '+up.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):'';
-  }).catch(function(){body.style.display='none';empty.style.display='block';empty.innerHTML='<div class="empty">统计数据暂不可用，稍后再试。</div>';});
+  const c=anlyCacheGet();
+  if(c)paintAnalytics(c.d,'本机缓存，正在刷新');
+  if(!_anlyTimerOn){
+    _anlyTimerOn=true;
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='visible'){loadAnalytics(true);}
+    });
+    setInterval(function(){if(document.visibilityState==='visible')loadAnalytics(false);},60000);
+  }
+  loadAnalytics(false);
 }
 function renderQuickStats(m){const s=getLocal(),el=$('homeQuickStats');if(!el)return;
   const mine=s.assignedTasks.filter(t=>t.to===CU&&!t.done).length;
