@@ -948,7 +948,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
 
   <!-- CLIENTS -->
   <div class="pg" id="pg-clients">
-    <div class="page-hdr"><div><div class="page-hdr-title">客户管理 · 成交客户</div><div class="page-hdr-sub">有订单才进客户管理 · 级别按「公司规模 + 订单量」自动评定 · 先看跟进台，再谈交付</div></div>
+    <div class="page-hdr"><div><div class="page-hdr-title">客户管理 · 成交客户</div><div class="page-hdr-sub">有订单才进客户管理 · 级别按「公司规模 + 订单量」自动评定 · 跟进台与客户表均每页 10 条</div></div>
       <div class="btn-row"><button class="mini-btn" onclick="recalcAllLevels()">↻ 重算级别</button><button class="mini-btn" onclick="exportClientsExcel()">⤓ Excel</button><button class="mini-btn" onclick="printView()">⤓ PDF</button></div>
     </div>
     <div class="quick-stats" id="clientKpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px"></div>
@@ -972,6 +972,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
       <div class="btn-row"><button class="mini-btn" onclick="exportLeadsExcel()">⤓ Excel</button><button class="mini-btn" onclick="printView()">⤓ PDF</button><button class="page-hdr-action" onclick="openLeadForm()">＋ 新增线索</button></div>
     </div>
     <div class="quick-stats" id="leadStats" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px"></div>
+    <div id="leadSrc" style="margin-bottom:14px"></div>
     <div style="margin-bottom:14px"><input id="leadSearch" placeholder="搜索品牌/官网/品类..." oninput="renderLeads()" style="padding:8px 12px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;width:260px;outline:none;background:var(--card)"/></div>
     <div id="leadList"></div>
   </div>
@@ -2408,7 +2409,7 @@ function autoLevel(c){if(!c)return c;const r=custScore(c);c.levelScore=r.total;i
 function recalcAllLevels(){const s=getLocal();let n=0;(s.clients||[]).forEach(c=>{if(hasOrder(c)){autoLevel(c);n++;}});setLocal(s);pushLater();renderClients();renderHome();toast('已按规模与订单重算 '+n+' 家客户级别');}
 /* ═══ 分页：客户管理 / 获客线索，每页 10 条 ═══ */
 const PAGE_SIZE=10;
-let clientPage=1,leadPage=1,_lastClientQ='',_lastLeadQ='';
+let clientPage=1,leadPage=1,followPage=1,_lastClientQ='',_lastLeadQ='';
 function clampPage(p,total){const pages=Math.max(1,Math.ceil((total||0)/PAGE_SIZE));return Math.min(Math.max(1,parseInt(p,10)||1),pages);}
 function pagerHtml(kind,total,page){
   if(!total||total<=PAGE_SIZE)return '';
@@ -2424,6 +2425,7 @@ function pagerHtml(kind,total,page){
     '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">'+btn('上一页',page-1,page<=1,false)+numHtml+btn('下一页',page+1,page>=pages,false)+'</div></div>';
 }
 function gotoPage(kind,p){
+  if(kind==='follow'){followPage=clampPage(p,(window._followTotal||0));renderFollowBoard();return;}
   if(kind==='clients'){clientPage=clampPage(p,(window._clientTotal||0));renderClients();}
   else{leadPage=clampPage(p,(window._leadTotal||0));renderLeads();}
   const el=document.getElementById(kind==='clients'?'clientList':'leadList');
@@ -2501,12 +2503,14 @@ function renderFollowBoard(){
   const box=$('followBoard');if(!box)return;const s=getLocal(),rows=followRows();
   const today=rows.filter(r=>r.d===0).length,over=rows.filter(r=>r.d!==null&&r.d<0).length,
         slaN=rows.filter(r=>r.sla&&r.sla.state==='over').length,week=rows.filter(r=>r.d!==null&&r.d>0&&r.d<=7).length;
-  if($('followBoardSub'))$('followBoardSub').textContent='共 '+rows.length+' 家在跟（含线索）· 优先级 P0 立即处理';
+  window._followTotal=rows.length;
+  followPage=clampPage(followPage,rows.length);
+  if($('followBoardSub'))$('followBoardSub').textContent='共 '+rows.length+' 家在跟（含线索）· 每页 '+PAGE_SIZE+' 条 · 按优先级排队';
   const chips=[['P0 逾期/超时',over+slaN,'var(--red)'],['今天到期',today,'var(--gold)'],['7 天内',week,'var(--blue)'],['在跟客户',rows.length,'var(--text-2)']];
   let html='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px">'+chips.map(x=>'<div style="background:var(--gray-50);border:1px solid var(--border2);border-radius:8px;padding:8px 10px"><div style="font-size:18px;font-weight:700;color:'+x[2]+'">'+x[1]+'</div><div style="font-size:10.5px;color:var(--text-3)">'+x[0]+'</div></div>').join('')+'</div>';
   if(!rows.length){box.innerHTML=html+'<div class="empty" style="padding:22px">还没有在跟客户 —— 先去「获客线索」捞人</div>';return;}
   html+='<table class="dtable"><thead><tr><th style="width:44px">优先</th><th>客户</th><th>阶段</th><th>上次触点</th><th>为什么现在动</th><th>下一步</th><th style="text-align:right">一键处理</th></tr></thead><tbody>';
-  rows.slice(0,12).forEach(r=>{const c=r.c;
+  rows.slice((followPage-1)*PAGE_SIZE,followPage*PAGE_SIZE).forEach(r=>{const c=r.c;
     html+='<tr'+(r.pri===1?' style="background:#fff5f5"':'')+'><td><span class="badge '+(r.pri===1?'red':r.pri===2?'gold':'gray')+'">P'+(r.pri-1)+'</span></td>'+
       '<td><div class="cell-strong" style="cursor:pointer;color:var(--blue)" onclick="openClientView(\''+c.id+'\')">'+esc(c.name)+'</div><div class="cell-sub">'+esc(levelShort(c.level))+' · '+esc(c.status)+'</div></td>'+
       '<td><span class="badge '+cmStatus(c.status)+'">'+esc(c.status)+'</span></td>'+
@@ -2515,8 +2519,7 @@ function renderFollowBoard(){
       '<td style="font-size:11.5px">'+esc(c.nextFollow||'未排')+'</td>'+
       '<td style="text-align:right"><button class="mini-btn p" onclick="openTouchForm(\''+c.id+'\')">记触点</button> <button class="mini-btn" onclick="delayFollow(\''+c.id+'\')">+1営業日</button> <button class="mini-btn" onclick="markReplied(\''+c.id+'\')">✓已回复</button></td></tr>';
   });
-  html+='</tbody></table>';
-  if(rows.length>12)html+='<div style="font-size:11px;color:var(--text-3);margin-top:8px">只显示前 12 条，其余按同一规则排队</div>';
+  html+='</tbody></table>'+pagerHtml('follow',rows.length,followPage);
   box.innerHTML=html;
 }
 function delayFollow(id){const s=getLocal(),c=s.clients.find(x=>x.id===id);if(!c)return;
@@ -3259,33 +3262,75 @@ function funnelList(s){return ((s&&s.clients)||[]).filter(c=>!((c.orders||[]).le
 function leadMetaOf(c){return (c&&c.leadMeta)||{};}
 const STAGE_LABEL={'触达':'已联系','已回复':'有回复'};
 function stageLabel(x){return STAGE_LABEL[x]||x;}
+function leadSite(c){
+  const m=leadMetaOf(c);let u=String(m.site||c.site||'').trim();
+  if(!u){
+    const p=String(c.platform||'').trim();
+    if(/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i.test(p))u=p;
+    else{const d=String((c.contact||'').split('@')[1]||'').toLowerCase();
+      if(d.indexOf('.')>0&&!/(gmail|outlook|yahoo|icloud|qq|163|foxmail|ocn|nifty|biglobe|docomo|softbank)/.test(d))u=d;}
+  }
+  if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+  return u;
+}
+function srcGroup(x){const v=String(x||'').trim();if(!v)return '未标注';
+  if(v.indexOf('自动入库')>=0)return '开发信自动入库';
+  if(v.indexOf('自主')>=0||v.indexOf('自我')>=0)return '自主开发';
+  return v;}
+function leadFirst(c){const ts=(c.touches||[]).filter(t=>t.date).sort((a,b)=>String(a.date).localeCompare(String(b.date)));return (ts[0]&&ts[0].date)||c.createdAt||'';}
+function leadLast(c){const ts=(c.touches||[]).filter(t=>t.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));return (ts[0]&&ts[0].date)||c.lastTouch||c.createdAt||'';}
 function renderLeads(){
-  const el=$('leadList');if(!el)return;const s=getLocal(),ls=funnelList(s);
+  const el=$('leadList');if(!el)return;const s=getLocal();const all=(s&&s.clients)||[];
+  const ls=all.filter(c=>!((c.orders||[]).length));
   const cnt={'待筛选':0,'待首触':0,'触达':0,'已回复':0,'报价中':0,'搁置':0};
   ls.forEach(l=>{cnt[l.status]=cnt[l.status]===undefined?0:cnt[l.status]+1;});
   if($('leadStats'))$('leadStats').innerHTML=[['待筛选',cnt['待筛选']],['待首触',cnt['待首触']],['已联系',cnt['触达']],['有回复',cnt['已回复']],['报价中',cnt['报价中']],['搁置',cnt['搁置']]]
     .map(x=>'<div class="qstat" style="cursor:pointer" onclick="filterLead(\''+x[0]+'\')"><div><div class="qstat-val">'+x[1]+'</div><div class="qstat-lbl">'+x[0]+'</div></div></div>').join('');
+
+  // 来源汇总：线索数 / 已回信 / 成交 / 成交率（按全部客户算，含已成交）
+  const srcMap={};
+  all.forEach(c=>{const g=srcGroup(c.source);const o=srcMap[g]||(srcMap[g]={n:0,rep:0,deal:0});
+    o.n++;if((c.orders||[]).length)o.deal++;else if(['已回复','报价中','试单'].includes(c.status))o.rep++;});
+  const srcRows=Object.entries(srcMap).sort((a,b)=>b[1].n-a[1].n);
+  const curSrc=window._leadSrc||'all';
+  if($('leadSrc')){
+    $('leadSrc').innerHTML='<div class="panel" style="padding:0"><div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px"><div style="font-size:12.5px;font-weight:700">来源与成交率</div><div style="font-size:11px;color:var(--text-3)">点一行筛选 · 成交率＝该来源成交客户 ÷ 该来源全部线索</div></div>'+
+      '<table class="dtable" style="margin-top:0"><thead><tr><th>来源</th><th style="width:90px">线索</th><th style="width:90px">已回信</th><th style="width:90px">成交</th><th style="width:150px">成交率</th></tr></thead><tbody>'+
+      srcRows.map(([g,o])=>{const rate=o.n?Math.round(o.deal/o.n*100):0;const on=curSrc===g;
+        return '<tr style="cursor:pointer'+(on?';background:var(--blue-50)':'')+'" onclick="filterLeadSrc('+JSON.stringify(g).replace(/"/g,'&quot;')+')"><td class="cell-strong">'+esc(g)+(on?' <span class="badge blue" style="font-size:9px">筛选中</span>':'')+'</td>'+
+          '<td class="mono">'+o.n+'</td><td class="mono">'+o.rep+'</td><td class="mono">'+o.deal+'</td>'+
+          '<td><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:5px;background:var(--gray-100,#eee);border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:'+rate+'%;background:'+(rate>0?'var(--green)':'var(--border)')+'"></i></div><span class="mono" style="font-size:11px">'+rate+'%</span></div></td></tr>';
+      }).join('')+'</tbody></table>'+(curSrc!=='all'?'<div style="padding:8px 14px 10px"><button class="mini-btn" onclick="filterLeadSrc(\'\')">× 清除来源筛选</button></div>':'')+'</div>';
+  }
+
   const q=($('leadSearch')&&$('leadSearch').value||'').trim().toLowerCase();
   const filter=window._leadFilter||'all';
-  let rows=ls.slice().sort((a,b)=>String(a.nextFollow||'9999')<String(b.nextFollow||'9999')?-1:1);
+  let rows=ls.slice().sort((a,b)=>String(leadLast(b)).localeCompare(String(leadLast(a))));
   if(filter!=='all')rows=rows.filter(l=>stageLabel(l.status)===filter||l.status===filter);
-  if(q)rows=rows.filter(l=>(l.name||'').toLowerCase().includes(q)||(leadMetaOf(l).site||'').toLowerCase().includes(q)||(l.contact||'').toLowerCase().includes(q)||(leadMetaOf(l).category||'').toLowerCase().includes(q));
+  if(curSrc!=='all')rows=rows.filter(l=>srcGroup(l.source)===curSrc);
+  if(q)rows=rows.filter(l=>(l.name||'').toLowerCase().includes(q)||String(leadSite(l)).toLowerCase().includes(q)||(l.contact||'').toLowerCase().includes(q)||(leadMetaOf(l).category||'').toLowerCase().includes(q));
   if(q!==_lastLeadQ){_lastLeadQ=q;leadPage=1;}
   window._leadTotal=rows.length;
   leadPage=clampPage(leadPage,rows.length);
   const rowsPage=rows.slice((leadPage-1)*PAGE_SIZE,leadPage*PAGE_SIZE);
   if(!rows.length){el.innerHTML='<div class="panel"><div class="empty"><span class="empty-ico">◌</span>没有在跟线索<br/>点右下角 ＋ 记录新线索；有订单的客户已进「客户管理」</div></div>';return;}
-  el.innerHTML='<div class="panel"><table class="dtable"><thead><tr><th>品牌 / 官网</th><th>品类</th><th>广告现状</th><th>阶段</th><th>下一步</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
-    rowsPage.map(l=>{const m=leadMetaOf(l);const d=daysBetween(l.nextFollow);
+  el.innerHTML='<div class="panel"><div style="padding:10px 14px 4px;font-size:11px;color:var(--text-3)">按最近动作倒序 · 最新的在最前</div>'+
+    '<table class="dtable"><thead><tr><th>品牌 / 官网</th><th style="width:120px">来源</th><th style="width:110px">阶段</th><th style="width:96px">首次联系</th><th style="width:96px">最近动作</th><th style="width:110px">下一步</th><th style="text-align:right">操作</th></tr></thead><tbody>'+
+    rowsPage.map(l=>{const m=leadMetaOf(l);const d=daysBetween(l.nextFollow);const site=leadSite(l);
       const stageSel=FUNNEL_ALL.map(x=>'<option value="'+x+'" '+(l.status===x?'selected':'')+'>'+esc(stageLabel(x))+'</option>').join('');
-      return '<tr><td><div class="cell-strong lead-lnk" style="cursor:pointer;color:var(--blue)" onclick="openClientView(\''+l.id+'\')">'+esc(l.name)+'</div><div class="cell-sub">'+(m.site?'<a href="'+safeUrl(m.site)+'" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">'+esc(String(m.site).replace(/^https?:\/\//,''))+' ↗</a>':esc(l.contact||'—'))+'</div></td>'+
-        '<td>'+esc(m.category||'—')+'</td>'+
-        '<td class="mono" style="font-size:11.5px">'+(m.adsCount?m.adsCount+' 条':'—')+(m.adsDays?' · '+m.adsDays+'天':'')+'</td>'+
+      const lt=leadLast(l);
+      return '<tr><td><div class="cell-strong lead-lnk" style="cursor:pointer;color:var(--blue)" onclick="openClientView(\''+l.id+'\')">'+esc(l.name)+'</div>'+
+        '<div class="cell-sub">'+(site?'<a href="'+safeUrl(site)+'" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:var(--blue)">'+esc(site.replace(/^https?:\/\//,'').replace(/\/$/,''))+' ↗</a>':esc(l.contact||'—'))+'</div>'+
+        '<div class="cell-sub" style="color:var(--text-3)">'+esc(m.category||'未分类')+(m.adsCount?' · 广告 '+m.adsCount+' 条':'')+'</div></td>'+
+        '<td style="font-size:11px">'+esc(srcGroup(l.source))+'</td>'+
         '<td><select class="q-sel" data-qset="clients" data-qid="'+l.id+'" data-qf="status" style="padding:4px 7px;border:1px solid var(--border);border-radius:6px;font-size:11.5px">'+stageSel+'</select></td>'+
+        '<td class="mono" style="font-size:11px">'+esc(String(leadFirst(l)).slice(0,10)||'—')+'</td>'+
+        '<td class="mono" style="font-size:11px">'+esc(String(lt).slice(0,10)||'—')+'</td>'+
         '<td style="font-size:11.5px">'+esc(l.nextFollow||'未排')+(d!==null&&d<0?'<div class="cell-sub" style="color:var(--red);font-weight:600">逾期 '+Math.abs(d)+' 天</div>':'')+'</td>'+
         '<td style="text-align:right"><button class="mini-btn p" onclick="openAddOrder(\''+l.id+'\')">＋订单</button> <button class="mini-btn" onclick="openLeadForm(\''+l.id+'\')">编辑</button> <button class="mini-btn" onclick="openClientView(\''+l.id+'\')">档案</button></td></tr>';
     }).join('')+'</tbody></table>'+pagerHtml('leads',rows.length,leadPage)+'</div>';
 }
+function filterLeadSrc(g){window._leadSrc=(g&&window._leadSrc!==g)?g:'all';leadPage=1;renderLeads();toast('来源：'+(window._leadSrc==='all'?'全部':window._leadSrc));}
 function filterLead(stage){window._leadFilter=(window._leadFilter===stage?'all':stage);leadPage=1;renderLeads();toast('筛选：'+(window._leadFilter==='all'?'全部':window._leadFilter));}
 function openLeadForm(id){const s=getLocal(),c=id?s.clients.find(x=>x.id===id):null;if(id&&!c)return;const m=leadMetaOf(c);
   const sel=(arr,cur)=>arr.map(x=>'<option value="'+x+'" '+(cur===x?'selected':'')+'>'+esc(stageLabel(x))+'</option>').join('');
