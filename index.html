@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="manifest" href="./manifest.json?v=20261220-060"/>
 <script>
-var VER = '20261221-063';
+var VER = '20261221-064';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -3820,7 +3820,7 @@ function leadSyncLine(){
     ' / 回信 '+(st.reply!==undefined?st.reply:'—')+
     ((st.auto||st.bounce)?'（已剔自动回复 '+(st.auto||0)+' · 退信 '+(st.bounce||0)+'）':'')+' · 线索 '+(st.leads!==undefined?st.leads:'—')+
     (st.deals?' · 成交 '+st.deals:'')+' · 点「↻ 更新邮件」：Mac 上立刻唤起本机抓信，手机只取云端最新'+
-    (d.lastEnrich&&d.lastEnrich.at?'　｜　上次自动补品类/渠道 <b style="color:var(--text-2)">'+esc(d.lastEnrich.at)+'</b>（品牌 '+(d.lastEnrich.brand||0)+' · 品类 '+(d.lastEnrich.cat||0)+' · 渠道 '+(d.lastEnrich.ch||0)+'）':'')+
+    (d.lastEnrich&&d.lastEnrich.at?'　｜　自动判定：品类 <b style="color:var(--text-2)">'+(d.lastEnrich.cat||0)+'</b> 家 · 渠道 <b style="color:var(--text-2)">'+(d.lastEnrich.ch||0)+'</b> 家':'')+
     '<div class="cell-sub">品类与来源渠道随发信自动判定：先看开发信主题/正文，再抓官网 title；标「自动 / 推定」的是机器判的，点编辑可以改。</div>';
 }
 function clearLeadFilters(){window._leadFilter='all';window._leadSrc='all';window._leadCool='all';leadCountryFilter='all';
