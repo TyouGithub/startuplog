@@ -15,9 +15,9 @@
 <meta name="application-name" content="AIVISTA"/>
 <link rel="preconnect" href="https://aivista-analytics.aivista.workers.dev" crossorigin/>
 <link rel="dns-prefetch" href="//aivista-analytics.aivista.workers.dev"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261220-060"/>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261220-060"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261220-060"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261221-062"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261221-062"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261221-062"/>
 <title>AIVISTA · 工作台</title>
 <meta name="description" content="AIVISTA Team 协作工作台：客户与线索管理、获客漏斗、任务会议、合规风控与业务指标一屏掌握。"/>
 <meta property="og:title" content="AIVISTA · 工作台"/>
@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="manifest" href="./manifest.json?v=20261220-060"/>
+<link rel="manifest" href="./manifest.json?v=20261221-062"/>
 <script>
 var VER = '20261221-064';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
@@ -302,7 +302,7 @@ a{color:inherit;text-decoration:none}
 .fbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
 .fbtn{padding:6px 14px;border-radius:20px;font-size:12px;background:var(--card);color:var(--text-2);border:1px solid var(--border);font-weight:550;transition:all .14s}
 .fbtn:hover{border-color:var(--blue);color:var(--blue)}
-.fbtn.on{background:var(--text);color:#fff;border-color:var(--text);font-weight:600}
+.fbtn.on{background:var(--blue-50);color:var(--blue);border-color:var(--blue);font-weight:650}
 
 /* list item */
 .item{padding:15px 17px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;transition:box-shadow .15s,border-color .15s}
@@ -701,7 +701,6 @@ body{letter-spacing:0;text-rendering:optimizeLegibility}
 .mini-btn:active{transform:translateY(.5px)}
 .btn-p:hover{background:var(--blue-hover)}
 .btn-p:active{transform:translateY(.5px)}
-.fbtn:hover{border-color:var(--border-strong);color:var(--text)}
 .lbtn:hover{filter:brightness(1.04)}
 .lbtn:active{transform:translateY(.5px)}
 .sb-item{border-radius:9px;transition:background .14s,color .14s}
@@ -786,6 +785,21 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
 .lcloud{text-align:center;margin-top:12px}
 .llink{background:none;border:none;padding:2px 4px;color:var(--blue);font-size:12px;font-family:inherit;cursor:pointer}
 .llink:hover{text-decoration:underline}
+
+/* ===== 按钮交互统一（2026-12-21）：选中＝淡蓝底蓝字，指针停留也始终可读 ===== */
+.fbtn{cursor:pointer;transition:background .16s,border-color .16s,color .16s,transform .1s}
+.fbtn:hover{background:var(--gray-100);border-color:var(--border-strong);color:var(--text)}
+.fbtn.on,.fbtn.on:hover{background:var(--blue-50);color:var(--blue);border-color:var(--blue);font-weight:650}
+.fbtn.on:hover{background:var(--blue-100)}
+.fbtn:active{transform:scale(.985)}
+.btn,.lbtn,.page-hdr-action,.mini-btn,.fab{transition:background .16s,border-color .16s,box-shadow .16s,color .16s,transform .1s}
+.btn-p:hover,.lbtn:hover,.page-hdr-action:hover,.fab:hover{background:var(--blue-hover);box-shadow:0 6px 18px rgba(37,99,235,.24)}
+.btn-p:active,.lbtn:active,.page-hdr-action:active,.fab:active{transform:scale(.99);box-shadow:0 2px 8px rgba(37,99,235,.2)}
+.btn-o:hover{background:var(--gray-100);border-color:var(--border-strong)}
+.mini-btn:active,.btn-o:active{transform:scale(.985)}
+:is(.btn,.mini-btn,.fbtn,.lbtn,.page-hdr-action,.tb-icon,.fab,.llink,.anly-more):focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+[data-theme="dark"] .fbtn:hover{background:var(--gray-100)}
+[data-theme="dark"] .btn-o:hover{background:var(--gray-100)}
 </style>
 </head>
 <body>
@@ -796,7 +810,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="login-grid"></div>
   <div class="lcard">
     <div class="lcard-hero">
-      <div class="lcard-mark"><img src="./icon192.png?v=20261220-060" alt="AIVISTA"/></div>
+      <div class="lcard-mark"><img src="./icon192.png?v=20261221-062" alt="AIVISTA"/></div>
       <div class="lcard-title">AIVISTA<span>工作台</span></div>
       <div class="lcard-sub">AI VIDEO · GLOBAL BUSINESS</div>
     </div>
@@ -821,7 +835,7 @@ body:has(.overlay.show) .notify-pop,body:has(.cdialog.show) .notify-pop{display:
   <div class="sb-backdrop" id="sbBackdrop" onclick="toggleMobileNav(false)"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo"><img src="./icon192.png?v=20261220-060" alt=""/></div>
+      <div class="sb-logo"><img src="./icon192.png?v=20261221-062" alt=""/></div>
       <div class="sb-brand-txt"><b>AIVISTA</b><span>工作台</span></div>
     </div>
     <nav class="sb-nav" id="sbNav">
