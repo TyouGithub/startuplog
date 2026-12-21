@@ -3,197 +3,402 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="theme-color" content="#FBF9F5"/>
-<meta name="description" content="AIVISTA — 商品写真からSNS広告用ショート動画を制作。AI Video Production for brands worldwide."/>
+<meta name="theme-color" content="#0B0D13"/>
+<meta name="description" content="AIVISTA — 商品写真からSNS広告用ショート動画を制作。生成AI×実写、15秒から。日本語字幕・縦型9:16/横型16:9対応。"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="AIVISTA"/>
-<meta property="og:title" content="AIVISTA · 商品写真を、動く広告へ。"/>
-<meta property="og:description" content="商品写真と生成AIで、SNS広告用のショート動画を制作します（尺は15秒を基準に調整）。自主制作サンプルを掲載。"/>
+<meta property="og:title" content="AIVISTA · 商品写真を、指が止まるショート動画へ。"/>
+<meta property="og:description" content="商品写真と生成AIで、SNS広告用のショート動画を制作します。制作サンプル・料金の目安はこちら。"/>
 <meta property="og:url" content="https://tyougithub.github.io/startuplog/showcase.html"/>
 <meta property="og:image" content="https://tyougithub.github.io/startuplog/icon512.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <title>AIVISTA · Showreel</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261218-027"/>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261218-027"/>
-<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261218-027"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./icon32.png?v=20261221-064"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261221-064"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261221-064"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"AIVISTA","email":"aivista.business@gmail.com","url":"https://tyougithub.github.io/startuplog/showcase.html","areaServed":"JP","knowsLanguage":["ja","zh","en"],"priceRange":"JPY 29,800 - 248,000","description":"AI-assisted short social-ad video production for Japanese brands: product photos to vertical/horizontal ads with Japanese subtitles."}
+</script>
 <style>
 :root{
-  --paper:#FBF9F5;--paper-2:#F4F1EA;--ink:#14161A;--ink-2:#54575E;--ink-3:#8B8E95;
-  --gold:#B08D57;--gold-2:#C9A86A;--line:rgba(20,22,26,.10);--line-2:rgba(20,22,26,.06);
+  --paper:#FAF7F1;--paper-2:#F2EDE3;--white:#FFFDF8;
+  --ink:#16181D;--ink-2:#4C505A;--ink-3:#8B8E97;
+  --night:#0B0D13;--night-2:#12151D;--night-3:#1A1E29;
+  --gold:#B08D57;--gold-2:#D3B57E;--gold-3:#E7D3A3;
+  --gold-grad:linear-gradient(115deg,#B08D57 0%,#E7D3A3 48%,#C9A86A 78%,#9C7A48 100%);
+  --line:rgba(22,24,29,.10);--line-2:rgba(22,24,29,.06);--line-d:rgba(247,244,238,.12);
   --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Songti SC","Noto Serif JP",Georgia,"Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Yu Gothic",Meiryo,"PingFang SC","Microsoft YaHei",sans-serif;
-  --max:1080px;--ease:cubic-bezier(.22,.61,.36,1);
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --max:1200px;--ease:cubic-bezier(.22,.61,.36,1);
+  --r-lg:22px;--r:16px;--r-sm:11px;--pill:999px;
+  --shadow:0 30px 70px -34px rgba(20,22,26,.38);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-/* 中文用简体宋体/黑体，避免与日文字体逐字混排造成笔画风格不一 */
-html[lang^="zh"]{--serif:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
-  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif}
-html[lang^="zh"] .hero h1,html[lang^="zh"] .foot-cta h3,html[lang^="zh"] .empty h3,html[lang^="zh"] .card-title{letter-spacing:.03em;font-weight:500}
-.cjk-pn{display:inline-block;margin-right:-.34em}
-.pn-j{display:inline-block;margin-right:-.2em}
 html{scroll-behavior:smooth}
+html[lang^="zh"]{--serif:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;--sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif}
+html[lang^="zh"] h1,html[lang^="zh"] h2,html[lang^="zh"] h3,.zh-heavy{font-weight:600}
 body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 70% at 50% -10%,rgba(176,141,87,.055),transparent 62%)}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 32px;position:relative;z-index:1}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(110% 60% at 50% -8%,rgba(176,141,87,.07),transparent 60%)}
+img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-::selection{background:rgba(176,141,87,.22)}
+button{font-family:inherit}
+::selection{background:rgba(176,141,87,.25)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px;position:relative;z-index:1}
+section{scroll-margin-top:84px}
 .serif{font-family:var(--serif)}
 
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13.5px;font-weight:600;letter-spacing:.05em;padding:15px 27px;border-radius:var(--pill);cursor:pointer;border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,color .25s,border-color .25s;white-space:nowrap;line-height:1.2}
+.btn svg{width:15px;height:15px}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-gold{background:var(--gold-grad);background-size:160% 100%;color:#241B08;box-shadow:0 18px 38px -16px rgba(176,141,87,.75),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-gold:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 26px 50px -18px rgba(176,141,87,.85)}
+.btn-ghost{border-color:rgba(247,244,238,.30);color:var(--white);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{border-color:var(--gold-2);color:var(--gold-3);background:rgba(201,168,106,.10)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.btn-line{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.btn-outline-gold{border-color:rgba(211,181,126,.55);color:var(--gold-2);background:transparent}
+.btn-outline-gold:hover{background:rgba(201,168,106,.12);border-color:var(--gold-2)}
+.btn-block{width:100%}
+.btn-sm{padding:11px 19px;font-size:12px}
+
+/* ── promo bar ── */
+.promo{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;font-size:12px;letter-spacing:.05em;padding:9px 16px;color:#241B08;background:linear-gradient(90deg,#A8844C,#DDBF86 48%,#A8844C);background-size:220% 100%;animation:sheen 11s linear infinite;font-weight:600;position:relative;z-index:60}
+.promo .p-badge{background:#241B08;color:var(--gold-3);border-radius:var(--pill);padding:2.5px 10px;font-size:10px;letter-spacing:.16em;font-weight:700}
+.promo .p-cta{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.promo:hover .p-cta{text-decoration-thickness:2px}
+@keyframes sheen{to{background-position:-220% 0}}
+
 /* ── header ── */
-header{position:sticky;top:0;z-index:50;background:rgba(251,249,245,.82);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line-2)}
-.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.2em;font-size:14px;color:var(--ink)}
-.logo img{width:32px;height:32px;border-radius:9px;box-shadow:0 1px 2px rgba(10,12,18,.14),0 10px 20px -14px rgba(10,12,18,.5)}
-.logo .sub{display:block;font-size:8.5px;color:var(--ink-3);font-weight:500;letter-spacing:.34em;text-transform:uppercase;margin-top:4px}
-.hd-right{display:flex;align-items:center;gap:22px}
-.lang{display:flex;align-items:center;gap:14px}
-.lang button{position:relative;display:inline-flex;align-items:center;height:fit-content;align-self:center;line-height:1.1;border:none;background:none;padding:0 0 6px;border-bottom:1px solid transparent;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--ink-3);cursor:pointer;transition:color .25s var(--ease),border-color .25s var(--ease)}
+header{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.80);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+header.scrolled{border-bottom-color:var(--line-2);box-shadow:0 10px 34px -22px rgba(20,22,26,.4)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.22em;font-size:14px;color:var(--ink)}
+.logo img{width:34px;height:34px;border-radius:10px;box-shadow:0 2px 4px rgba(10,12,18,.16),0 12px 22px -14px rgba(10,12,18,.55)}
+.logo .sub{display:block;font-size:8px;color:var(--ink-3);font-weight:600;letter-spacing:.36em;text-transform:uppercase;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{position:relative;font-size:12.5px;font-weight:500;letter-spacing:.08em;color:var(--ink-2);padding:6px 0;transition:color .25s}
+.nav-links a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--gold);transition:right .3s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-links a:hover::after,.nav-links a.active::after{right:0}
+.hd-right{display:flex;align-items:center;gap:20px}
+.lang{display:flex;align-items:center;gap:12px}
+.lang button{border:none;background:none;padding:0 0 5px;border-bottom:1.5px solid transparent;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-3);cursor:pointer;transition:color .25s,border-color .25s}
 .lang button:hover{color:var(--ink-2)}
-.lang button.on{color:var(--ink)}
-.lang button.on{border-bottom-color:var(--gold)}
-.lang .sep{width:1px;height:9px;background:var(--line);display:block}
-.cta-top{background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:2px;font-size:11.5px;font-weight:600;letter-spacing:.1em;cursor:pointer;border:1px solid var(--ink);transition:background .25s var(--ease),color .25s var(--ease)}
-.cta-top:hover{background:transparent;color:var(--ink)}
+.lang button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.lang .sep{width:1px;height:9px;background:var(--line)}
+.cta-top{padding:11px 20px;font-size:11.5px}
 
 /* ── hero ── */
-.hero{padding:104px 0 0;position:relative}
-.eyebrow{display:flex;align-items:center;gap:14px;font-size:10.5px;font-weight:600;letter-spacing:.34em;color:var(--ink-3);text-transform:uppercase;margin-bottom:34px}
-.eyebrow::before{content:'';width:38px;height:1px;background:var(--gold)}
-.hero h1{font-family:var(--serif);font-size:clamp(33px,5.2vw,62px);font-weight:500;letter-spacing:.01em;line-height:1.34;max-width:16em;color:var(--ink)}
-.hero h1 .hl{color:var(--gold);position:relative;white-space:nowrap}
-.hero h1 .hl::after{content:'';position:absolute;left:0;right:0;bottom:-.06em;height:1px;background:linear-gradient(90deg,rgba(176,141,87,.45),rgba(176,141,87,0) 92%)}
-.hero-desc{font-size:14.5px;color:var(--ink-2);max-width:660px;margin-top:30px;line-height:2.05;letter-spacing:.01em;text-wrap:pretty}
-.hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.hero-meta>div{padding:26px 52px 26px 0;margin-right:52px;border-right:1px solid var(--line)}
-.hero-meta>div:last-child{border-right:none;margin-right:0;padding-right:0}
-.hero-meta b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.01em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
-.hero-meta span{display:block;font-size:10.5px;color:var(--ink-3);margin-top:9px;letter-spacing:.16em}
-.strip{display:flex;flex-wrap:wrap;gap:10px 34px;padding:20px 0 0;font-size:11px;color:var(--ink-3);letter-spacing:.1em}
-.strip span{display:inline-flex;align-items:center;gap:9px}
-.strip span::before{content:'';width:3px;height:3px;background:var(--gold);border-radius:50%;display:inline-block}
+.hero{position:relative;background:radial-gradient(130% 100% at 78% -15%,#202637 0%,#10131C 46%,var(--night) 100%);color:var(--white);padding:104px 0 92px;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-180px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.20),transparent 66%);pointer-events:none}
+.hero::after{content:'';position:absolute;left:-200px;bottom:-260px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(70,90,140,.16),transparent 68%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(247,244,238,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(247,244,238,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(80% 70% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(80% 70% at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(211,181,126,.32);background:rgba(201,168,106,.09);color:var(--gold-3);font-size:10.5px;font-weight:600;letter-spacing:.22em;padding:8px 16px;border-radius:var(--pill);margin-bottom:30px}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 4px rgba(211,181,126,.18);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(211,181,126,.05)}}
+.hero h1{font-family:var(--serif);font-size:clamp(37px,5.9vw,68px);font-weight:500;line-height:1.24;letter-spacing:.01em;max-width:17em;text-wrap:balance}
+.hero h1 .hl{background:var(--gold-grad);background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldmove 7s ease-in-out infinite alternate}
+@keyframes goldmove{to{background-position:100% 0}}
+.hero-desc{margin-top:26px;font-size:15px;line-height:2.1;color:rgba(247,244,238,.70);max-width:680px;text-wrap:pretty}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:rgba(247,244,238,.80);border:1px solid var(--line-d);background:rgba(255,255,255,.035);padding:8px 15px;border-radius:var(--pill)}
+.chip svg{width:13.5px;height:13.5px;color:var(--gold-2);flex:none}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid var(--line-d)}
+.hero-stats .st{padding:26px 26px 2px 0;margin-right:26px;border-right:1px solid var(--line-d)}
+.hero-stats .st:last-child{border-right:none;margin-right:0;padding-right:0}
+.hero-stats b{display:block;font-family:var(--serif);font-size:clamp(25px,2.5vw,34px);font-weight:500;color:#F1E3C6;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-stats span{display:block;font-size:11px;color:rgba(247,244,238,.52);margin-top:9px;letter-spacing:.06em;line-height:1.6}
 
-/* ── sections ── */
-.section{padding:88px 0 0}
-.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:38px}
-.sec-head .num{font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:.1em}
-.sec-head h2{font-size:11px;font-weight:600;letter-spacing:.3em;color:var(--ink-3);text-transform:uppercase;white-space:nowrap}
-.sec-head .line{flex:1;height:1px;background:var(--line);margin-bottom:4px}
-.sec-head .cnt{font-size:10.5px;color:var(--ink-3);letter-spacing:.14em;white-space:nowrap}
+/* ── marquee ── */
+.marquee{border-bottom:1px solid var(--line);background:var(--paper-2);padding:17px 0;overflow:hidden;position:relative;z-index:1}
+.mq-track{display:flex;width:max-content;animation:mq 36s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-group{display:flex;align-items:center}
+.mq-item{display:inline-flex;align-items:center;gap:34px;padding:0 34px 0 0;font-size:11.5px;font-weight:600;letter-spacing:.20em;color:var(--ink-3);white-space:nowrap;text-transform:uppercase}
+.mq-item::after{content:'';width:5px;height:5px;transform:rotate(45deg);background:var(--gold);opacity:.7;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-/* ── grid ── */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:44px 32px;counter-reset:w}
-.card{counter-increment:w;cursor:pointer;transition:opacity .3s var(--ease)}
-.card:hover{opacity:.94}
-.thumb{position:relative;aspect-ratio:16/9;background:#0E1014;overflow:hidden;border-radius:2px;border:1px solid var(--line-2)}
-.thumb iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;pointer-events:none;transform:scale(1.001)}
-.thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,12,18,.14);transition:background .35s var(--ease)}
-.card:hover .thumb .play{background:rgba(10,12,18,0)}
-.play-ico{width:54px;height:54px;border-radius:50%;background:rgba(251,249,245,.93);display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease);box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
-.card:hover .play-ico{transform:scale(1.06)}
-.play-ico svg{width:19px;height:19px;fill:var(--ink);margin-left:2px}
-.badge-type{position:absolute;top:10px;left:10px;background:rgba(251,249,245,.9);color:var(--ink-2);font-size:9.5px;font-weight:600;letter-spacing:.14em;padding:5px 10px;border-radius:2px;backdrop-filter:blur(6px)}
-.card-body{padding:18px 0 0}
-.card-body::before{content:counter(w,decimal-leading-zero);display:block;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.18em;color:var(--gold);margin-bottom:9px}
-.card-title{font-family:var(--serif);font-size:16.5px;font-weight:500;letter-spacing:.02em;line-height:1.6;margin-bottom:9px;color:var(--ink)}
-.card-scene{font-size:12px;color:var(--ink-3);line-height:1.7;margin-bottom:12px;letter-spacing:.02em}
-.card-tags{display:flex;gap:8px;flex-wrap:wrap}
-.tag{font-size:9.5px;color:var(--ink-3);letter-spacing:.12em;border:1px solid var(--line);padding:4px 9px;border-radius:2px}
-.g-note{margin-top:34px;padding-top:22px;border-top:1px solid var(--line-2);font-size:11px;color:var(--ink-3);letter-spacing:.04em;line-height:1.9;text-wrap:pretty}
+/* ── section heads ── */
+.block{padding:clamp(72px,8.5vw,112px) 0 0}
+.sec-kicker{display:flex;align-items:center;gap:13px;font-size:10.5px;font-weight:700;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;margin-bottom:19px}
+.sec-num{font-family:var(--serif);font-size:12px;letter-spacing:.08em;border:1px solid rgba(176,141,87,.42);border-radius:var(--pill);padding:3px 11px;color:var(--gold)}
+.sec-title{font-family:var(--serif);font-size:clamp(27px,3.5vw,41px);font-weight:500;line-height:1.36;letter-spacing:.01em;text-wrap:balance}
+.sec-sub{margin-top:17px;font-size:14px;color:var(--ink-2);line-height:2.05;max-width:720px;text-wrap:pretty}
+.sec-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.work-count{font-size:11px;letter-spacing:.16em;color:var(--ink-3);white-space:nowrap;padding-bottom:8px}
 
-/* ── about / brand ── */
-.about-banner{background:#0D0F13;color:#EDEAE4;border-radius:2px;padding:44px 40px;margin-bottom:36px;position:relative;overflow:hidden}
-.about-banner::after{content:'';position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.20),transparent 70%)}
-.ab-brand{font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:.18em;margin-bottom:16px;position:relative;z-index:1}
-.ab-tag{font-size:13px;color:rgba(237,234,228,.62);line-height:2;letter-spacing:.04em;position:relative;z-index:1}
-.about-desc{font-size:13.5px;color:var(--ink-2);line-height:2.1;max-width:760px;text-wrap:pretty;margin-bottom:34px}
-.about-services{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px;max-width:760px}
-.about-services li{font-size:13px;color:var(--ink-2);padding-left:20px;position:relative;line-height:1.7}
-.about-services li::before{content:'';position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+/* ── works grid ── */
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:42px 28px;margin-top:48px}
+.card{cursor:pointer;border-radius:var(--r);outline:none}
+.card:focus-visible .thumb{box-shadow:0 0 0 3px rgba(176,141,87,.55)}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#171A23,#0C0E14);border:1px solid var(--line-2);box-shadow:0 20px 44px -30px rgba(10,12,18,.6);transition:box-shadow .35s var(--ease)}
+.card:hover .thumb{box-shadow:0 34px 64px -30px rgba(10,12,18,.72)}
+.poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease,transform .9s var(--ease)}
+.thumb.has-img .poster-img{opacity:1}
+.card:hover .poster-img{transform:scale(1.055)}
+.thumb-fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(211,181,126,.30)}
+.thumb-fallback svg{width:46px;height:46px}
+.thumb:not(.has-img):not(.no-img)::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.07) 50%,transparent 80%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.thumb-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,13,.10) 35%,rgba(8,9,13,.50));opacity:.75;transition:opacity .35s}
+.card:hover .thumb-veil{opacity:.95}
+.play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.96);transition:opacity .3s,transform .3s var(--ease);z-index:3}
+.card:hover .play,.card:focus-visible .play{opacity:1;transform:scale(1)}
+.play-ico{width:62px;height:62px;border-radius:50%;background:rgba(250,247,241,.95);display:grid;place-items:center;box-shadow:0 18px 44px -12px rgba(0,0,0,.65);transition:transform .3s var(--ease)}
+.play-ico svg{width:20px;height:20px;fill:var(--ink);margin-left:2px}
+.card:hover .play-ico{transform:scale(1.08)}
+@media(hover:none){.play{opacity:1;transform:none}.play-ico{width:52px;height:52px;background:rgba(250,247,241,.88)}}
+.badge-type{position:absolute;top:12px;left:12px;z-index:2;background:rgba(12,14,20,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#EDEAE4;font-size:9.5px;font-weight:700;letter-spacing:.15em;padding:5px 11px;border-radius:var(--pill);border:1px solid rgba(255,255,255,.16)}
+.badge-dur{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(12,14,20,.74);color:#fff;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.card-body{padding:19px 4px 0}
+.card-kicker{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.card-cat{font-size:10px;letter-spacing:.20em;color:var(--gold);font-weight:700}
+.card-no{font-size:10.5px;color:var(--ink-3);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.card-title{font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.5;margin-bottom:7px;transition:color .25s}
+.card:hover .card-title{color:var(--gold)}
+.card-catch{font-size:12.5px;color:var(--ink-2);line-height:1.85;margin-bottom:13px}
+.card-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:9.5px;letter-spacing:.08em;color:var(--ink-3);border:1px solid var(--line);padding:4px 10px;border-radius:var(--pill);background:rgba(255,255,255,.45)}
+.tag-gold{color:#8A6A3C;border-color:rgba(176,141,87,.42);background:rgba(176,141,87,.09);font-weight:700}
+.g-note{margin-top:44px;padding:22px 26px;background:var(--paper-2);border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:11.5px;color:var(--ink-3);line-height:2.05;text-wrap:pretty}
+.empty{text-align:center;padding:90px 24px;border:1px dashed var(--line);border-radius:var(--r);background:var(--white)}
+.empty .e-ico{width:44px;height:44px;border-radius:50%;border:1px solid rgba(176,141,87,.4);color:var(--gold);display:grid;place-items:center;margin:0 auto 24px}
+.empty h3{font-family:var(--serif);font-size:19px;font-weight:500;margin-bottom:10px}
+.empty p{font-size:12.5px;color:var(--ink-3);line-height:1.9;margin-bottom:24px}
+.skel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:42px 28px;margin-top:48px}
+.sk-thumb{aspect-ratio:16/9;border-radius:var(--r);background:linear-gradient(100deg,#ECE6DA 30%,#F6F1E6 50%,#ECE6DA 70%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+.sk-line{height:13px;border-radius:6px;margin-top:14px;background:linear-gradient(100deg,#ECE6DA 30%,#F6F1E6 50%,#ECE6DA 70%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+.sk-line.w70{width:70%}.sk-line.w40{width:40%}
 
-/* ── empty ── */
-.empty{text-align:center;padding:96px 20px;color:var(--ink-3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.empty .e-ico{width:26px;height:1px;background:var(--gold);opacity:.55;margin:0 auto 28px}
-.empty h3{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink);margin-bottom:10px;letter-spacing:.03em}
-.empty p{font-size:12.5px;line-height:1.9;letter-spacing:.02em}
-.empty-cta{display:inline-block;margin-top:26px;font-size:11.5px;letter-spacing:.16em;color:var(--ink);padding-bottom:4px;border-bottom:1px solid rgba(176,141,87,.5);transition:color .3s var(--ease),border-color .3s var(--ease)}
-.empty-cta:hover{color:var(--gold);border-color:var(--gold)}
+/* ── services ── */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.svc-card{background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:38px 32px 32px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.svc-card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--gold-grad);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.svc-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(176,141,87,.35)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-ico{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(176,141,87,.16),rgba(176,141,87,.05));color:var(--gold);border:1px solid rgba(176,141,87,.26);margin-bottom:24px}
+.svc-ico svg{width:26px;height:26px}
+.svc-no{position:absolute;top:30px;right:30px;font-family:var(--serif);font-size:13px;color:var(--ink-3);letter-spacing:.1em}
+.svc-card h3{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.6;margin-bottom:13px;padding-right:34px}
+.svc-card p{font-size:12.5px;color:var(--ink-2);line-height:2.05;margin-bottom:20px}
+.svc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.svc-chips span{font-size:10.5px;letter-spacing:.06em;color:#8A6A3C;background:rgba(176,141,87,.10);border:1px solid rgba(176,141,87,.16);border-radius:var(--pill);padding:5px 12px;font-weight:600}
+.extras{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.extras .ex-label{font-size:10.5px;letter-spacing:.24em;color:var(--ink-3);font-weight:700;margin-right:4px}
+.extras .ex{font-size:12px;color:var(--ink-2);border:1px dashed var(--line);padding:8px 16px;border-radius:var(--pill);background:rgba(255,255,255,.5)}
+
+/* ── why ── */
+.why-sec{background:var(--paper-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.why-card{background:var(--white);border:1px solid var(--line-2);border-radius:var(--r);padding:31px 29px;transition:transform .32s var(--ease),box-shadow .32s,border-color .32s}
+.why-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(176,141,87,.30)}
+.why-ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--gold);background:rgba(176,141,87,.10);border:1px solid rgba(176,141,87,.22);margin-bottom:20px}
+.why-ico svg{width:22px;height:22px}
+.why-card h3{font-size:15px;font-weight:700;letter-spacing:.02em;margin-bottom:10px;line-height:1.5}
+.why-card p{font-size:12.5px;color:var(--ink-2);line-height:2}
+
+/* ── flow ── */
+.flow-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:54px;position:relative}
+.flow-grid::before{content:'';position:absolute;top:27px;left:7%;right:7%;height:1px;background:linear-gradient(90deg,transparent,rgba(176,141,87,.55) 14%,rgba(176,141,87,.55) 86%,transparent)}
+.step{position:relative;padding:0 12px 0 0}
+.step-dot{width:54px;height:54px;border-radius:50%;background:var(--paper);border:1px solid rgba(176,141,87,.55);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:17px;margin-bottom:21px;position:relative;z-index:1;box-shadow:0 0 0 7px var(--paper)}
+.step h4{font-size:13px;font-weight:700;margin-bottom:9px;line-height:1.55}
+.step p{font-size:11.5px;color:var(--ink-2);line-height:1.9}
+
+/* ── pricing ── */
+.price-sec{background:radial-gradient(125% 90% at 50% -5%,#1A1F2D 0%,#10131B 48%,var(--night) 100%);color:var(--white);position:relative;overflow:hidden}
+.price-sec::before{content:'';position:absolute;left:50%;top:-260px;transform:translateX(-50%);width:760px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.14),transparent 68%);pointer-events:none}
+.price-sec .wrap{position:relative;z-index:1}
+.price-sec .sec-sub{color:rgba(247,244,238,.60)}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;align-items:stretch}
+.plan{background:linear-gradient(180deg,#181C27,#10131B);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-lg);padding:34px 25px 28px;display:flex;flex-direction:column;position:relative;transition:transform .32s var(--ease),border-color .32s,box-shadow .32s}
+.plan:hover{transform:translateY(-7px);border-color:rgba(211,181,126,.42);box-shadow:0 34px 70px -38px rgba(0,0,0,.8)}
+.plan.hot{background:linear-gradient(180deg,#FCF7EC,#F0E4CA);color:#241B08;border-color:transparent;box-shadow:0 36px 80px -34px rgba(201,168,106,.60)}
+.plan.hot:hover{transform:translateY(-11px)}
+.plan-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.14em;padding:5px 15px;border-radius:var(--pill);white-space:nowrap}
+.badge-first{background:#2A2F3D;color:var(--gold-3);border:1px solid rgba(211,181,126,.55)}
+.badge-hot{background:var(--gold-grad);color:#241B08;box-shadow:0 10px 24px -10px rgba(201,168,106,.8)}
+.plan-name{font-size:11px;letter-spacing:.24em;color:var(--gold-2);font-weight:700}
+.plan.hot .plan-name{color:#9A763F}
+.plan-len{font-family:var(--serif);font-size:15px;margin:9px 0 15px;color:rgba(247,244,238,.88)}
+.plan.hot .plan-len{color:#3A2E18}
+.plan-price{font-family:var(--serif);font-size:35px;font-weight:500;line-height:1;display:flex;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums}
+.plan-price .cur{font-size:15px}
+.plan-price .unit{font-size:11.5px;font-family:var(--sans);opacity:.62;letter-spacing:.02em}
+.plan-desc{font-size:11.5px;line-height:1.85;opacity:.62;margin:15px 0 18px;min-height:42px}
+.plan.hot .plan-desc{opacity:.72}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:26px;flex:1}
+.plan-feats li{display:flex;gap:9px;font-size:11.5px;line-height:1.6}
+.plan-feats svg{flex:none;width:15px;height:15px;margin-top:2.5px;color:var(--gold-2)}
+.plan.hot .plan-feats svg{color:#A8844C}
+.plan .btn{width:100%}
+.monthly{margin-top:22px;border:1px solid rgba(211,181,126,.30);border-radius:var(--r-lg);padding:30px 34px;display:grid;grid-template-columns:1.5fr 1fr auto;gap:26px;align-items:center;background:linear-gradient(115deg,rgba(201,168,106,.12),rgba(255,255,255,.025))}
+.monthly h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:7px}
+.monthly p{font-size:11.5px;color:rgba(247,244,238,.62);line-height:1.85}
+.monthly .m-feats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.monthly .m-feats span{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:rgba(247,244,238,.78)}
+.monthly .m-feats svg{width:14px;height:14px;color:var(--gold-2)}
+.m-price{font-family:var(--serif);font-size:27px;color:var(--gold-3);white-space:nowrap;text-align:right;line-height:1.2}
+.m-price small{display:block;font-family:var(--sans);font-size:10.5px;color:rgba(247,244,238,.5);margin-top:5px;letter-spacing:.08em}
+.price-notes{margin-top:36px;display:grid;gap:10px;max-width:980px}
+.price-notes p{font-size:10.5px;line-height:1.95;color:rgba(247,244,238,.44);padding-left:17px;position:relative;text-wrap:pretty}
+.price-notes p::before{content:'';position:absolute;left:0;top:.85em;width:6px;height:1px;background:var(--gold)}
+
+/* ── faq ── */
+.faq-list{max-width:860px;margin:48px auto 0}
+.faq-item{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);margin-bottom:12px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.faq-item.open{border-color:rgba(176,141,87,.45);box-shadow:0 16px 38px -26px rgba(20,22,26,.4)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:21px 25px;background:none;border:0;cursor:pointer;text-align:left;font-size:14px;font-weight:700;color:var(--ink);line-height:1.65}
+.faq-ico{flex:none;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s var(--ease),background .3s,border-color .3s,color .3s}
+.faq-ico svg{width:13px;height:13px}
+.faq-item.open .faq-ico{transform:rotate(45deg);background:var(--ink);border-color:var(--ink);color:var(--gold-2)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .42s var(--ease)}
+.faq-a-inner{padding:0 25px 23px;font-size:12.5px;color:var(--ink-2);line-height:2.1;text-wrap:pretty}
+
+/* ── contact ── */
+.contact-sec{padding:clamp(76px,9vw,118px) 0}
+.contact-panel{background:radial-gradient(120% 130% at 88% -10%,#1C2231 0%,#10131C 52%,#0B0D13 100%);border-radius:30px;padding:clamp(40px,6vw,74px);color:var(--white);display:grid;grid-template-columns:1.12fr .88fr;gap:58px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.contact-panel::after{content:'';position:absolute;right:-140px;bottom:-180px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.18),transparent 68%);pointer-events:none}
+.contact-left,.contact-card{position:relative;z-index:1}
+.contact-panel h2{font-family:var(--serif);font-size:clamp(26px,3.3vw,39px);font-weight:500;line-height:1.42;margin-bottom:18px;text-wrap:balance}
+.contact-lead{color:rgba(247,244,238,.66);font-size:13.5px;line-height:2.05;margin-bottom:33px;max-width:520px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-bottom:24px}
+.contact-mail{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#F1E3C6;border-bottom:1px solid rgba(211,181,126,.5);padding-bottom:4px;transition:border-color .25s,color .25s}
+.contact-mail:hover{color:var(--gold-2);border-color:var(--gold-2)}
+.contact-mail svg{width:15px;height:15px}
+.contact-meta{margin-top:24px;font-size:11px;color:rgba(247,244,238,.44);letter-spacing:.08em;line-height:1.9}
+.contact-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:var(--r);padding:31px 29px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-self:start}
+.contact-card h4{font-size:10.5px;letter-spacing:.26em;color:var(--gold-2);margin-bottom:19px;font-weight:700}
+.contact-card ul{list-style:none;display:grid;gap:14px}
+.contact-card li{display:flex;gap:11px;font-size:12.5px;color:rgba(247,244,238,.80);line-height:1.65}
+.contact-card li svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--gold-2)}
 
 /* ── footer ── */
-footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;position:relative;z-index:1}
-.foot-top{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;padding-bottom:52px}
+footer{background:#07080B;color:#C9C6BF;padding:76px 0 40px;position:relative;z-index:1}
+.foot-grid{display:grid;grid-template-columns:1.55fr 1fr 1fr 1.25fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
 .foot-brand .logo{color:#EDEAE4}
 .foot-brand .logo img{box-shadow:0 0 0 1px rgba(237,234,228,.16),0 12px 26px -16px rgba(0,0,0,.9)}
 .foot-brand .logo .sub{color:rgba(237,234,228,.42)}
-.foot-brand p{font-size:12.5px;color:rgba(237,234,228,.5);margin-top:22px;max-width:392px;line-height:2;letter-spacing:.02em;text-wrap:pretty}
-.foot-cta h3{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:500;letter-spacing:.03em;margin-bottom:14px;color:#F6F3ED}
-.foot-cta p{font-size:12.5px;color:rgba(237,234,228,.5);margin-bottom:26px;line-height:1.95;letter-spacing:.02em}
-.foot-mail{display:inline-block;font-size:13.5px;letter-spacing:.05em;color:#F6F3ED;padding-bottom:4px;border-bottom:1px solid rgba(201,168,106,.5);transition:border-color .3s var(--ease),color .3s var(--ease)}
-.foot-mail:hover{color:var(--gold-2);border-color:var(--gold-2)}
-.foot-bot{padding-top:26px;border-top:1px solid rgba(237,234,228,.10);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10.5px;color:rgba(237,234,228,.36);letter-spacing:.14em}
-.foot-privacy{flex-basis:100%;font-size:10px;letter-spacing:.02em;color:rgba(237,234,228,.3);margin-top:12px;line-height:1.8;text-wrap:pretty}
+.foot-brand p{font-size:11.5px;color:rgba(237,234,228,.50);margin-top:21px;max-width:390px;line-height:2.05}
+.foot-col h5{font-size:10px;letter-spacing:.28em;color:rgba(237,234,228,.40);margin-bottom:19px;font-weight:700}
+.foot-col a,.foot-col .li{display:block;font-size:12.5px;color:rgba(237,234,228,.62);margin-bottom:12px;transition:color .25s;line-height:1.6}
+.foot-col a:hover{color:var(--gold-2)}
+.foot-mail-line{word-break:break-all}
+.foot-bottom{padding-top:27px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;color:rgba(237,234,228,.36);letter-spacing:.12em}
+.foot-legal{margin-top:17px;display:grid;gap:9px;max-width:960px}
+.foot-legal p{font-size:10px;line-height:1.95;color:rgba(237,234,228,.32);text-wrap:pretty}
+
+/* ── mobile bar ── */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:13px;background:rgba(13,15,21,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(211,181,126,.30);border-radius:17px;padding:10px 11px 10px 18px;box-shadow:0 20px 48px -16px rgba(0,0,0,.65)}
+.mbar .m-price{font-size:10.5px;color:rgba(247,244,238,.70);line-height:1.45;white-space:nowrap}
+.mbar .m-price b{display:block;color:var(--gold-3);font-family:var(--serif);font-size:16px;font-weight:500}
+.mbar .btn{padding:12px 19px;font-size:12.5px}
 
 /* ── modal ── */
-.modal{position:fixed;inset:0;z-index:100;background:rgba(8,9,12,.94);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:24px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(7,8,11,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:26px}
 .modal.show{display:flex}
-.modal-inner{width:min(1040px,100%);max-height:92vh;overflow:auto}
-.modal video,.modal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:2px;background:#000}
-.modal-info{padding:22px 2px 0;color:#EDEAE4}
-.modal-info h3{font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:.03em;margin-bottom:8px}
-.modal-info p{font-size:12.5px;color:rgba(237,234,228,.5);letter-spacing:.02em}
-.modal-close{position:fixed;top:22px;right:26px;width:38px;height:38px;border-radius:50%;background:transparent;border:1px solid rgba(237,234,228,.22);color:#EDEAE4;font-size:18px;line-height:1;cursor:pointer;z-index:101;transition:border-color .3s,color .3s}
-.modal-close:hover{border-color:var(--gold-2);color:var(--gold-2)}
+.modal-inner{width:min(1020px,100%);max-height:92vh;overflow:auto}
+.modal video,.modal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-sm);background:#000;display:block}
+.modal-info{padding:22px 3px 0;color:#EDEAE4}
+.modal-info h3{font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:.02em;margin-bottom:8px}
+.modal-info p{font-size:12.5px;color:rgba(237,234,228,.52);line-height:1.8}
+.modal-close{position:fixed;top:22px;right:26px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(237,234,228,.24);color:#EDEAE4;font-size:19px;line-height:1;cursor:pointer;z-index:101;transition:border-color .3s,color .3s,transform .3s}
+.modal-close:hover{border-color:var(--gold-2);color:var(--gold-2);transform:rotate(90deg)}
 
-/* ── motion ── */
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero .eyebrow,.hero h1,.hero-desc,.hero-meta{animation:rise .8s var(--ease) both}
-.hero h1{animation-delay:.06s}.hero-desc{animation-delay:.14s}.hero-meta{animation-delay:.22s}
-@media(prefers-reduced-motion:reduce){.hero .eyebrow,.hero h1,.hero-desc,.hero-meta{animation:none}}
+/* ── toast / reveal ── */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:600;padding:12px 23px;border-radius:var(--pill);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:120;box-shadow:0 20px 50px -18px rgba(0,0,0,.6);max-width:calc(100vw - 40px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
 
+/* ── responsive ── */
+@media(max-width:1100px){
+  .price-grid{grid-template-columns:repeat(2,1fr);gap:26px 20px}
+  .plan.hot{transform:none}
+  .plan.hot:hover{transform:translateY(-7px)}
+  .monthly{grid-template-columns:1fr;gap:16px}
+  .m-price{text-align:left}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:1024px){
+  .nav-links{display:none}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .flow-grid{grid-template-columns:repeat(3,1fr);gap:34px 20px}
+  .flow-grid::before{display:none}
+}
 @media(max-width:860px){
-  .foot-top{grid-template-columns:1fr;gap:44px}
-  .hd-right .cta-top{display:none}
-  .hd-right{gap:16px}
+  .wrap{padding:0 20px}
+  .hd-right{gap:14px}
+  .hd .cta-top{display:none}
+  .hero{padding:72px 0 66px}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:26px 18px;margin-top:46px}
+  .hero-stats .st{border-right:none;margin:0;padding:0}
+  .works-grid,.skel-grid{grid-template-columns:repeat(2,1fr);gap:32px 18px}
+  .svc-grid{grid-template-columns:1fr;gap:18px}
+  .contact-panel{grid-template-columns:1fr;gap:38px;padding:38px 26px;border-radius:24px}
+  .mbar{display:flex}
+  footer{padding-bottom:104px}
+  .modal{padding:14px}
+  .modal-close{top:14px;right:14px}
 }
 @media(max-width:640px){
-  .wrap{padding:0 20px}
-  .hero h1{font-size:clamp(25px,7.2vw,34px);line-height:1.42;text-wrap:balance}
-  .hero h1 .hl{white-space:normal}
-  .hero h1 .hl::after{display:none}
-  .hd{gap:12px}
-  .logo{font-size:12.5px;letter-spacing:.14em;gap:10px}
-  .logo img{width:28px;height:28px}
-  .lang{gap:10px}
-  .lang button{font-size:10.5px;letter-spacing:.1em}
-  .hero{padding:64px 0 0}
-  .hero-meta{grid-template-columns:1fr;margin-top:44px}
-  .hero-meta>div{padding:18px 0;margin-right:0;border-right:none;border-bottom:1px solid var(--line-2);display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-  .hero-meta>div:last-child{border-bottom:none}
-  .hero-meta b{font-size:24px}
-  .hero-meta span{margin-top:0}
-  .section{padding:64px 0 0}
-  .grid{grid-template-columns:1fr;gap:38px}
-  .about-services{grid-template-columns:1fr}
-  .about-banner{padding:32px 24px}
-  footer{margin-top:72px;padding:64px 0 28px}
-  .logo{letter-spacing:.16em}
+  .hero h1{font-size:clamp(27px,7.4vw,36px);line-height:1.4}
+  .hero-desc{font-size:13.5px;line-height:2}
+  .hero-cta{display:grid;grid-template-columns:1fr}
+  .hero-cta .btn{width:100%}
+  .hero-chips{gap:8px}
+  .chip{font-size:11px;padding:7px 12px}
+  .works-grid,.skel-grid{grid-template-columns:1fr;gap:34px}
+  .why-grid{grid-template-columns:1fr}
+  .flow-grid{grid-template-columns:1fr;gap:0}
+  .step{padding:0 0 28px 66px;min-height:0}
+  .step-dot{position:absolute;left:0;top:0;width:50px;height:50px}
+  .step:not(:last-child)::before{content:'';position:absolute;left:25px;top:52px;bottom:2px;width:1px;background:var(--line)}
+  .price-grid{grid-template-columns:1fr}
+  .plan.hot{order:-1}
+  .foot-grid{grid-template-columns:1fr;gap:32px}
+  .lang{gap:9px}
+  .lang button{font-size:10px;letter-spacing:.1em}
+  .logo{font-size:12.5px;letter-spacing:.16em;gap:9px}
+  .logo img{width:30px;height:30px}
+  .promo{font-size:11px;padding:8px 12px}
+  .faq-q{padding:18px 19px;font-size:13px}
+  .faq-a-inner{padding:0 19px 20px}
 }
-@media(prefers-color-scheme:dark){
-  :root{--paper:#0B0C0F;--paper-2:#12141A;--ink:#EDEAE4;--ink-2:#A8A9AE;--ink-3:#75777E;--line:rgba(237,234,228,.13);--line-2:rgba(237,234,228,.08);--gold:#C9A86A;--gold-2:#DCC08A}
-  body::before{background:radial-gradient(120% 70% at 50% -10%,rgba(201,168,106,.07),transparent 62%)}
-  header{background:rgba(11,12,15,.82)}
-  .cta-top{background:#EDEAE4;color:#0B0C0F;border-color:#EDEAE4}
-  .cta-top:hover{background:transparent;color:#EDEAE4}
-  .play-ico{background:rgba(237,234,228,.92)}
-  .badge-type{background:rgba(11,12,15,.72);color:#A8A9AE}
-  footer{background:#070809}
-  .logo img{box-shadow:0 0 0 1px rgba(237,234,228,.18),0 10px 24px -14px rgba(0,0,0,.9)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  .mq-track{animation:none}
 }
 </style>
 </head>
 <body>
-<header>
+
+<a class="promo" href="#pricing" data-track="promo_bar">
+  <span class="p-badge" data-i18n="promoBadge">初回限定</span>
+  <span data-i18n="promoText">30秒お試しプラン ¥49,800〜（税別）</span>
+  <span class="p-cta" data-i18n="promoCta">料金を見る →</span>
+</a>
+
+<header id="siteHeader">
   <div class="wrap hd">
-    <a class="logo" href="./showcase.html"><img src="./icon192.png?v=20261218-027" alt="AIVISTA"/><span>AIVISTA<span class="sub">Showreel</span></span></a>
+    <a class="logo" href="./showcase.html" aria-label="AIVISTA">
+      <img src="./icon192.png?v=20261221-064" alt="AIVISTA"/>
+      <span>AIVISTA<span class="sub">Showreel</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Page">
+      <a href="#works" data-i18n="navWorks">制作サンプル</a>
+      <a href="#services" data-i18n="navServices">サービス</a>
+      <a href="#flow" data-i18n="navFlow">制作の流れ</a>
+      <a href="#pricing" data-i18n="navPricing">料金</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+    </nav>
     <div class="hd-right">
       <div class="lang" role="group" aria-label="Language">
         <button data-l="zh" onclick="setLang('zh')">中</button>
@@ -202,103 +407,536 @@ footer{background:#0D0F13;color:#EDEAE4;padding:84px 0 34px;margin-top:104px;pos
         <span class="sep"></span>
         <button data-l="ja" class="on" onclick="setLang('ja')">日</button>
       </div>
-      <button class="cta-top" data-i18n="ctaBtn" onclick="document.getElementById('contact').scrollIntoView()">お問い合わせ</button>
+      <a class="btn btn-dark btn-sm cta-top js-mail" data-i18n="navCta" data-track="header_cta">無料相談</a>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero" id="top">
+    <div class="hero-grid"></div>
     <div class="wrap">
-      <div class="eyebrow" data-i18n="eyebrow">AI Video Production</div>
-      <h1 data-i18n="heroTitle">商品写真を<span class="pn-j">、</span><span class="hl">動く広告</span>へ。</h1>
-      <p class="hero-desc" data-i18n="heroDesc">商品写真と生成AIを組み合わせ、SNS広告用のショート動画を制作します。尺は15秒を基準に、長さは訴求内容に合わせて調整します。以下は、当方が自主制作したサンプルです。</p>
-      <div class="hero-meta">
-        <div><b id="statWorks">—</b><span data-i18n="statWorks">本の制作実績</span></div>
-        <div><b id="statScenes">—</b><span data-i18n="statScenes">種類の訴求</span></div>
-        <div><b>15s</b><span data-i18n="statLen">標準尺</span></div>
-      </div>
-      <div class="strip">
-        <span data-i18n="stripA">尺は15s基準・応相談</span>
-        <span data-i18n="stripB">月4本から</span>
-        <span data-i18n="stripC">日本語ネイティブ校正</span>
+      <div class="hero-inner">
+        <div class="hero-badge rv"><span class="dot"></span><span data-i18n="heroBadge">日本のSNS広告向け AIショート動画制作</span></div>
+        <h1 class="rv" style="--d:.06s" data-i18n="heroTitle">商品写真を、<span class="hl">指が止まる広告</span>に。</h1>
+        <p class="hero-desc rv" style="--d:.12s" data-i18n="heroDesc"></p>
+        <div class="hero-cta rv" style="--d:.18s">
+          <a class="btn btn-gold js-mail" data-track="hero_cta"><span data-i18n="heroCta1">無料で見積もる</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#works" data-i18n="heroCta2">制作サンプルを見る</a>
+        </div>
+        <div class="hero-chips rv" style="--d:.24s" id="heroChips"></div>
+        <div class="hero-stats rv" style="--d:.30s" id="heroStats"></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <!-- ═══════ MARQUEE ═══════ -->
+  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+
+  <!-- ═══════ WORKS ═══════ -->
+  <section class="block" id="works">
     <div class="wrap">
-      <div class="sec-head"><div class="num">01</div><h2 data-i18n="worksTitle">制作実績</h2><div class="line"></div><div class="cnt" id="workCount"></div></div>
+      <div class="sec-head-row rv">
+        <div>
+          <div class="sec-kicker"><span class="sec-num">01</span><span data-i18n="worksKicker">WORKS</span></div>
+          <h2 class="sec-title" data-i18n="worksTitle">制作サンプル</h2>
+        </div>
+        <div class="work-count" id="workCount"></div>
+      </div>
+      <p class="sec-sub rv" data-i18n="worksSub"></p>
       <div id="gallery"></div>
     </div>
   </section>
 
-  <section class="section about" id="about">
+  <!-- ═══════ SERVICES ═══════ -->
+  <section class="block" id="services">
     <div class="wrap">
-      <div class="sec-head"><div class="num">02</div><h2 data-i18n="aboutTitle">品牌介绍</h2><div class="line"></div></div>
-      <div class="about-banner">
-        <div class="ab-brand">AIVISTA</div>
-        <p class="ab-tag" data-i18n="aboutTagline"></p>
+      <div class="sec-kicker rv"><span class="sec-num">02</span><span data-i18n="svcKicker">SERVICE</span></div>
+      <h2 class="sec-title rv" data-i18n="svcTitle">制作内容</h2>
+      <p class="sec-sub rv" data-i18n="svcSub"></p>
+      <div class="svc-grid" id="svcGrid"></div>
+      <div class="extras rv" id="svcExtras"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ WHY ═══════ -->
+  <section class="block why-sec" id="why">
+    <div class="wrap">
+      <div class="sec-kicker rv"><span class="sec-num">03</span><span data-i18n="whyKicker">STRENGTH</span></div>
+      <h2 class="sec-title rv" data-i18n="whyTitle"></h2>
+      <p class="sec-sub rv" data-i18n="whySub"></p>
+      <div class="why-grid" id="whyGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ FLOW ═══════ -->
+  <section class="block" id="flow">
+    <div class="wrap">
+      <div class="sec-kicker rv"><span class="sec-num">04</span><span data-i18n="flowKicker">PROCESS</span></div>
+      <h2 class="sec-title rv" data-i18n="flowTitle"></h2>
+      <p class="sec-sub rv" data-i18n="flowSub"></p>
+      <div class="flow-grid" id="flowGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ PRICING ═══════ -->
+  <section class="block price-sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-kicker rv"><span class="sec-num">05</span><span data-i18n="priceKicker">PRICE</span></div>
+      <h2 class="sec-title rv" data-i18n="priceTitle"></h2>
+      <p class="sec-sub rv" data-i18n="priceSub"></p>
+      <div class="price-grid" id="priceGrid"></div>
+      <div class="monthly rv" id="priceMonthly"></div>
+      <div class="price-notes" id="priceNotes"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ FAQ ═══════ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div style="text-align:center">
+        <div class="sec-kicker rv" style="justify-content:center"><span class="sec-num">06</span><span data-i18n="faqKicker">FAQ</span></div>
+        <h2 class="sec-title rv" data-i18n="faqTitle"></h2>
+        <p class="sec-sub rv" style="margin-left:auto;margin-right:auto" data-i18n="faqSub"></p>
       </div>
-      <p class="about-desc" data-i18n="aboutDesc"></p>
-      <div class="sec-head" style="margin-bottom:22px"><h2 data-i18n="servicesTitle" style="white-space:normal">我们的服务</h2></div>
-      <ul class="about-services" id="aboutServices"></ul>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ CONTACT ═══════ -->
+  <section class="contact-sec" id="contact">
+    <div class="wrap">
+      <div class="contact-panel rv">
+        <div class="contact-left">
+          <h2 data-i18n="contactTitle"></h2>
+          <p class="contact-lead" data-i18n="contactLead"></p>
+          <div class="contact-actions">
+            <a class="btn btn-gold js-mail" data-track="contact_cta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span data-i18n="contactCta"></span>
+            </a>
+            <button class="btn btn-ghost" id="copyMail" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="contactCopy"></span>
+            </button>
+          </div>
+          <a class="contact-mail" href="mailto:aivista.business@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            aivista.business@gmail.com
+          </a>
+          <p class="contact-meta" data-i18n="contactMeta"></p>
+        </div>
+        <div class="contact-card">
+          <h4 data-i18n="contactCardTitle"></h4>
+          <ul id="contactList"></ul>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer id="contact">
+<footer>
   <div class="wrap">
-    <div class="foot-top">
+    <div class="foot-grid">
       <div class="foot-brand">
-        <div class="logo"><img src="./icon192.png?v=20261218-027" alt="AIVISTA"/><span>AIVISTA<span class="sub">AI Video Production</span></span></div>
-        <p data-i18n="footDesc">商品の実写素材と生成AIで、SNS広告用のショート動画を制作しています。人物のカットは生成AIによるもので、実在の人物ではありません。</p>
+        <div class="logo"><img src="./icon192.png?v=20261221-064" alt="AIVISTA"/><span>AIVISTA<span class="sub">AI Video Production</span></span></div>
+        <p data-i18n="footDesc"></p>
       </div>
-      <div class="foot-cta">
-        <h3 data-i18n="ctaTitle">ご相談はお気軽に</h3>
-        <p data-i18n="ctaDesc">サンプル制作・お見積りは無料です。まずはご相談ください。</p>
-        <a class="foot-mail" href="mailto:aivista.business@gmail.com">aivista.business@gmail.com →</a>
+      <div class="foot-col">
+        <h5 data-i18n="footMenuTitle">MENU</h5>
+        <div id="footMenu"></div>
+      </div>
+      <div class="foot-col">
+        <h5 data-i18n="footSvcTitle">SERVICE</h5>
+        <div id="footSvc"></div>
+      </div>
+      <div class="foot-col">
+        <h5 data-i18n="footContactTitle">CONTACT</h5>
+        <a class="foot-mail-line" href="mailto:aivista.business@gmail.com">aivista.business@gmail.com</a>
+        <a class="js-mail" data-track="footer_cta" data-i18n="footMailCta"></a>
       </div>
     </div>
-    <div class="foot-bot"><span>© 2026 AIVISTA</span><span id="updatedAt"></span></div>
-    <p class="foot-privacy" data-i18n="privacyNote"></p>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> AIVISTA</span>
+      <span id="updatedAt"></span>
+    </div>
+    <div class="foot-legal">
+      <p data-i18n="footSample"></p>
+      <p data-i18n="footAi"></p>
+      <p data-i18n="privacyNote"></p>
+    </div>
   </div>
 </footer>
 
+<div class="mbar">
+  <div class="m-price" data-i18n="mbarPrice"></div>
+  <a class="btn btn-gold js-mail" data-track="mobile_bar_cta" data-i18n="mbarCta"></a>
+</div>
+
 <div class="modal" id="modal" onclick="if(event.target===this)closeVid()">
-  <button class="modal-close" onclick="closeVid()">×</button>
+  <button class="modal-close" type="button" onclick="closeVid()" aria-label="Close">×</button>
   <div class="modal-inner">
     <div id="vidBox"></div>
     <div class="modal-info"><h3 id="vidTitle"></h3><p id="vidDesc"></p></div>
   </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const I18N={
-  ja:{eyebrow:'AI Video Production',heroTitle:'商品写真を<span class="pn-j">、</span><span class="hl">動く広告</span>へ。',heroDesc:'商品写真と生成AIを組み合わせ、SNS広告用のショート動画を制作しています。尺は15秒を基準に、長さは訴求内容に合わせて調整します。<br>以下は、当方が自主制作したサンプルです。',statWorks:'本の自主制作サンプル',statScenes:'種類の訴求軸',statLen:'標準尺',stripA:'尺は15s基準・応相談',stripB:'月4本から',stripC:'日本語ネイティブ校正',worksTitle:'制作サンプル',footDesc:'商品の実写素材と生成AIで、SNS広告用のショート動画を制作しています。人物のカットは生成AIによるもので、実在の人物ではありません。',ctaTitle:'ご相談はお気軽に',ctaDesc:'お見積りは無料です。まずはお気軽にご相談ください。',ctaBtn:'お問い合わせ',sampleTag:'自主制作',sampleNote:'※ 掲載している映像は、すべて自主制作のサンプルです。クライアント案件の公開は、許諾をいただいた範囲に限ります。',updated:'最終更新',np:'未公開',noData:'サンプルはまだ公開されていません',noDataDesc:'サンプルが公開されると、ここに表示されます。',privacyNote:'このサイトでは、アクセス状況を匿名で集計するため Google Analytics を使用しています。個人を特定する情報は保存していません。',aboutTitle:'ブランド紹介',aboutTagline:'SNS広告のショート動画制作<br>商品の実写 × 生成AI、15秒から。',aboutDesc:'商品の実写素材と生成AIを組み合わせ、SNS広告用のショート動画を制作しています。企画・編集・日本語字幕まで一貫対応し、15秒を基本に媒体と目的に合わせて尺を調整。人物のカットも生成AIで制作します（実在の人物ではありません）。',servicesTitle:'サービス内容',services:['SNS広告用ショート動画（15秒〜）','商品紹介・プロモーション動画','企業・ブランド紹介映像','日本語字幕（SRT）・サムネイル制作']},
-  zh:{eyebrow:'AI Video Production',heroTitle:'让商品图<span class="cjk-pn">，</span>变成<span class="hl">会动的广告</span>。',heroDesc:'拿客户给的商品图，配上生成式 AI，做成能直接投的短视频。默认 15 秒，长了短了看投放需要。<br>下面都是我自己做的样片。',statWorks:'支自主制作样片',statScenes:'种诉求方向',statLen:'标准时长',stripA:'15 秒为基准，时长可调',stripB:'每月 4 条起',stripC:'中文母语校对',worksTitle:'制作样片',footDesc:'商品实拍加生成式 AI，做能投的 SNS 广告短视频。片中人物是 AI 生成的，不是真人。',ctaTitle:'欢迎随时咨询',ctaDesc:'报价免费，欢迎先聊需求。',ctaBtn:'联系我们',sampleTag:'自主制作',sampleNote:'※ 页面影像均为自主制作样片；客户项目仅在获得许可的范围内公开。',updated:'最后更新',np:'尚未发布',noData:'样片尚未发布',noDataDesc:'样片发布后，会显示在这里。',privacyNote:'本站使用 Google Analytics 匿名统计访问情况，不保存可识别个人身份的信息。',aboutTitle:'品牌介绍',aboutTagline:'SNS 广告短视频<br>商品实拍 + 生成式 AI，15 秒起',aboutDesc:'把商品的实拍素材和生成式 AI 结合起来，做成可以直接投 SNS 的短视频。策划、剪辑、日语字幕我们全包，默认 15 秒，多长看投放平台和目的。',servicesTitle:'我们做什么',services:['SNS 广告短视频（15 秒起）','商品介绍 / 促销视频','企业 / 品牌介绍片','日语字幕（SRT）与封面图']},
-  en:{eyebrow:'AI Video Production',heroTitle:'Turning product photos into <span class="hl">moving ads</span>.',heroDesc:'Send me your product photos. I turn them into short ads with generative AI — fifteen seconds by default, longer or shorter as the campaign needs.<br>Everything below is my own sample work.',statWorks:'self-made samples',statScenes:'creative angles',statLen:'standard length',stripA:'15s base, length on request',stripB:'From 4 videos / month',stripC:'Native English review',worksTitle:'Samples',footDesc:'Short ads, made from your product footage and generative AI. Everyone you see on screen is AI-generated, not a real person.',ctaTitle:'Let’s talk',ctaDesc:'Quotes are free — tell me what you need.',ctaBtn:'Contact',sampleTag:'Self-initiated',sampleNote:'※ All videos shown are self-initiated samples. Client work is published only where permission is given.',updated:'Last updated',np:'Not published',noData:'No samples published yet',noDataDesc:'Samples will appear here once published.',privacyNote:'This site uses Google Analytics to collect anonymous usage statistics. No personally identifiable information is stored.',aboutTitle:'About',aboutTagline:'Short ads for social feeds<br>Shot on your products, built with generative AI, from 15s',aboutDesc:'We turn your product footage into short ads that can go straight into a social campaign. Strategy, edit and Japanese subtitles are all handled here. Fifteen seconds by default — longer or shorter depending on where it runs.',servicesTitle:'What we do',services:['Social ads, 15s and up','Product and sales videos','Company and brand films','Japanese subtitles (SRT) and cover images']}
+/* ════════════════════════════════════════════════════════════
+   AIVISTA Showcase — trilingual landing page
+   数据仍由 showcase-data.json（工作台一键发布）驱动；
+   CURATED 仅按 vimeoId 补充三语精选文案，不改变发布开关逻辑。
+   ════════════════════════════════════════════════════════════ */
+const EMAIL='aivista.business@gmail.com';
+
+const ICONS={
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
+  ratio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12M16 6v12"/></svg>',
+  captions:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 13h3M14 13h3M7 10h2M13 10h4"/></svg>',
+  photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 4 3 3-2 4 3"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/><circle cx="12" cy="12" r="3.2"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>',
+  language:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>',
+  receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>',
+  hammer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14 7 3-3 6 6-3 3-3-3"/><path d="m17 10-8.5 8.5a2.1 2.1 0 0 1-3-3L14 7"/><path d="m6 14 4 4"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
 };
-let LANG='ja',DATA=null;
-function setLang(l){
-  LANG=l;
-  document.documentElement.setAttribute('lang',l==='zh'?'zh-CN':l);
-  document.querySelectorAll('[data-i18n]').forEach(function(el){
-    const v=I18N[l][el.getAttribute('data-i18n')];
-    if(v!==undefined)el.innerHTML=v;
-  });
-  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l);});
-  renderAbout();
-  if(DATA)render();
+
+/* 按 vimeoId 补充的三语精选文案（仅文案；是否展示仍由 showcase-data.json 决定） */
+const CURATED={
+  '1256539933':{cat:{ja:'アパレル・ルームウェア',zh:'服饰 · 家居服',en:'Apparel / Loungewear'},
+    title:{ja:'朝の光とルームウェア',zh:'晨光里的家居服',en:'Morning-light Loungewear'},
+    catch:{ja:'商品写真から朝のルーティンを描き、服の柔らかな質感と着心地を演出。',zh:'用商品图搭建晨间生活场景，呈现家居服的柔软质感与穿着氛围。',en:'A morning-routine lifestyle scene built from product stills to convey softness and comfort.'}},
+  '1256673085':{cat:{ja:'ペット・インテリア',zh:'宠物 · 家居',en:'Pet / Interior'},
+    title:{ja:'猫と過ごすソファの時間',zh:'猫咪与沙发的午后',en:'Sofa Time with the Cat'},
+    catch:{ja:'柔らかな光と間で、ペット×インテリアの上質なくつろぎを表現。',zh:'用柔和光影与节奏，营造宠物与家居品类的治愈氛围。',en:'Soft light and pacing express a refined pet-meets-interior relaxation mood.'}},
+  '1256674098':{cat:{ja:'IT・ビジネス',zh:'IT · 商务',en:'Tech / Business'},
+    title:{ja:'都市で働く手元',zh:'都市办公的手部特写',en:'City Work, Close-up'},
+    catch:{ja:'IT・ビジネス商材に合う、洗練されたワークスタイルのイメージ映像。',zh:'为 IT 与商务类产品打造干练、有都市感的办公场景氛围。',en:'A polished urban work-style sequence for technology and B2B offers.'}},
+  '1256667856':{cat:{ja:'コスメ・フレグランス',zh:'美妆 · 香水',en:'Beauty / Fragrance'},
+    title:{ja:'休日の香水まとい',zh:'假日里的一缕香气',en:'A Holiday Scent'},
+    catch:{ja:'街並みと生成AIの人物カットで、香りが漂うような情緒を演出。',zh:'用街景与 AI 生成的人物镜头，情绪化呈现香水的氛围与质感。',en:'Street scenery and AI-generated people shots evoke the mood of a fragrance.'}},
+  '1256684956':{cat:{ja:'ペット・ライフスタイル',zh:'宠物 · 生活方式',en:'Pet / Lifestyle'},
+    title:{ja:'愛犬とのくつろぎ',zh:'和爱犬的放松时刻',en:'Unwinding with the Dog'},
+    catch:{ja:'ペットフードや家具にも合う、温かな共生シーンで商品を引き立てます。',zh:'适合宠物食品与家居品类的温暖陪伴场景，让产品更有代入感。',en:'A warm companionship scene that works for pet food, furniture and home goods.'}},
+  '1256686252':{cat:{ja:'食品・フードデリバリー',zh:'食品 · 外卖',en:'Food / Delivery'},
+    title:{ja:'おうちごはんの楽しみ',zh:'宅家吃饭的快乐',en:'Joy of a Night In'},
+    catch:{ja:'フードデリバリー・食品向けに、俯瞰カットで食欲と楽しさを演出。',zh:'为食品与外卖品类设计的俯拍餐桌场景，突出食欲感与用餐快乐。',en:'An appetizing top-down table scene crafted for food and delivery brands.'}}
+};
+
+const I18N={
+ja:{
+  htmlLang:'ja',
+  metaTitle:'AIVISTA｜商品写真を動くSNS広告に。AIショート動画制作（日本語字幕・縦横対応）',
+  metaDesc:'商品写真からSNS広告用ショート動画を制作。生成AI×実写、15秒から。企画・編集・日本語字幕・サムネイルまで一貫対応。料金は29,800円〜、初回お試し49,800円〜。',
+  ogTitle:'AIVISTA · 商品写真を、指が止まるショート動画へ。',
+  ogDesc:'商品写真と生成AIで、SNS広告用のショート動画を制作します。制作サンプル・料金の目安はこちら。',
+  promoBadge:'初回限定',promoText:'30秒お試しプラン ¥49,800〜（税別）',promoCta:'料金を見る →',
+  navWorks:'制作サンプル',navServices:'サービス',navFlow:'制作の流れ',navPricing:'料金',navFaq:'FAQ',navCta:'無料相談',
+  heroBadge:'日本のSNS広告向け AIショート動画制作',
+  heroTitle:'商品写真を、<span class="hl">指が止まる広告</span>に。',
+  heroDesc:'生成AIと実写素材を組み合わせ、Instagram・TikTok・YouTube ShortsなどのSNS広告向けショート動画を、企画から編集・日本語字幕まで一貫して制作。15秒を基本に、掲載媒体と目的に合わせて尺を調整します。',
+  heroCta1:'無料で見積もる',heroCta2:'制作サンプルを見る',
+  heroChips:['商品写真だけで開始','初稿7営業日','修正回数を事前明記','日本語字幕・縦横対応'],
+  heroStats:[{dyn:'works',l:'本の自主制作サンプル'},{n:'7',l:'営業日で初稿を納品'},{n:'15s〜',l:'案件に合わせ尺を調整'},{n:'9:16 / 16:9',l:'縦型・横型に対応'}],
+  marquee:['Instagram Reels','TikTok','YouTube Shorts','LINE広告','楽天市場','Amazon 商品ページ','商品LP','ブランドムービー'],
+  worksKicker:'WORKS',worksTitle:'制作サンプル',
+  worksSub:'すべてAIVISTAが自主制作した映像です。アパレル・ペット・食品・コスメ・ITなど、幅広いジャンルの演出をご覧いただけます。クライアント案件は、許諾をいただいた範囲でのみ公開しています。',
+  workCount:'{n}本のサンプル',sampleTag:'自主制作',
+  worksNote:'※ 掲載している映像はすべて自主制作の制作サンプルであり、特定の実在商品・クライアントの広告実績ではありません。人物カットは生成AIによるもので、実在の人物ではありません。',
+  emptyTitle:'サンプルはまだ公開されていません',emptyDesc:'公開されると、ここに制作サンプルが表示されます。',emptyCta:'お問い合わせする',
+  skel:6,
+  svcKicker:'SERVICE',svcTitle:'制作内容',
+  svcSub:'商品写真やお手持ちの実写素材をもとに、企画・構成から映像生成、編集、字幕、サムネイルまでワンストップで対応します。',
+  svcItems:[
+    {icon:'film',t:'SNS広告向けショート動画の企画・制作',d:'生成AIを活用したSNS広告向けショート動画の企画・制作（15秒を基本、案件に応じて尺調整）。目的に合わせた構成・絵コンテから、BGM・テロップまで仕上げます。',chips:['15秒〜','構成・絵コンテ','BGM / SE']},
+    {icon:'ratio',t:'縦型9:16・横型16:9対応と納品',d:'縦型9:16・横型16:9対応と納品。Instagram Reels・TikTok・YouTube Shorts・LINE広告・EC商品ページなど、掲載先に合わせた画幅と書き出しでお届けします。',chips:['9:16 縦型','16:9 横型','1:1 スクエア']},
+    {icon:'captions',t:'日本語字幕（SRT）とサムネイル制作',d:'日本語字幕(SRT)とサムネイル制作。日本のSNS文脈に合う自然な字幕・テロップと、クリックを意識したサムネイルをセットでご用意します。',chips:['SRT納品','日本語テロップ','サムネイル']}
+  ],
+  svcExtraLabel:'このほか対応可能',
+  svcExtras:['商品紹介・プロモーション動画','ブランド・企業紹介映像','EC商品ページ用動画','ペット・食品・アパレル・コスメ・IT商材'],
+  whyKicker:'STRENGTH',whyTitle:'AIVISTAが選ばれる理由',whySub:'',
+  whyItems:[
+    {icon:'photo',t:'商品写真だけで始められる',d:'撮影やサンプル送付は不要。高解像度の商品写真・ロゴ・既存の動画素材を送るだけで、制作を始められます。'},
+    {icon:'spark',t:'AI × 実写のハイブリッド制作',d:'生成AIで背景・演出・人物カットを補い、商品の質感は実写素材で忠実に表現。コストと納期を抑えながら完成度を高めます。'},
+    {icon:'shield',t:'商品の見た目を変えない',d:'商品の形状・色・ロゴ・包装は変更しません。ブランドの世界観を保ったまま、背景と演出だけを彩ります。'},
+    {icon:'language',t:'日本語の企画・字幕',d:'日本のSNS文化と購買心理に合う構成・コピー・字幕を制作。やり取りは日本語のほか中国語・英語でも可能です。'},
+    {icon:'receipt',t:'明確な料金と修正回数',d:'価格・修正回数・納期を着手前に明示。追加費用が膨らみにくく、安心して発注いただけます。'},
+    {icon:'clock',t:'小ロット・短納期に対応',d:'初稿は7営業日が目安。1本からのスポット制作も、月次で8本程度を納める継続契約にも対応します。'}
+  ],
+  flowKicker:'PROCESS',flowTitle:'ご利用の流れ',flowSub:'お問い合わせから納品まで、すべてオンラインで完結します。',
+  flowSteps:[
+    {t:'お問い合わせ',d:'メールで商品・希望の尺・素材の有無をお知らせください。'},
+    {t:'ヒアリング・お見積り',d:'目的・ターゲット・掲載媒体を確認し、14日間有効の見積りを提示します。'},
+    {t:'構成・絵コンテ確認',d:'動画の流れ・字幕・演出を事前にすり合わせ、方向性を固定します。'},
+    {t:'制作・初稿',d:'絵コンテ確定後、7営業日を目安に初稿を納品します。'},
+    {t:'フィードバック・修正',d:'プラン所定の回数内で修正。集中フィードバック1回を1カウントとします。'},
+    {t:'納品',d:'本編・日本語SRT字幕・サムネイルを各媒体サイズで納品。継続発注も歓迎です。'}
+  ],
+  priceKicker:'PRICE',priceTitle:'制作料金の目安（税別）',
+  priceSub:'尺・本数・構成・素材により価格は変わります。以下は目安です。ご希望を確認のうえ、正式なお見積りをご提示します。',
+  plans:[
+    {id:'LIGHT',name:'LIGHT ライト',len:'15秒プラン',price:'29,800',unit:'円〜',desc:'まずは手軽に1本、SNS広告を試したい方向け。',feats:['15秒 / 単一画幅','お客様素材ベースの編集','日本語字幕・BGM込み','修正1回まで'],cta:'ライトを相談'},
+    {id:'FIRST',name:'FIRST 初回お試し',len:'30秒プラン',price:'49,800',unit:'円〜',badge:'初回1本限り',badgeCls:'badge-first',desc:'初回発注のお客様限定。30秒の本格構成をお試し価格で。',feats:['30秒以内 / 単一画幅','修正1回まで','ナレーション無し','2本目以降は通常価格'],cta:'初回限定で試す'},
+    {id:'STANDARD',name:'STANDARD スタンダード',len:'30秒プラン',price:'59,800',unit:'円〜',badge:'おすすめ',badgeCls:'badge-hot',hot:true,desc:'費用対効果のバランスが良い、主力プランです。',feats:['30秒 / 単一画幅','5〜8カットの構成','日本語字幕・BGM込み','修正2回まで'],cta:'スタンダードを相談'},
+    {id:'PREMIUM',name:'PREMIUM プレミアム',len:'30〜60秒',price:'98,000',unit:'円〜',desc:'複雑な演出や人物シーンを含む、こだわりの1本に。',feats:['30〜60秒','脚本ベースの複雑な構成','修正2回まで','内容により個別見積り'],cta:'プレミアムを相談'}
+  ],
+  monthly:{name:'MONTHLY 月次継続プラン',price:'248,000',unit:'円〜 / 月',desc:'毎月のSNS投稿・広告運用に合わせ、トーンを統一した8本を納品します。',feats:['15秒 × 月8本','統一トーン・各1回修正','本数・尺は応相談'],cta:'月次プランを相談'},
+  priceNotes:[
+    '※ 料金は税別です。中国国内での役務提供のため日本の消費税は不課税となり、適格請求書（インボイス）は発行できません。',
+    '※ 初回お試し49,800円は、初回発注の1本のみに適用されます。2本目以降はスタンダード価格となります。',
+    '※ 修正は各プラン所定の回数まで。3回目以降は本体価格の15% / 回（最低5,000円）を申し受けます。脚本・方向性の変更は別途お見積りです。',
+    '※ お見積りの有効期限は14日間です。お支払いは発注時50%、完成確認後50%。海外送金手数料はお客様負担となります。',
+    '※ 生成AIは、背景・演出に加えて人物のカットにも必要に応じて使用します（実在の人物ではなく、生成した人物です）。商品の形状・色・ロゴ・包装は変更しません。'
+  ],
+  faqKicker:'FAQ',faqTitle:'よくあるご質問',faqSub:'ご不明点はメールでお気軽に。ここにない内容も24時間以内を目安にお返事します。',
+  faqItems:[
+    {q:'必要な素材は何ですか？',a:'高解像度の商品写真（白背景・利用シーンがあると尚可）、ロゴ、ブランドカラー、参考にしたい動画をご用意ください。実写の動画素材があればより表現の幅が広がります。撮影や商品の発送は不要です。'},
+    {q:'すべてAIで作るのですか？人物は実在しますか？',a:'背景・演出・人物カットに生成AIを活用し、商品の質感は実写素材を優先するハイブリッド制作です。画面に登場する人物はすべて生成AIによるもので、実在の人物ではありません。'},
+    {q:'商品の色や形、ロゴが変わったりしませんか？',a:'変更しません。商品の形状・色・ロゴ・包装は忠実に保持し、変化を加えるのは背景・光・演出の範囲に限定します。'},
+    {q:'納期はどのくらいですか？',a:'絵コンテ確定後、初稿は7営業日、修正を含めた最終納品は10営業日程度が目安です。本数や構成の複雑さで前後するため、ご希望の納期がある場合は事前にお知らせください。短納期も可能な限り調整します。'},
+    {q:'修正回数と追加料金を教えてください。',a:'プランごとに修正回数を明記しています（ライト1回、スタンダード2回など）。フィードバックはまとめて1回としてカウントします。所定回数を超える修正は本体価格の15% / 回（最低5,000円）、脚本や方向性の変更は別途お見積りとなります。'},
+    {q:'支払い方法と請求書について教えてください。',a:'発注時に50%、完成確認後に残金50%をお支払いいただきます。JPY建てで、Wiseなどの海外送金に対応。送金手数料はお客様負担です。料金は税別で、中国での役務提供のため日本の消費税は不課税、適格請求書（インボイス）は発行できません。'},
+    {q:'日本のSNS運用に詳しくなくても大丈夫ですか？',a:'掲載媒体・ターゲット・商品の強みをヒアリングし、日本のSNS文脈に合う構成・コピー・字幕をご提案します。日本語のほか、中国語・英語でのやり取りも可能です。'},
+    {q:'商用利用や著作権はどうなりますか？',a:'納品動画は広告出稿・SNS投稿・ECページなどで商用利用いただけます。提供いただく商品素材・ロゴ・ブランドコンテンツの権利は、お客様側でご確認ください。BGMは商用利用可能な素材を使用します。AI生成コンテンツの権利は地域により異なり、第三者権利の完全な非侵害を保証するものではありません。'}
+  ],
+  contactTitle:'まずは商品写真を1枚、送ってみませんか。',
+  contactLead:'ご希望の尺・掲載媒体・素材の有無をお知らせいただければ、無料でお見積りします。初回限定のお試しプランもご利用いただけます。',
+  contactCta:'メールで無料相談する',contactCopy:'メールアドレスをコピー',copied:'メールアドレスをコピーしました',
+  contactMeta:'日本語・中国語・英語で対応 ｜ 上海よりオンラインで完結',
+  contactCardTitle:'メールに書くとスムーズな内容',
+  contactList:['商品・サービス名（写真を添付）','希望の尺・本数','掲載媒体（Instagram / TikTok / YouTube Shorts など）','素材の有無（商品写真・ロゴ・既存動画）','希望納期・ご予算感（任意）'],
+  footMenuTitle:'メニュー',footSvcTitle:'サービス',footContactTitle:'お問い合わせ',footMailCta:'メールで相談する →',
+  footDesc:'商品の実写素材と生成AIで、日本のSNS広告向けショート動画を制作しています。企画・編集・日本語字幕まで一貫対応します。',
+  footSample:'掲載されている映像は、すべて自主制作の制作サンプルです。',
+  footAi:'生成AIは、背景・演出に加えて人物のカットにも必要に応じて使用します（実在の人物ではなく、生成した人物です）。商品の形状・色・ロゴ・包装は変更しません。',
+  privacyNote:'このサイトでは、アクセス状況を匿名で集計するため Google Analytics を使用しています。個人を特定する情報は保存していません。',
+  mbarPrice:'<b>初回 ¥49,800〜</b>30秒お試し・税別',mbarCta:'無料相談',
+  mail:{
+    subject:'【AIVISTA】動画制作のご相談',
+    body:['AIVISTA ご担当者様','','SNS広告向け動画の制作について、以下の通り相談します。','','・商品・サービス名：','・希望の尺・本数：','・掲載媒体：Instagram / TikTok / YouTube Shorts / その他（　）','・素材の有無：商品写真 / ロゴ / 既存動画 / なし','・希望納期：','・予算感：','','参考動画や商品写真があれば、添付またはリンクをお送りください。','','よろしくお願いいたします。'],
+    planSubject:'【AIVISTA】{plan} のご相談',
+    planBody:['ご希望プラン：{plan}',''],
+    planName:{LIGHT:'ライト 15秒プラン（29,800円〜）',FIRST:'初回お試し 30秒（49,800円〜）',STANDARD:'スタンダード 30秒（59,800円〜）',PREMIUM:'プレミアム（98,000円〜）',MONTHLY:'月次継続プラン（248,000円〜/月）'}
+  }
+},
+
+zh:{
+  htmlLang:'zh-CN',
+  metaTitle:'AIVISTA｜把商品图做成会卖货的短视频 · 日本社媒广告 AI 视频制作',
+  metaDesc:'用商品实拍图加生成式 AI，制作 Instagram/TikTok/YouTube Shorts 日本社媒广告短视频。策划、剪辑、日语字幕、封面图一站式，15 秒起，29,800 日元起，新客试做 49,800 日元起。',
+  ogTitle:'AIVISTA · 让商品图，变成让人停下手指的短视频。',
+  ogDesc:'商品图 + 生成式 AI，做出能直接投放的日本社媒短视频。作品样片与价格参考请进。',
+  promoBadge:'新客首单',promoText:'30 秒试做套餐 49,800 日元起（不含税）',promoCta:'查看价格 →',
+  navWorks:'作品样片',navServices:'服务内容',navFlow:'合作流程',navPricing:'价格',navFaq:'常见问题',navCta:'免费咨询',
+  heroBadge:'面向日本社媒广告 · AI 短视频制作',
+  heroTitle:'让商品图，变成<span class="hl">让人停下手指</span>的短视频。',
+  heroDesc:'把商品实拍素材和生成式 AI 结合，一站式完成 Instagram、TikTok、YouTube Shorts 等平台的广告短视频——策划、剪辑、日语字幕到封面图都包。默认 15 秒，时长按投放平台和卖点灵活调整。',
+  heroCta1:'免费获取报价',heroCta2:'先看作品样片',
+  heroChips:['有商品图就能开工','初稿 7 个工作日','修改次数提前写明','日语字幕 · 横竖画幅'],
+  heroStats:[{dyn:'works',l:'支自主制作样片'},{n:'7',l:'个工作日出初稿'},{n:'15秒起',l:'时长可按项目调整'},{n:'9:16 / 16:9',l:'竖版横版均可交付'}],
+  marquee:['Instagram Reels','TikTok','YouTube Shorts','LINE 广告','乐天市场','亚马逊商品页','商品详情页','品牌宣传片'],
+  worksKicker:'WORKS',worksTitle:'作品样片',
+  worksSub:'以下全部为 AIVISTA 自主制作的样片，覆盖服饰、宠物家居、食品、美妆、IT 等常见品类，方便判断画面风格与完成度。客户项目仅在获得授权的范围内公开。',
+  workCount:'共 {n} 支',sampleTag:'自主制作',
+  worksNote:'※ 页面影像均为自主制作的作品样片，并非特定真实商品或客户的广告成片；人物镜头由 AI 生成，不是真人。',
+  emptyTitle:'样片尚未发布',emptyDesc:'样片发布后会显示在这里。',emptyCta:'联系我们',
+  skel:6,
+  svcKicker:'SERVICE',svcTitle:'服务内容',
+  svcSub:'以商品图或现有实拍素材为基础，从策划、分镜、画面生成、剪辑到字幕和封面图，一站式完成。',
+  svcItems:[
+    {icon:'film',t:'社媒广告短视频策划与制作',d:'用生成式 AI 制作面向 SNS 广告的短视频（默认 15 秒，可按项目调整时长）。从卖点结构、分镜到 BGM、花字整体完成。',chips:['15 秒起','结构 · 分镜','BGM / 音效']},
+    {icon:'ratio',t:'竖版 9:16 / 横版 16:9 多规格交付',d:'支持竖版 9:16 与横版 16:9 交付，适配 Instagram Reels、TikTok、YouTube Shorts、LINE 广告及乐天、亚马逊商品页等不同版位。',chips:['9:16 竖版','16:9 横版','1:1 方形']},
+    {icon:'captions',t:'日语字幕（SRT）与封面图设计',d:'提供自然地道的日语字幕与花字，并设计以点击为导向的视频封面图，SRT 字幕文件一并交付。',chips:['SRT 文件','日语花字','封面图']}
+  ],
+  svcExtraLabel:'还可承接',
+  svcExtras:['商品介绍 / 促销视频','品牌 / 企业介绍片','电商详情页视频','宠物 · 食品 · 服饰 · 美妆 · IT'],
+  whyKicker:'STRENGTH',whyTitle:'为什么选择 AIVISTA',whySub:'',
+  whyItems:[
+    {icon:'photo',t:'只需商品图即可开工',d:'不用寄样、不用安排拍摄，发来高清商品图、Logo 和现有素材，就可以开始制作。'},
+    {icon:'spark',t:'AI + 实拍混合制作',d:'用生成式 AI 补充背景、演出和人物镜头，商品质感仍以实拍素材为准，兼顾成本、速度与完成度。'},
+    {icon:'shield',t:'商品外观严格保留',d:'不改动商品的形状、颜色、Logo 和包装，在保持品牌调性的前提下，只在背景、光影和演出上做创意。'},
+    {icon:'language',t:'日语策划与字幕',d:'按日本社媒的表达习惯和消费心理设计结构、文案与字幕；除日语外，也支持中文、英文沟通。'},
+    {icon:'receipt',t:'价格与修改规则透明',d:'开工前写清价格、修改次数和周期，避免中途不断加钱，合作更安心。'},
+    {icon:'clock',t:'小单也接、交付快',d:'初稿通常 7 个工作日；一条起做，也支持每月 8 条左右的稳定包月合作。'}
+  ],
+  flowKicker:'PROCESS',flowTitle:'合作流程',flowSub:'从咨询到交付，全程线上完成。',
+  flowSteps:[
+    {t:'在线咨询',d:'用邮件说明商品、期望时长和现有素材情况。'},
+    {t:'需求与报价',d:'确认目标、人群和投放平台，提供 14 天内有效的正式报价。'},
+    {t:'脚本分镜确认',d:'提前对齐视频结构、字幕和画面方向，确认后再进入制作。'},
+    {t:'制作初稿',d:'分镜确认后，通常 7 个工作日交付初稿。'},
+    {t:'反馈修改',d:'按套餐包含次数修改；请一次性汇总反馈，一轮集中反馈计为 1 次。'},
+    {t:'成片交付',d:'交付成片、日语 SRT 字幕和封面图，并按各平台规格导出。'}
+  ],
+  priceKicker:'PRICE',priceTitle:'制作价格参考（不含税）',
+  priceSub:'最终价格随时长、条数、结构和素材情况调整。以下为参考价，确认需求后提供正式报价。',
+  plans:[
+    {id:'LIGHT',name:'LIGHT 轻量版',len:'15 秒',price:'29,800',unit:'日元起',desc:'适合先低成本试投一条短视频广告。',feats:['15 秒 / 单一画幅','基于客户素材剪辑','含日语字幕与 BGM','含 1 次修改'],cta:'咨询轻量版'},
+    {id:'FIRST',name:'FIRST 新客试做',len:'30 秒',price:'49,800',unit:'日元起',badge:'仅限首单 1 条',badgeCls:'badge-first',desc:'首次合作专享，以体验价获得完整 30 秒结构。',feats:['30 秒以内 / 单一画幅','含 1 次修改','不含旁白配音','第 2 条起恢复常规价'],cta:'使用首单优惠'},
+    {id:'STANDARD',name:'STANDARD 标准版',len:'30 秒',price:'59,800',unit:'日元起',badge:'最受欢迎',badgeCls:'badge-hot',hot:true,desc:'性价比均衡的主力套餐，适合正式投放。',feats:['30 秒 / 单一画幅','5–8 个镜头结构','含日语字幕与 BGM','含 2 次修改'],cta:'咨询标准版'},
+    {id:'PREMIUM',name:'PREMIUM 精品版',len:'30–60 秒',price:'98,000',unit:'日元起',desc:'适合复杂演出与人物场景的高完成度作品。',feats:['30–60 秒','按脚本设计复杂结构','含 2 次修改','视内容单独报价'],cta:'咨询精品版'}
+  ],
+  monthly:{name:'MONTHLY 月度套餐',price:'248,000',unit:'日元起 / 月',desc:'配合每月社媒更新与广告投放，统一风格交付 8 条短视频。',feats:['每月 8 条 15 秒','统一风格 · 每条含 1 次修改','条数与时长可协商'],cta:'咨询包月'},
+  priceNotes:[
+    '以上价格均不含税。服务在中国境内提供，日本消费税不课税，无法开具日本合格发票（インボイス）。',
+    '新客试做 49,800 日元仅限首次下单的 1 条，第 2 条起按标准版价格。',
+    '修改以各套餐约定次数为限；超出后按制作费的 15% / 次（最低 5,000 日元）收取；脚本或方向变更需另行报价。',
+    '报价有效期 14 天；付款方式为下单时 50%、成片确认后 50%，跨境汇款手续费由客户承担。',
+    '生成式 AI 会根据需要用于背景、演出及人物镜头（画面人物均为 AI 生成，并非真实人物）；商品的形状、颜色、Logo 和包装不会改动。'
+  ],
+  faqKicker:'FAQ',faqTitle:'常见问题',faqSub:'还有疑问欢迎发邮件，我们通常会尽快回复。',
+  faqItems:[
+    {q:'需要准备哪些素材？',a:'建议准备高清商品图（白底图加场景图更佳）、Logo、品牌色和喜欢的参考视频；如有实拍视频素材，表现空间会更大。无需专门拍摄，也不用寄样。'},
+    {q:'是全部用 AI 做吗？人物是真人吗？',a:'背景、演出和部分人物镜头会使用生成式 AI，商品质感优先使用真实素材，属于 AI + 实拍混合制作。片中出现的人物均为 AI 生成，不是真人。'},
+    {q:'商品的颜色和形状会被改掉吗？',a:'不会。商品的形状、颜色、Logo 和包装都会严格保留，创意变化只限于背景、光影和演出范围。'},
+    {q:'多久可以交付？',a:'分镜确认后，初稿通常 7 个工作日，含修改的最终交付约 10 个工作日；具体随条数和难度变化，有明确交期请提前告知，加急会尽量协调。'},
+    {q:'修改次数和额外费用怎么算？',a:'每个套餐都写明包含次数（轻量版 1 次、标准版 2 次等）。请把反馈汇总后一次性提出，一轮集中反馈计为 1 次；超出次数按制作费 15% / 次（最低 5,000 日元）收费，脚本或方向变更另行报价。'},
+    {q:'怎么付款？能开发票吗？',a:'下单时支付 50%，确认成片后支付剩余 50%；以日元结算，支持 Wise 等跨境汇款，汇款手续费由客户承担。报价为不含税价，因服务在中国境内提供，日本消费税不课税，无法开具合格发票（インボイス）。'},
+    {q:'不懂日本社媒运营怎么办？',a:'我们会先了解投放平台、目标人群和商品卖点，再给出符合日本社媒语境的结构、日语文案和字幕建议；全程也可以直接用中文沟通。'},
+    {q:'成片可以商用吗？版权如何处理？',a:'交付成片可用于广告投放、社媒发布和电商页面等商业用途。请确保提供的商品素材、Logo 和品牌内容拥有合法使用权；BGM 使用可商用授权素材。AI 生成内容的版权规则因地区而异，我们不对第三方权利的完全无侵害作出担保。'}
+  ],
+  contactTitle:'先发来一张商品图，看看能做成什么样。',
+  contactLead:'告诉我们期望时长、投放平台和素材情况，即可免费获得报价；新客首单还可使用试做套餐。',
+  contactCta:'发邮件免费咨询',contactCopy:'复制邮箱地址',copied:'邮箱地址已复制',
+  contactMeta:'支持日语 · 中文 · 英语 ｜ 上海线上协作，全程无需见面',
+  contactCardTitle:'邮件里写上这些，沟通更快',
+  contactList:['商品 / 服务名称（可直接附图）','期望时长与条数','投放平台（Instagram / TikTok / YouTube Shorts 等）','现有素材（商品图 · Logo · 视频）','期望交期与预算（可选）'],
+  footMenuTitle:'菜单',footSvcTitle:'服务',footContactTitle:'联系',footMailCta:'发邮件咨询 →',
+  footDesc:'用商品实拍素材与生成式 AI，制作面向日本社媒的广告短视频，策划、剪辑、日语字幕一站式完成。',
+  footSample:'本页所有视频均为自主制作的作品样片。',
+  footAi:'生成式 AI 会根据需要用于背景、演出及人物镜头（画面人物均为 AI 生成，并非真实人物）；商品的形状、颜色、Logo 和包装不会改动。',
+  privacyNote:'本站使用 Google Analytics 匿名统计访问情况，不保存可识别个人身份的信息。',
+  mbarPrice:'<b>首单 ¥49,800 起</b>30 秒试做 · 不含税',mbarCta:'免费咨询',
+  mail:{
+    subject:'【AIVISTA】短视频制作咨询',
+    body:['您好 AIVISTA：','','想咨询社媒广告短视频制作，需求如下：','','· 商品 / 服务名称：','· 期望时长与条数：','· 投放平台：Instagram / TikTok / YouTube Shorts / 其他（　）','· 现有素材：商品图 / Logo / 已有视频 / 暂无','· 期望交期：','· 预算范围：','','如有参考视频或商品图片，可直接附件或发链接。','','谢谢！'],
+    planSubject:'【AIVISTA】{plan} 咨询',
+    planBody:['意向套餐：{plan}',''],
+    planName:{LIGHT:'轻量版 15 秒（29,800 日元起）',FIRST:'新客试做 30 秒（49,800 日元起）',STANDARD:'标准版 30 秒（59,800 日元起）',PREMIUM:'精品版（98,000 日元起）',MONTHLY:'月度套餐（248,000 日元起 / 月）'}
+  }
+},
+
+en:{
+  htmlLang:'en',
+  metaTitle:'AIVISTA · Product Photos into Thumb-stopping Social Ads | AI Video for Japan',
+  metaDesc:'Turn product photos into short ads for Instagram, TikTok and YouTube Shorts with generative AI and real footage. Concept, edit, Japanese subtitles and thumbnails included. From ¥29,800; first-order 30s trial from ¥49,800.',
+  ogTitle:'AIVISTA · Product photos in. Thumb-stopping ads out.',
+  ogDesc:'Short social ads built from product photos and generative AI. See self-initiated samples and transparent pricing.',
+  promoBadge:'First order',promoText:'30-second trial from ¥49,800 (excl. tax)',promoCta:'See pricing →',
+  navWorks:'Samples',navServices:'Services',navFlow:'Process',navPricing:'Pricing',navFaq:'FAQ',navCta:'Get a quote',
+  heroBadge:'AI SHORT-FORM VIDEO FOR JAPAN’S SOCIAL FEEDS',
+  heroTitle:'Product photos in. <span class="hl">Thumb-stopping ads</span> out.',
+  heroDesc:'We blend real product footage with generative AI to craft short ads for Instagram, TikTok and YouTube Shorts — concept, edit, Japanese subtitles and thumbnails handled end to end. Fifteen seconds by default, cut to fit each placement and message.',
+  heroCta1:'Get a free quote',heroCta2:'See the samples',
+  heroChips:['Start from product photos','First cut in 7 business days','Revisions stated upfront','Japanese subs · 9:16 & 16:9'],
+  heroStats:[{dyn:'works',l:'self-initiated samples'},{n:'7',l:'business days to first cut'},{n:'15s+',l:'length tuned to the brief'},{n:'9:16 / 16:9',l:'vertical & horizontal'}],
+  marquee:['Instagram Reels','TikTok','YouTube Shorts','LINE Ads','Rakuten','Amazon Product Pages','Product Landing Pages','Brand Films'],
+  worksKicker:'WORK',worksTitle:'Production Samples',
+  worksSub:'Every film below is a self-initiated AIVISTA sample, spanning apparel, pet & home, food, beauty and tech so you can judge the look and finish. Client work is published only where permission is granted.',
+  workCount:'{n} videos',sampleTag:'Self-initiated',
+  worksNote:'All videos shown are self-initiated production samples, not client campaigns or claims of real product results. Human shots are AI-generated, not real individuals.',
+  emptyTitle:'No samples published yet',emptyDesc:'New samples will appear here once published.',emptyCta:'Contact us',
+  skel:6,
+  svcKicker:'SERVICE',svcTitle:'What we make',
+  svcSub:'From product photos or existing footage, we handle concept, storyboard, AI-generated visuals, edit, Japanese subtitles and thumbnails in one workflow.',
+  svcItems:[
+    {icon:'film',t:'Social ad creative & production',d:'AI-assisted short ads for social feeds (15 seconds as the baseline, length adjusted to the project), from hook and storyboard through BGM and on-screen text.',chips:['From 15s','Concept & storyboard','BGM / SFX']},
+    {icon:'ratio',t:'Vertical 9:16 & horizontal 16:9 delivery',d:'Delivered in vertical 9:16 and horizontal 16:9, sized for Reels, TikTok, Shorts, LINE Ads and Rakuten / Amazon product pages.',chips:['9:16 Vertical','16:9 Horizontal','1:1 Square']},
+    {icon:'captions',t:'Japanese subtitles (SRT) & thumbnail design',d:'Natural Japanese captions and on-screen text tuned to Japanese feeds, plus click-ready thumbnails and downloadable SRT files.',chips:['SRT files','Japanese captions','Thumbnails']}
+  ],
+  svcExtraLabel:'Also available',
+  svcExtras:['Product & promo videos','Brand / company films','E-commerce page videos','Pet, food, apparel, beauty, tech'],
+  whyKicker:'STRENGTH',whyTitle:'Why teams work with AIVISTA',whySub:'',
+  whyItems:[
+    {icon:'photo',t:'Start with photos only',d:'No shipping or shoot needed — send high-resolution product images, a logo and any existing clips to kick off.'},
+    {icon:'spark',t:'Hybrid AI × live-action',d:'Generative AI builds backgrounds, scenes and people shots while product texture stays grounded in real footage, keeping cost and speed down.'},
+    {icon:'shield',t:'Your product stays unchanged',d:'Shape, color, logo and packaging are preserved exactly; creative changes stay in backgrounds, lighting and staging.'},
+    {icon:'language',t:'Japan-ready storytelling',d:'Hooks, scripts and captions tuned to Japanese social culture. Communicate in Japanese, Chinese or English.'},
+    {icon:'receipt',t:'Clear price & revisions',d:'Price, revision count and timeline are agreed before production, so costs never drift.'},
+    {icon:'clock',t:'Fast, from one video',d:'First cut in around 7 business days. One-off videos and monthly retainers of roughly eight videos are both welcome.'}
+  ],
+  flowKicker:'PROCESS',flowTitle:'How it works',flowSub:'Everything runs online, from the first message to final delivery.',
+  flowSteps:[
+    {t:'Inquiry',d:'Email us your product, desired length and available materials.'},
+    {t:'Brief & quote',d:'We confirm goal, audience and placement, then send a quote valid for 14 days.'},
+    {t:'Storyboard sign-off',d:'Structure, captions and direction are aligned and locked before production.'},
+    {t:'Production & first cut',d:'The first cut is delivered in around 7 business days after storyboard approval.'},
+    {t:'Feedback & revisions',d:'Revisions within your plan; one consolidated feedback round counts as one.'},
+    {t:'Delivery',d:'Final film, Japanese SRT subtitles and thumbnails, exported for each placement.'}
+  ],
+  priceKicker:'PRICE',priceTitle:'Pricing guide (excl. tax)',
+  priceSub:'Prices vary with length, volume, structure and materials. These are guide prices; you will receive a formal quote after we confirm the brief.',
+  plans:[
+    {id:'LIGHT',name:'LIGHT',len:'15-second plan',price:'29,800',unit:'JPY+',desc:'A low-risk first ad to test social performance.',feats:['15s / single aspect ratio','Edit from your materials','Japanese subs & BGM included','1 revision included'],cta:'Ask about Light'},
+    {id:'FIRST',name:'FIRST TRIAL',len:'30-second plan',price:'49,800',unit:'JPY+',badge:'First order only',badgeCls:'badge-first',desc:'For first-time clients: a full 30-second structure at a trial price.',feats:['Up to 30s / single ratio','1 revision included','No voice-over','Standard price from 2nd video'],cta:'Claim first-order trial'},
+    {id:'STANDARD',name:'STANDARD',len:'30-second plan',price:'59,800',unit:'JPY+',badge:'Most popular',badgeCls:'badge-hot',hot:true,desc:'The balanced main plan for real ad campaigns.',feats:['30s / single aspect ratio','5–8 crafted shots','Japanese subs & BGM included','2 revisions included'],cta:'Ask about Standard'},
+    {id:'PREMIUM',name:'PREMIUM',len:'30–60s',price:'98,000',unit:'JPY+',desc:'For polished films with complex scenes and people.',feats:['30–60 seconds','Script-based complex structure','2 revisions included','Quoted per brief'],cta:'Ask about Premium'}
+  ],
+  monthly:{name:'MONTHLY RETAINER',price:'248,000',unit:'JPY+ / month',desc:'Ongoing production matched to your monthly social and ad calendar — eight consistent videos.',feats:['8 × 15s videos / month','Unified tone · 1 revision each','Volume & length flexible'],cta:'Ask about retainer'},
+  priceNotes:[
+    'Prices exclude tax. Services are provided in China; Japanese consumption tax is not levied and a qualified invoice (invoice number) cannot be issued.',
+    'The ¥49,800 first-order trial applies to one video on the first order only; the standard price applies from the second video onward.',
+    'Revisions are limited to the count stated per plan; additional rounds cost 15% of the base price each (min. ¥5,000). Script or direction changes are quoted separately.',
+    'Quotes are valid for 14 days. Payment: 50% on order and 50% after final approval; overseas transfer fees are borne by the client.',
+    'Generative AI is used as needed for backgrounds, direction and human shots; the people shown are AI-generated, not real individuals. Product shape, color, logo and packaging are never altered.'
+  ],
+  faqKicker:'FAQ',faqTitle:'Frequently asked questions',faqSub:'Anything else? Email us — we aim to reply promptly.',
+  faqItems:[
+    {q:'What materials do I need?',a:'High-resolution product photos (white-background plus lifestyle shots are ideal), your logo, brand colors and any reference videos. Existing live-action footage broadens the creative range. No product shipping or shoot is required.'},
+    {q:'Is the whole video made by AI? Are the people real?',a:'We use generative AI for backgrounds, direction and some people shots, while prioritizing real product texture — a hybrid approach. All people on screen are AI-generated, not real individuals.'},
+    {q:'Will the product’s color or shape be changed?',a:'No. Shape, color, logo and packaging are preserved exactly; creative changes stay within backgrounds, lighting and staging.'},
+    {q:'How long does production take?',a:'The first cut is usually ready in 7 business days after storyboard approval, with final delivery around 10 business days including revisions. Volume and complexity can shift the schedule; tell us your deadline and we will do our best to accommodate rush requests.'},
+    {q:'How do revisions and extra charges work?',a:'Each plan includes a fixed number of revisions (1 for Light, 2 for Standard, etc.). Please consolidate feedback into one round, which counts as one revision. Extra rounds cost 15% of the base price each (min. ¥5,000); script or direction changes are quoted separately.'},
+    {q:'How do I pay, and can I get an invoice?',a:'50% is due on order and the remaining 50% after you approve the final film, in JPY via overseas transfer such as Wise; transfer fees are borne by the client. Prices are tax-exclusive; as services are provided in China, Japanese consumption tax does not apply and qualified invoices cannot be issued.'},
+    {q:'We don’t know Japanese social media well — is that okay?',a:'We align on placement, audience and product strengths first, then propose structure, Japanese copy and subtitles tuned to local feeds. You can communicate in Chinese or English throughout.'},
+    {q:'Can I use the videos commercially? Who owns the rights?',a:'Delivered films can be used for paid ads, social posts and e-commerce pages. Please ensure you own or hold the rights to the product materials, logos and brand content you provide; BGM is sourced from commercially usable libraries. AI copyright rules vary by region, and we do not guarantee complete non-infringement of third-party rights.'}
+  ],
+  contactTitle:'Send one product photo. See what it can become.',
+  contactLead:'Tell us the desired length, placement and available materials for a free quote — or start with the first-order trial.',
+  contactCta:'Get a free quote by email',contactCopy:'Copy email address',copied:'Email address copied',
+  contactMeta:'Japanese · Chinese · English ｜ Fully remote from Shanghai',
+  contactCardTitle:'What to include for a fast reply',
+  contactList:['Product / service name (attach photos)','Desired length and number of videos','Placement (Instagram / TikTok / YouTube Shorts, etc.)','Available materials (photos, logo, footage)','Timeline and budget range (optional)'],
+  footMenuTitle:'MENU',footSvcTitle:'SERVICES',footContactTitle:'CONTACT',footMailCta:'Email us →',
+  footDesc:'Short ads for Japan’s social feeds, built from real product footage and generative AI — concept, edit and Japanese subtitles in one place.',
+  footSample:'All videos on this page are self-initiated production samples.',
+  footAi:'Generative AI is used as needed for backgrounds, direction and human shots; the people shown are AI-generated, not real individuals. Product shape, color, logo and packaging are never altered.',
+  privacyNote:'This site uses Google Analytics to collect anonymous usage statistics. No personally identifiable information is stored.',
+  mbarPrice:'<b>Trial from ¥49,800</b>30s · excl. tax',mbarCta:'Free quote',
+  mail:{
+    subject:'[AIVISTA] Video production inquiry',
+    body:['Hello AIVISTA,','','I would like to discuss a social-ad video. Details below:','','· Product / service:','· Desired length & number of videos:','· Placement: Instagram / TikTok / YouTube Shorts / Other (　)','· Available materials: product photos / logo / existing footage / none','· Desired timeline:','· Budget range:','','Reference videos or product photos can be attached or sent as links.','','Thank you.'],
+    planSubject:'[AIVISTA] {plan} inquiry',
+    planBody:['Preferred plan: {plan}',''],
+    planName:{LIGHT:'Light 15s (from ¥29,800)',FIRST:'First-order trial 30s (from ¥49,800)',STANDARD:'Standard 30s (from ¥59,800)',PREMIUM:'Premium (from ¥98,000)',MONTHLY:'Monthly retainer (from ¥248,000/month)'}
+  }
 }
-function renderAbout(){
-  var ul=document.getElementById('aboutServices');
-  if(!ul)return;
-  ul.innerHTML=(I18N[LANG].services||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
-}
+};
+
+let LANG='ja', DATA=null;
+
+/* ── helpers ── */
+const $=function(s,r){return (r||document).querySelector(s);};
+const $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function fmtType(t){return t==='AI生成'?(LANG==='ja'?'AI生成':LANG==='zh'?'AI生成':'AI Generated'):t==='真人剪辑'?(LANG==='ja'?'実写編集':LANG==='zh'?'真人剪辑':'Live-action'):(LANG==='ja'?'ハイブリッド':LANG==='zh'?'混合':'Hybrid');}
-/* 作品卡文案：中文字段按语种翻译（画幅 / 题材 / 制作方式），未收录的词保持原样，绝不机翻 */
+function t(){return I18N[LANG];}
+function icon(name){return ICONS[name]||'';}
+
+/* 中文场景标签 → 日/英（沿用旧版字典，未收录词保持原样，绝不机翻） */
 const W_EN={'竖屏':'Vertical','横屏':'Landscape','方形':'Square','竖版':'Portrait','横版':'Landscape',
  '品牌广告':'Brand ad','产品广告':'Product ad','品牌広告':'Brand ad','汽车广告':'Automotive ad','車広告':'Automotive ad','食品包装展示':'Food packaging','食品':'Food',
  '商品展示':'Product showcase','商品訴求':'Product showcase','店铺宣传':'Store promotion','店舗訴求':'Store promotion',
@@ -318,51 +956,330 @@ function trWord(w){
   if(LANG==='zh')return String(w||'').trim();
   var dict=LANG==='ja'?W_JA:W_EN;
   if(dict[key])return dict[key];
-  // 允许“竖屏9:16”这类紧凑写法：前缀命中即替换前缀
   for(var k in dict){if(key.indexOf(k)===0)return (dict[k]+' '+key.slice(k.length)).trim();}
   return String(w||'').trim();
 }
-function fmtScene(t){return String(t||'').split(/[·・]/).map(function(x){return trWord(x.trim());}).filter(Boolean).join(' · ');}
-function fmtTool(t){return t?fmtScene(t):'';}
-function render(){
-  const samples=(DATA&&DATA.samples)||[];
-  const meta=document.querySelector('.hero-meta');
-  if(meta)meta.style.display=samples.length?'':'none';
-  document.getElementById('statWorks').textContent=samples.length;
-  const scenes={};samples.forEach(function(s){if(s.scene)scenes[s.scene]=1;});
-  document.getElementById('statScenes').textContent=Object.keys(scenes).length||samples.length;
-  document.getElementById('workCount').textContent=samples.length?(samples.length+' '+(LANG==='ja'?'件':LANG==='zh'?'个':'videos')):'';
-  var _up=(DATA&&DATA.updated||'').trim();if(!_up||_up==='尚未发布'||_up==='未发布')_up=I18N[LANG].np;
-  document.getElementById('updatedAt').textContent=(I18N[LANG].updated||'Updated')+': '+esc(_up);
-  const g=document.getElementById('gallery');
-  if(!samples.length){
-    g.innerHTML='<div class="empty"><div class="e-ico"></div><h3>'+I18N[LANG].noData+'</h3><p>'+I18N[LANG].noDataDesc+'</p><a class="empty-cta" href="mailto:aivista.business@gmail.com">'+I18N[LANG].ctaTitle+' →</a></div>';
-    return;
+function fmtScene(s){return String(s||'').split(/[·・]/).map(function(x){return trWord(x.trim());}).filter(Boolean).join(' · ');}
+function fmtTool(s){return s?fmtScene(s):'';}
+function fmtType(tp){
+  if(tp==='AI生成')return LANG==='ja'?'AI生成':LANG==='zh'?'AI 生成':'AI Generated';
+  if(tp==='真人剪辑')return LANG==='ja'?'実写編集':LANG==='zh'?'真人剪辑':'Live-action';
+  return LANG==='ja'?'ハイブリッド':LANG==='zh'?'混合制作':'Hybrid';
+}
+function durOf(scene){
+  var m=String(scene||'').match(/(\d+)\s*秒/);
+  if(!m)return '';
+  var s=parseInt(m[1],10);
+  return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+
+/* ── mailto 模板 ── */
+function mailHref(planId){
+  var m=t().mail, subject=m.subject, bodyLines=m.body.slice();
+  if(planId&&m.planName[planId]){
+    subject=m.planSubject.replace('{plan}',m.planName[planId]);
+    bodyLines=m.planBody.map(function(l){return l.replace('{plan}',m.planName[planId]);}).concat(bodyLines);
   }
-  // 单列网格：卡片上的「制作方式」徽标即说明，不再按类型分组重复一遍
-  g.innerHTML='<div class="grid">'+samples.map(function(s){
-      const way=s.tool||s.type||'';
-      return '<div class="card" onclick="playVid(\''+esc(s.vimeoId)+'\',\''+esc(s.title).replace(/'/g,"\\'")+'\',\''+esc(fmtScene(s.scene||'')).replace(/'/g,"\\'")+'\')">'+
-        '<div class="thumb"><iframe title="制作サンプル" src="https://player.vimeo.com/video/'+esc(s.vimeoId)+'?title=0&byline=0&portrait=0&background=1" loading="lazy" allow="autoplay;fullscreen" allowfullscreen></iframe>'+
-        (way?'<span class="badge-type">'+esc(fmtTool(way))+'</span>':'')+'<div class="play"><div class="play-ico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div></div>'+
-        '<div class="card-body"><div class="card-title">'+esc(s.title)+'</div>'+(s.scene?'<div class="card-scene">'+esc(fmtScene(s.scene))+'</div>':'')+
-        '<div class="card-tags"><span class="tag">'+esc(I18N[LANG].sampleTag)+'</span>'+(s.note?'<span class="tag">'+esc(s.note)+'</span>':'')+'</div></div></div>';
-    }).join('')+'</div>'+(I18N[LANG].sampleNote?'<p class="g-note">'+esc(I18N[LANG].sampleNote)+'</p>':'');
+  return 'mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(bodyLines.join('\n'));
+}
+function syncMailLinks(){$$('.js-mail').forEach(function(a){a.href=mailHref(a.getAttribute('data-plan')||'');});}
+
+/* ── rendering ── */
+function renderStatic(){
+  var d=t();
+  document.documentElement.setAttribute('lang',d.htmlLang);
+  document.title=d.metaTitle;
+  setMeta('description',d.metaDesc);
+  setMeta('og:title',d.ogTitle);setMeta('og:description',d.ogDesc);
+  $$('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(d[k]!==undefined)el.innerHTML=d[k];
+  });
+  $$('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===LANG);});
+}
+function setMeta(sel,val){var el=document.querySelector('meta[name="'+sel+'"],meta[property="'+sel+'"]');if(el)el.setAttribute('content',val);}
+
+function renderChips(){
+  $('#heroChips').innerHTML=t().heroChips.map(function(c){
+    return '<span class="chip">'+icon('check')+esc(c)+'</span>';
+  }).join('');
+}
+function renderStats(){
+  var n=DATA&&DATA.samples?DATA.samples.length:null;
+  $('#heroStats').innerHTML=t().heroStats.map(function(s){
+    var val=s.dyn?((n===null)?'—':n):s.n;
+    return '<div class="st"><b>'+esc(val)+'</b><span>'+esc(s.l)+'</span></div>';
+  }).join('');
+}
+function renderMarquee(){
+  var items=t().marquee.map(function(m){return '<span class="mq-item">'+esc(m)+'</span>';}).join('');
+  $('#mqTrack').innerHTML='<div class="mq-group">'+items+'</div><div class="mq-group" aria-hidden="true">'+items+'</div>';
+}
+function renderServices(){
+  var d=t();
+  $('#svcGrid').innerHTML=d.svcItems.map(function(it,i){
+    return '<article class="svc-card rv" style="--d:'+(i*0.07)+'s">'+
+      '<span class="svc-no">0'+(i+1)+'</span>'+
+      '<div class="svc-ico">'+icon(it.icon)+'</div>'+
+      '<h3>'+esc(it.t)+'</h3><p>'+esc(it.d)+'</p>'+
+      '<div class="svc-chips">'+it.chips.map(function(c){return '<span>'+esc(c)+'</span>';}).join('')+'</div></article>';
+  }).join('');
+  $('#svcExtras').innerHTML='<span class="ex-label">'+esc(d.svcExtraLabel)+'</span>'+
+    d.svcExtras.map(function(e){return '<span class="ex">'+esc(e)+'</span>';}).join('');
+}
+function renderWhy(){
+  $('#whyGrid').innerHTML=t().whyItems.map(function(it,i){
+    return '<article class="why-card rv" style="--d:'+((i%3)*0.07)+'s"><div class="why-ico">'+icon(it.icon)+'</div><h3>'+esc(it.t)+'</h3><p>'+esc(it.d)+'</p></article>';
+  }).join('');
+}
+function renderFlow(){
+  $('#flowGrid').innerHTML=t().flowSteps.map(function(s,i){
+    return '<div class="step rv" style="--d:'+(i*0.06)+'s"><div class="step-dot">'+String(i+1).padStart(2,'0')+'</div><h4>'+esc(s.t)+'</h4><p>'+esc(s.d)+'</p></div>';
+  }).join('');
+}
+function planCard(p){
+  var d=t();
+  var badge=p.badge?'<span class="plan-badge '+p.badgeCls+'">'+esc(p.badge)+'</span>':'';
+  var btnCls=p.hot?'btn-gold':'btn-outline-gold';
+  return '<article class="plan'+(p.hot?' hot rv':' rv')+'">'+badge+
+    '<div class="plan-name">'+esc(p.name)+'</div>'+
+    '<div class="plan-len">'+esc(p.len)+'</div>'+
+    '<div class="plan-price"><span class="cur">¥</span>'+esc(p.price)+'<span class="unit">'+esc(p.unit)+'</span></div>'+
+    '<p class="plan-desc">'+esc(p.desc)+'</p>'+
+    '<ul class="plan-feats">'+p.feats.map(function(f){return '<li>'+icon('check')+'<span>'+esc(f)+'</span></li>';}).join('')+'</ul>'+
+    '<a class="btn '+btnCls+' js-mail" data-plan="'+p.id+'" data-track="plan_cta" data-plan-id="'+p.id+'">'+esc(p.cta)+'</a></article>';
+}
+function renderPricing(){
+  var d=t();
+  $('#priceGrid').innerHTML=d.plans.map(planCard).join('');
+  var m=d.monthly;
+  $('#priceMonthly').innerHTML=
+    '<div><h3>'+esc(m.name)+'</h3><p>'+esc(m.desc)+'</p>'+
+    '<div class="m-feats">'+m.feats.map(function(f){return '<span>'+icon('check')+esc(f)+'</span>';}).join('')+'</div></div>'+
+    '<div class="m-price">¥'+esc(m.price)+'<small>'+esc(m.unit)+'</small></div>'+
+    '<a class="btn btn-outline-gold js-mail" data-plan="MONTHLY" data-track="plan_cta" data-plan-id="MONTHLY" style="white-space:nowrap">'+esc(m.cta)+'</a>';
+  $('#priceNotes').innerHTML=d.priceNotes.map(function(n){return '<p>'+esc(n)+'</p>';}).join('');
+}
+function renderFaq(){
+  $('#faqList').innerHTML=t().faqItems.map(function(f,i){
+    return '<div class="faq-item rv" style="--d:'+((i%4)*0.05)+'s"><button class="faq-q" type="button" aria-expanded="false">'+
+      '<span>'+esc(f.q)+'</span><span class="faq-ico">'+icon('plus')+'</span></button>'+
+      '<div class="faq-a"><div class="faq-a-inner">'+esc(f.a)+'</div></div></div>';
+  }).join('');
+}
+function renderContactList(){
+  $('#contactList').innerHTML=t().contactList.map(function(c){return '<li>'+icon('check')+'<span>'+esc(c)+'</span></li>';}).join('');
+}
+function renderFooter(){
+  var d=t();
+  $('#footMenu').innerHTML=[['#works',d.navWorks],['#services',d.navServices],['#flow',d.navFlow],['#pricing',d.navPricing],['#faq',d.navFaq]]
+    .map(function(x){return '<a href="'+x[0]+'">'+esc(x[1])+'</a>';}).join('');
+  $('#footSvc').innerHTML=d.svcItems.map(function(s){return '<span class="li">'+esc(s.t)+'</span>';}).join('');
+  $('#year').textContent=new Date().getFullYear();
+}
+
+/* ── gallery ── */
+function curated(id,field){
+  var c=CURATED[id];
+  if(!c)return '';
+  return (c[field]&&c[field][LANG])?c[field][LANG]:'';
+}
+function displayTitle(s){
+  var c=curated(s.vimeoId,'title');
+  if(c)return c;
+  var ti=String(s.title||'').trim();
+  if(ti&&!/^sample[\s\-_]*\d+$/i.test(ti)&&!/^サンプル[\s\-_]*\d+$/i.test(ti))return ti;
+  return t().worksTitle;
+}
+function renderSkeleton(){
+  var n=t().skel||6;
+  $('#gallery').innerHTML='<div class="skel-grid">'+Array.from({length:n}).map(function(){
+    return '<div><div class="sk-thumb"></div><div class="sk-line w40"></div><div class="sk-line w70"></div><div class="sk-line"></div></div>';
+  }).join('')+'</div>';
+}
+function renderEmpty(){
+  var d=t();
+  $('#gallery').innerHTML='<div class="empty"><div class="e-ico">'+icon('film')+'</div><h3>'+esc(d.emptyTitle)+'</h3><p>'+esc(d.emptyDesc)+'</p><a class="btn btn-dark js-mail" data-track="empty_cta">'+esc(d.emptyCta)+'</a></div>';
+}
+function renderGallery(){
+  var g=$('#gallery');if(!g)return;
+  var d=t();
+  if(!DATA){renderSkeleton();updateCount(0,true);return;}
+  var samples=(DATA&&DATA.samples)||[];
+  updateCount(samples.length,false);
+  if(!samples.length){renderEmpty();syncMailLinks();return;}
+  g.innerHTML='<div class="works-grid">'+samples.map(function(s,i){
+    var id=esc(s.vimeoId), title=displayTitle(s), cat=curated(s.vimeoId,'cat')||fmtScene(s.scene||''),
+        catchTxt=curated(s.vimeoId,'catch'), dur=durOf(s.scene),
+        typeLabel=fmtTool(s.tool||s.type)||fmtType(s.type),
+        meta=fmtScene(s.scene||'');
+    return '<article class="card rv" style="--d:'+((i%3)*0.08)+'s" data-vid="'+id+'" tabindex="0" role="button" aria-label="'+esc(title)+'">'+
+      '<div class="thumb" data-vid="'+id+'">'+
+        '<img class="poster-img" alt="'+esc(title)+'" loading="lazy" referrerpolicy="no-referrer">'+
+        '<div class="thumb-fallback">'+icon('film')+'</div>'+
+        (typeLabel?'<span class="badge-type">'+esc(typeLabel)+'</span>':'')+
+        (dur?'<span class="badge-dur">'+dur+'</span>':'')+
+        '<div class="thumb-veil"></div>'+
+        '<div class="play"><span class="play-ico">'+icon('play')+'</span></div>'+
+      '</div>'+
+      '<div class="card-body">'+
+        '<div class="card-kicker"><span class="card-cat">'+esc(cat)+'</span><span class="card-no">'+String(i+1).padStart(2,'0')+'</span></div>'+
+        '<h3 class="card-title">'+esc(title)+'</h3>'+
+        (catchTxt?'<p class="card-catch">'+esc(catchTxt)+'</p>':'')+
+        '<div class="card-tags"><span class="tag tag-gold">'+esc(d.sampleTag)+'</span>'+
+          (s.note?'<span class="tag">'+esc(s.note)+'</span>':'')+
+          (meta?'<span class="tag">'+esc(meta)+'</span>':'')+
+        '</div>'+
+      '</div></article>';
+  }).join('')+'</div>'+
+  '<p class="g-note rv">'+esc(d.worksNote)+'</p>';
+  hydratePosters(g);
+  observeReveals(g);
+  syncMailLinks();
+}
+function updateCount(n,loading){
+  var el=$('#workCount');if(!el)return;
+  if(loading){el.textContent='';return;}
+  el.textContent=t().workCount.replace('{n}',n);
+}
+function hydratePosters(root){
+  $$('.thumb[data-vid]',root).forEach(function(th){
+    var id=th.getAttribute('data-vid'), img=$('.poster-img',th);
+    if(!img)return;
+    img.addEventListener('load',function(){th.classList.add('has-img');},{once:true});
+    img.addEventListener('error',function(){th.classList.add('no-img');},{once:true});
+    var cached='';
+    try{cached=sessionStorage.getItem('avth_'+id)||'';}catch(e){}
+    if(cached){img.src=cached;return;}
+    fetch('https://vimeo.com/api/oembed.json?url='+encodeURIComponent('https://vimeo.com/'+id)+'&width=1280')
+      .then(function(r){return r.ok?r.json():Promise.reject(new Error('oembed'));})
+      .then(function(j){
+        if(j&&j.thumbnail_url){
+          try{sessionStorage.setItem('avth_'+id,j.thumbnail_url);}catch(e){}
+          img.src=j.thumbnail_url;
+        }else th.classList.add('no-img');
+      })
+      .catch(function(){th.classList.add('no-img');});
+  });
+}
+
+/* ── modal ── */
+function findSample(id){
+  var list=(DATA&&DATA.samples)||[];
+  for(var i=0;i<list.length;i++)if(String(list[i].vimeoId)===String(id))return list[i];
+  return null;
 }
 function playVid(id,title,desc){
-  document.getElementById('vidBox').innerHTML='<iframe title="制作サンプル" src="https://player.vimeo.com/video/'+id+'?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>';
-  document.getElementById('vidTitle').textContent=title;
-  document.getElementById('vidDesc').textContent=desc||'';
-  document.getElementById('modal').classList.add('show');
+  $('#vidBox').innerHTML='<iframe title="AIVISTA sample" src="https://player.vimeo.com/video/'+encodeURIComponent(id)+'?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>';
+  $('#vidTitle').textContent=title||'';
+  $('#vidDesc').textContent=desc||'';
+  $('#modal').classList.add('show');
   document.body.style.overflow='hidden';
   if(window.gtag)gtag('event','sample_play',{video_id:id,video_title:title||''});
   if(window.avPost)avPost({event:'sample_play',video_id:id,video_title:title||''});
 }
-function closeVid(){document.getElementById('modal').classList.remove('show');document.getElementById('vidBox').innerHTML='';document.body.style.overflow='';}
+function closeVid(){
+  $('#modal').classList.remove('show');
+  $('#vidBox').innerHTML='';
+  document.body.style.overflow='';
+}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeVid();});
+$('#gallery').addEventListener('click',function(e){
+  var card=e.target.closest('.card[data-vid]');if(!card)return;
+  openCard(card.getAttribute('data-vid'));
+});
+$('#gallery').addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var card=e.target.closest('.card[data-vid]');if(!card)return;
+  e.preventDefault();openCard(card.getAttribute('data-vid'));
+});
+function openCard(id){
+  var s=findSample(id)||{vimeoId:id};
+  var title=displayTitle(s);
+  var desc=[curated(id,'cat'),curated(id,'catch'),fmtScene(s.scene||'')].filter(Boolean).join(' · ');
+  playVid(id,title,desc);
+}
 
-/* ═══ Google Analytics 4（GA4）访问统计 ═══
-   拿到 GA4 测量 ID 后把 GA_ID 换掉；占位状态下不加载外部脚本、不发任何统计请求。 */
+/* ── faq / copy / tracking delegation ── */
+$('#faqList').addEventListener('click',function(e){
+  var q=e.target.closest('.faq-q');if(!q)return;
+  var item=q.parentElement, ans=$('.faq-a',item), open=item.classList.contains('open');
+  $$('.faq-item.open',$('#faqList')).forEach(function(o){
+    if(o!==item){o.classList.remove('open');$('.faq-q',o).setAttribute('aria-expanded','false');$('.faq-a',o).style.maxHeight='0px';}
+  });
+  if(open){item.classList.remove('open');q.setAttribute('aria-expanded','false');ans.style.maxHeight='0px';}
+  else{item.classList.add('open');q.setAttribute('aria-expanded','true');ans.style.maxHeight=ans.scrollHeight+'px';}
+});
+function showToast(msg){
+  var t=$('#toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(showToast._tm);showToast._tm=setTimeout(function(){t.classList.remove('show');},2200);
+}
+$('#copyMail').addEventListener('click',function(){
+  function ok(){showToast(t().copied);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(EMAIL).then(ok).catch(fallback);}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=EMAIL;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){showToast(EMAIL);}document.body.removeChild(ta);}
+});
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-track]');
+  if(!el)return;
+  var payload={event:el.getAttribute('data-track')};
+  var pid=el.getAttribute('data-plan-id')||el.getAttribute('data-plan');
+  if(pid)payload.plan=pid;
+  if(window.gtag)gtag('event',payload.event,{plan:pid||''});
+  if(window.avPost)avPost(payload);
+});
+
+/* ── header / scrollspy / reveal ── */
+var header=$('#siteHeader');
+window.addEventListener('scroll',function(){header.classList.toggle('scrolled',window.scrollY>12);},{passive:true});
+(function scrollSpy(){
+  var links=$$('.nav-links a');
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){a.classList.remove('active');});
+        var a=map[en.target.id];if(a)a.classList.add('active');
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  ['works','services','flow','pricing','faq'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+var revealIO=null;
+function observeReveals(root){
+  if(!('IntersectionObserver' in window)){$$('.rv',root||document).forEach(function(el){el.classList.add('in');});return;}
+  if(!revealIO){
+    revealIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  }
+  $$('.rv:not(.in)',root||document).forEach(function(el){revealIO.observe(el);});
+}
+
+/* ── language ── */
+function detectLang(){
+  try{
+    var p=new URLSearchParams(location.search).get('lang');
+    if(p&&I18N[p])return p;
+    var saved=localStorage.getItem('av_show_lang');
+    if(saved&&I18N[saved])return saved;
+  }catch(e){}
+  return 'ja';
+}
+function setLang(l){
+  if(!I18N[l])l='ja';
+  LANG=l;
+  try{localStorage.setItem('av_show_lang',l);var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.toString());}catch(e){}
+  renderStatic();
+  renderChips();renderStats();renderMarquee();renderServices();renderWhy();renderFlow();renderPricing();renderFaq();renderContactList();renderFooter();
+  renderGallery();
+  syncMailLinks();
+  observeReveals(document);
+}
+
+/* ═══ Google Analytics 4（保持原有测量 ID） ═══ */
 const GA_ID='G-36PLZMM0JV';
 (function initGA(){
   if(!/^G-[A-Z0-9]+$/.test(GA_ID)||GA_ID.indexOf('XXXX')>=0)return;
@@ -375,8 +1292,7 @@ const GA_ID='G-36PLZMM0JV';
   window.gtag('config',GA_ID,{anonymize_ip:true});
 })();
 
-/* ═══ AIVISTA 自有统计（Cloudflare Workers 中转，供内部工作台读取）═══
-   ANALYTICS_URL 未回填（占位）时不加载、不发任何请求；不记录 IP 等个人信息。 */
+/* ═══ AIVISTA 自有统计（Cloudflare Workers 中转；不记录 IP 等个人信息） ═══ */
 const ANALYTICS_URL='https://aivista-analytics.aivista.workers.dev';
 (function initAnalytics(){
   if(!/^https:\/\/(script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec|[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev[^ ]*)\/?$/i.test(ANALYTICS_URL))return;
@@ -394,17 +1310,30 @@ const ANALYTICS_URL='https://aivista-analytics.aivista.workers.dev';
   window.avPost=function(payload){
     try{
       var p=uaParts();
+      var ref=document.referrer||'';
+      if(ref&&ref.indexOf(location.origin+location.pathname)===0)ref='';   /* 刷新时 referrer 是自己，按直接访问算 */
       var body=Object.assign({visitor:visitorId(),os:p.os,browser:p.browser,
-        source:document.referrer||'',lang:navigator.language||'',
+        source:ref,lang:navigator.language||'',
         tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')},payload||{});
       fetch(ANALYTICS_URL,{method:'POST',mode:'cors',cache:'no-store',
         headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).catch(function(){});
     }catch(e){}
   };
-  window.avPost({event:'page_view'});
+  /* 同一次会话 5 分钟内不重复上报 page_view，避免刷新被算成两次到访 */
+  try{
+    var last=Number(sessionStorage.getItem('av_pv_ts')||0);
+    if(!last||Date.now()-last>300000){
+      sessionStorage.setItem('av_pv_ts',String(Date.now()));
+      window.avPost({event:'page_view',page:'showcase'});
+    }
+  }catch(e){ window.avPost({event:'page_view',page:'showcase'}); }
 })();
 
-fetch('./showcase-data.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){DATA=d;setLang('ja');}).catch(function(){setLang('ja');});
+/* ── boot：先渲染静态三语，数据到达后渲染作品 ── */
+setLang(detectLang());
+fetch('./showcase-data.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;})
+  .then(function(d){DATA=d;renderStats();renderGallery();})
+  .catch(function(){DATA={samples:[]};renderStats();renderGallery();});
 </script>
 </body>
 </html>
