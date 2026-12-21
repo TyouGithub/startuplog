@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="manifest" href="./manifest.json?v=20261221-062"/>
 <script>
-var VER = '20261221-064';
+var VER = '20261221-065';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -2486,6 +2486,10 @@ function anlyRecentHTML(list,emptyText){
 function anlyDetail(kind){
   const a=_anlyLast;if(!a)return;
   const jp=a.jp||{},cn=a.cn||{},ot=a.other||{};
+  const dedupeNote=function(){
+    const dd=a.dedupe||{};const n=(Number(dd.pvMerged)||0)+(Number(dd.playMerged)||0);
+    return n?'<div class="anly-foot" style="margin-top:6px">已合并 '+n+' 次重复上报（同一访客 2 分钟内的重复加载 / 刷新），上面的次数是合并后的真实到访。</div>':'';
+  };
   if(kind==='jp'){
     const rows=(a.jpByOs||[]).map(function(x){return {k:ANLY_DEV[x.k]||x.k,n:x.n};});
     const vRows=(a.jpByVideo||[]).map(function(x){return {k:x.k||x.video_title||'未命名样片',n:x.n};});
@@ -2523,13 +2527,13 @@ function anlyDetail(kind){
       anlyRecentHTML(a.mismatchRecent||[],'没有对不上的记录（旧数据没有明细）。')+
       (Number(cn.pv)?'<div class="anly-sub" style="margin-top:12px">中国大陆 · 最近记录</div>'+anlyRecentHTML(a.cnRecent||[],'没有中国大陆的记录。'):'')+
       ((a.unknownRecent||[]).length?'<div class="anly-sub" style="margin-top:12px">无国家信息 · 最近记录</div>'+anlyRecentHTML(a.unknownRecent, '') : '')+
-      '<div class="anly-foot">判断是不是自己：对比 IP。日本客户＝日本运营商（NTT / KDDI / ケーブル TV 等）＋ 日语浏览器；本机测试＝你自己的出口 IP ＋ zh-CN。同一个 IP 反复出现，基本就是自测。</div>');
+      '<div class="anly-foot">判断是不是自己：对比 IP。日本客户＝日本运营商（NTT / KDDI / ケーブル TV 等）＋ 日语浏览器；本机测试＝你自己的出口 IP ＋ zh-CN。同一个 IP 反复出现，基本就是自测。</div>'+dedupeNote());
   }else{
     const rows=(a.otherByCountry||[]).map(function(x){return {k:anlyCC(x.k),n:x.n};});
     openSheet('其他国家',
       '<div class="anly-sub">一共 '+(Number(ot.pv)||0)+' 次到访，今天 '+(Number(ot.todayPv)||0)+' 次。按国家分开看，默认三位，多的收在下面。</div>'+
       (rows.length?anlyRowsHTML(rows,'var(--violet)'):'<div class="anly-empty">还没有其他国家的客户来过。</div>')+
-      (rows.length?'<div class="anly-sub" style="margin-top:12px">最近到访（含 IP）</div>'+anlyRecentHTML(a.otherRecent||[],'还没有到访记录。'):''));
+      (rows.length?'<div class="anly-sub" style="margin-top:12px">最近到访（含 IP）</div>'+anlyRecentHTML(a.otherRecent||[],'还没有到访记录。'):'')+dedupeNote());
   }
 }
 function paintAnalytics(a,note){
