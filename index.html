@@ -23,13 +23,13 @@
 <meta property="og:title" content="AIVISTA · 工作台"/>
 <meta property="og:description" content="AI 视频跨境外包业务的团队协作工作台"/>
 <meta property="og:type" content="website"/>
-<meta property="og:image" content="https://tyougithub.github.io/startuplog/icon512.png"/>
-<meta property="og:url" content="https://tyougithub.github.io/startuplog/"/>
+<meta property="og:image" content="https://zhangcreates.com/assets/icon512.png"/>
+<meta property="og:url" content="https://zhangcreates.com/workbench/"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="manifest" href="./manifest.json?v=20261221-062"/>
 <script>
-var VER = '20261221-065';
+var VER = '20261223-070';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -4273,7 +4273,7 @@ function parseVimeoId(url){
   const m=url.match(/(?:vimeo\.com\/)?(?:video\/)?(\d{7,12})/i);
   return m?m[1]:'';
 }
-function showcaseUrl(){return location.origin+location.pathname.replace(/index\.html$/, '')+'showcase.html';}
+function showcaseUrl(){return 'https://zhangcreates.com/showcase/';}
 function openShowcase(){window.open(showcaseUrl(),'_blank');}
 async function publishShowcase(){
   if(!tokenReady()){toast('请先配置访问令牌（需含 startuplog 仓库写权限）');openTokenDialog();return;}
