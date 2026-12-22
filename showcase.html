@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 ::selection{background:rgba(176,141,87,.25)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;position:relative;z-index:1}
-section{scroll-margin-top:84px}
+section{scroll-margin-top:76px}
 .serif{font-family:var(--serif)}
 
 /* ── buttons ── */
@@ -73,7 +73,7 @@ section{scroll-margin-top:84px}
 
 /* ── header ── */
 header{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.80);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
-header.scrolled{border-bottom-color:var(--line-2);box-shadow:0 10px 34px -22px rgba(20,22,26,.4)}
+header.scrolled{background:rgba(250,247,241,.93);border-bottom-color:var(--line-2);box-shadow:0 10px 34px -22px rgba(20,22,26,.4)}
 .hd{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
 .logo{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.22em;font-size:14px;color:var(--ink)}
 .logo img{width:34px;height:34px;border-radius:10px;box-shadow:0 2px 4px rgba(10,12,18,.16),0 12px 22px -14px rgba(10,12,18,.55)}
@@ -215,12 +215,90 @@ header.scrolled{border-bottom-color:var(--line-2);box-shadow:0 10px 34px -22px r
 .price-sec::before{content:'';position:absolute;left:50%;top:-260px;transform:translateX(-50%);width:760px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.14),transparent 68%);pointer-events:none}
 .price-sec .wrap{position:relative;z-index:1}
 .price-sec .sec-sub{color:rgba(247,244,238,.60)}
-.cur-switch{display:inline-flex;gap:4px;margin:28px 0 0;padding:4px;border:1px solid rgba(211,181,126,.30);border-radius:var(--pill);background:rgba(255,255,255,.045);flex-wrap:wrap}
-.cur-switch button{appearance:none;-webkit-appearance:none;border:none;background:transparent;color:rgba(247,244,238,.60);font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.12em;padding:9px 20px;border-radius:var(--pill);cursor:pointer;transition:background .25s var(--ease),color .25s,box-shadow .25s;line-height:1}
-.cur-switch button:hover{color:var(--white)}
-.cur-switch button.on{background:var(--gold-grad);color:#241B08;box-shadow:0 10px 24px -12px rgba(201,168,106,.85)}
-.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px;align-items:stretch}
-@media(max-width:640px){.cur-switch{display:flex;width:100%}.cur-switch button{flex:1;padding:10px 8px;font-size:10px;letter-spacing:.08em}}
+/* ── market switch：语言×币种一体，顺序与顶部语言完全一致（中 / EN / 日） ── */
+.mkt-head{margin:30px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mkt-label{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,244,238,.48);font-weight:700}
+.mkt-label::after{content:'';display:inline-block;width:44px;height:1px;background:linear-gradient(90deg,rgba(211,181,126,.65),transparent);margin-left:13px;vertical-align:middle}
+.mkt-switch{display:inline-flex;gap:5px;margin:14px 0 0;padding:5px;border:1px solid rgba(211,181,126,.30);border-radius:20px;background:rgba(255,255,255,.045);flex-wrap:wrap}
+.mkt-switch button{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1px solid transparent;background:transparent;color:rgba(247,244,238,.62);font-family:var(--sans);padding:9px 18px 8px;border-radius:15px;cursor:pointer;line-height:1.15;transition:background .25s var(--ease),color .25s,border-color .25s,box-shadow .25s,transform .18s var(--ease)}
+.mkt-switch button:hover{color:var(--white);background:rgba(255,255,255,.06)}
+.mkt-switch button:active{transform:scale(.97)}
+.mkt-switch .mkt-lang{font-size:12px;font-weight:700;letter-spacing:.06em}
+.mkt-switch .mkt-cur{font-size:9.5px;letter-spacing:.14em;opacity:.62;font-weight:700}
+.mkt-switch button.on{background:var(--gold-grad);color:#241B08;border-color:rgba(255,255,255,.28);box-shadow:0 14px 30px -14px rgba(201,168,106,.9)}
+.mkt-switch button.on .mkt-cur{opacity:.8}
+.lang button .lc{font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.03em;margin-left:3px;opacity:.48}
+.lang button.on .lc{opacity:.85}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px;align-items:stretch}
+@media(max-width:640px){
+  .mkt-switch{display:flex;width:100%;border-radius:18px}
+  .mkt-switch button{flex:1;align-items:center;padding:10px 6px 9px;border-radius:13px}
+  .mkt-switch .mkt-lang{font-size:11px}
+  .mkt-switch .mkt-cur{font-size:8.5px;letter-spacing:.08em}
+  .lang button .lc{display:none}
+}
+
+/* ── top scroll progress ── */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;pointer-events:none}
+.scroll-progress i{display:block;height:100%;width:100%;background:var(--gold-grad);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 10px rgba(211,181,126,.7)}
+
+/* ── side directory rail（桌面侧边目录） ── */
+.side-rail{position:fixed;top:50%;transform:translateY(-50%);z-index:70;display:none;flex-direction:column;width:54px;padding:12px 9px;gap:3px;
+  background:linear-gradient(180deg,rgba(20,23,32,.80),rgba(11,13,19,.66));
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(211,181,126,.22);border-radius:24px;box-shadow:0 34px 80px -34px rgba(0,0,0,.78);
+  overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 32px);scrollbar-width:none;
+  transition:width .5s var(--ease),left .35s var(--ease),border-color .3s,box-shadow .3s}
+.side-rail::-webkit-scrollbar{display:none}
+.side-rail:hover{width:180px;border-color:rgba(211,181,126,.44);box-shadow:0 42px 96px -34px rgba(0,0,0,.88)}
+.sr-brand{display:flex;align-items:center;gap:10px;height:34px;padding:0 7px;margin-bottom:7px;flex:none}
+.sr-brand .sr-logo{width:30px;height:30px;flex:none;border-radius:9px;background:var(--gold-grad);color:#241B08;display:grid;place-items:center;font-family:var(--serif);font-size:16px;font-weight:700;box-shadow:0 8px 18px -8px rgba(201,168,106,.9)}
+.sr-brand .sr-name{font-size:10.5px;font-weight:800;letter-spacing:.22em;color:var(--gold-3);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:.35s var(--ease)}
+.side-rail:hover .sr-name{opacity:1;transform:none}
+.sr-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+.sr-item{position:relative;display:flex;align-items:center;gap:11px;height:38px;padding:0 8px;border-radius:13px;color:rgba(247,244,238,.52);font-size:11.5px;font-weight:600;letter-spacing:.10em;white-space:nowrap;transition:color .25s,background .25s}
+.sr-item .sr-no{font-family:var(--serif);font-size:10px;font-weight:500;color:var(--gold-2);width:17px;flex:none;text-align:center;opacity:.75}
+.sr-item .sr-label{opacity:0;transform:translateX(-8px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.side-rail:hover .sr-label{opacity:1;transform:none}
+.sr-item:hover{color:var(--white);background:rgba(255,255,255,.06)}
+.sr-item.active{color:var(--gold-3);background:linear-gradient(115deg,rgba(201,168,106,.22),rgba(201,168,106,.05))}
+.sr-item.active .sr-no{opacity:1;color:var(--gold-3)}
+.sr-item.active::before{content:'';position:absolute;left:-9px;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--gold-grad);box-shadow:0 0 14px rgba(231,211,163,.9)}
+a.sr-mail{margin-top:7px;border-top:1px solid rgba(211,181,126,.16);border-radius:0 0 13px 13px;padding-top:9px}
+.sr-mail svg{width:17px;height:17px;flex:none;margin-left:0}
+@media(min-width:1360px){
+  .side-rail{display:flex;left:max(14px,calc(50% - 600px - 54px - 22px))}
+}
+@media(min-width:1440px){
+  .wrap{max-width:1080px}
+  .side-rail{width:180px;left:max(14px,calc(50% - 540px - 180px - 22px))}
+  .sr-label,.sr-name{opacity:1!important;transform:none!important}
+}
+.side-rail a:focus-visible,.dir-fab:focus-visible,.dir-close:focus-visible,.dir-ov-list a:focus-visible,.mkt-switch button:focus-visible,.lang button:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+
+/* ── mobile directory FAB + full-screen overlay（≤1024） ── */
+.dir-fab{position:fixed;right:16px;bottom:24px;z-index:65;display:none;align-items:center;gap:9px;padding:14px 20px;border-radius:var(--pill);border:1px solid rgba(255,255,255,.22);background:var(--gold-grad);color:#241B08;font-size:13px;font-weight:800;letter-spacing:.08em;cursor:pointer;box-shadow:0 22px 48px -16px rgba(176,141,87,.85);transition:transform .25s var(--ease)}
+.dir-fab:active{transform:scale(.96)}
+.dir-fab svg{width:17px;height:17px}
+@media(max-width:1024px){.dir-fab{display:inline-flex}}
+@media(max-width:860px){.dir-fab{bottom:96px;padding:12px 17px;font-size:12px}}
+.dir-overlay{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;padding:max(26px,env(safe-area-inset-top)) 28px max(30px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 90% at 85% -10%,#1B2030 0%,#0B0D13 55%,#07080C 100%);
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .38s var(--ease),visibility .38s,transform .38s var(--ease);overflow-y:auto}
+.dir-overlay.show{opacity:1;visibility:visible;transform:none}
+.dir-ov-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;max-width:680px;width:100%;margin-left:auto;margin-right:auto}
+.dir-ov-title{font-size:11px;letter-spacing:.34em;color:var(--gold-2);font-weight:800}
+.dir-close{width:44px;height:44px;border-radius:50%;border:1px solid rgba(237,234,228,.24);background:rgba(255,255,255,.05);color:#EDEAE4;font-size:18px;line-height:1;cursor:pointer;transition:transform .35s var(--ease),border-color .3s,color .3s}
+.dir-close:hover{transform:rotate(90deg);border-color:var(--gold-2);color:var(--gold-3)}
+.dir-ov-list{list-style:none;display:flex;flex-direction:column;gap:2px;max-width:680px;width:100%;margin:0 auto}
+.dir-ov-list a{display:flex;align-items:baseline;gap:20px;padding:14px 8px;border-bottom:1px solid rgba(247,244,238,.09);color:#F7F4EE;transition:padding-left .3s var(--ease),color .25s}
+.dir-ov-list .d-no{font-family:var(--serif);font-size:13px;color:var(--gold-2);width:30px;flex:none}
+.dir-ov-list .d-label{font-family:var(--serif);font-size:clamp(24px,7vw,37px);font-weight:500;letter-spacing:.02em;line-height:1.3}
+.dir-ov-list a:hover,.dir-ov-list a.active{color:var(--gold-3);padding-left:18px}
+.dir-ov-list a.active .d-no{color:var(--gold-3)}
+.dir-ov-foot{max-width:680px;width:100%;margin:26px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dir-ov-foot .d-mail{font-size:13px;color:rgba(247,244,238,.6);word-break:break-all}
+@media(min-width:1025px){.dir-overlay{display:none!important}}
 .plan{background:linear-gradient(180deg,#181C27,#10131B);border:1px solid rgba(255,255,255,.09);border-radius:var(--r-lg);padding:34px 25px 28px;display:flex;flex-direction:column;position:relative;transition:transform .32s var(--ease),border-color .32s,box-shadow .32s}
 .plan:hover{transform:translateY(-7px);border-color:rgba(211,181,126,.42);box-shadow:0 34px 70px -38px rgba(0,0,0,.8)}
 .plan.hot{background:linear-gradient(180deg,#FCF7EC,#F0E4CA);color:#241B08;border-color:transparent;box-shadow:0 36px 80px -34px rgba(201,168,106,.60)}
@@ -385,6 +463,34 @@ footer{background:#07080B;color:#C9C6BF;padding:76px 0 40px;position:relative;z-
 </head>
 <body>
 
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
+
+<nav class="side-rail" id="sideRail" aria-label="Section directory">
+  <div class="sr-brand"><span class="sr-logo">A</span><span class="sr-name">AIVISTA</span></div>
+  <ul class="sr-list" id="srList"></ul>
+  <a class="sr-item sr-mail js-mail" data-track="rail_cta" href="mailto:aivista.business@gmail.com">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <span class="sr-label" data-i18n="navCta">無料相談</span>
+  </a>
+</nav>
+
+<button class="dir-fab" id="dirFab" type="button" aria-haspopup="dialog" aria-controls="dirOverlay">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <span data-i18n="dirMenu">目录</span>
+</button>
+
+<div class="dir-overlay" id="dirOverlay" role="dialog" aria-modal="true" aria-label="Directory">
+  <div class="dir-ov-head">
+    <span class="dir-ov-title">AIVISTA · INDEX</span>
+    <button class="dir-close" id="dirClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <ul class="dir-ov-list" id="dirList"></ul>
+  <div class="dir-ov-foot">
+    <a class="d-mail" href="mailto:aivista.business@gmail.com">aivista.business@gmail.com</a>
+    <a class="btn btn-gold js-mail" data-track="dir_cta"><span data-i18n="navCta">無料相談</span></a>
+  </div>
+</div>
+
 <a class="promo" href="#pricing" data-track="promo_bar">
   <span class="p-badge" data-i18n="promoBadge">初回限定</span>
   <span data-i18n="promoText">30秒お試しプラン ¥49,800〜（税別）</span>
@@ -405,12 +511,12 @@ footer{background:#07080B;color:#C9C6BF;padding:76px 0 40px;position:relative;z-
       <a href="#faq" data-i18n="navFaq">FAQ</a>
     </nav>
     <div class="hd-right">
-      <div class="lang" role="group" aria-label="Language">
-        <button data-l="zh" onclick="setLang('zh')">中</button>
+      <div class="lang" role="group" aria-label="Language and currency">
+        <button data-l="zh" onclick="setLang('zh')">中<i class="lc">CNY</i></button>
         <span class="sep"></span>
-        <button data-l="en" onclick="setLang('en')">EN</button>
+        <button data-l="en" onclick="setLang('en')">EN<i class="lc">USD</i></button>
         <span class="sep"></span>
-        <button data-l="ja" class="on" onclick="setLang('ja')">日</button>
+        <button data-l="ja" class="on" onclick="setLang('ja')">日<i class="lc">JPY</i></button>
       </div>
       <a class="btn btn-dark btn-sm cta-top js-mail" data-i18n="navCta" data-track="header_cta">無料相談</a>
     </div>
@@ -493,10 +599,11 @@ footer{background:#07080B;color:#C9C6BF;padding:76px 0 40px;position:relative;z-
       <div class="sec-kicker rv"><span class="sec-num">05</span><span data-i18n="priceKicker">PRICE</span></div>
       <h2 class="sec-title rv" data-i18n="priceTitle"></h2>
       <p class="sec-sub rv" data-i18n="priceSub"></p>
-      <div class="cur-switch rv" id="curSwitch" role="group" aria-label="Currency">
-        <button type="button" data-c="JPY" onclick="setCur('JPY')">JPY 円</button>
-        <button type="button" data-c="USD" onclick="setCur('USD')">USD $</button>
-        <button type="button" data-c="CNY" onclick="setCur('CNY')">CNY 元</button>
+      <div class="mkt-head rv"><span class="mkt-label" data-i18n="marketLabel"></span></div>
+      <div class="mkt-switch rv" id="curSwitch" role="group" aria-label="Market, language and currency">
+        <button type="button" data-m="zh" onclick="setMarket('zh')"><span class="mkt-lang">中文</span><span class="mkt-cur">CNY ¥</span></button>
+        <button type="button" data-m="en" onclick="setMarket('en')"><span class="mkt-lang">English</span><span class="mkt-cur">USD $</span></button>
+        <button type="button" data-m="ja" onclick="setMarket('ja')"><span class="mkt-lang">日本語</span><span class="mkt-cur">JPY ¥</span></button>
       </div>
       <div class="price-grid" id="priceGrid"></div>
       <div class="monthly rv" id="priceMonthly"></div>
@@ -666,6 +773,7 @@ ja:{
   ogDesc:'商品写真と生成AIで、SNS広告用のショート動画を制作します。制作サンプル・料金の目安はこちら。',
   promoBadge:'初回限定',promoText:'30秒お試しプラン ¥49,800〜（税別）',promoCta:'料金を見る →',
   navWorks:'制作サンプル',navServices:'サービス',navFlow:'制作の流れ',navPricing:'料金',navFaq:'FAQ',navCta:'無料相談',
+  marketLabel:'市場と通貨を選択（言語も同時に切り替わります）',railWhy:'強み',railContact:'お問い合わせ',dirMenu:'目次',
   heroBadge:'日本のSNS広告向け AIショート動画制作',
   heroTitle:'商品写真を、<span class="hl">指が止まる広告</span>に。',
   heroDesc:'生成AIと実写素材を組み合わせ、Instagram・TikTok・YouTube ShortsなどのSNS広告向けショート動画を、企画から編集・日本語字幕まで一貫して制作。15秒を基本に、掲載媒体と目的に合わせて尺を調整します。',
@@ -756,6 +864,7 @@ zh:{
   ogDesc:'商品图 + 生成式 AI，做出能直接投放的日本社媒短视频。作品样片与价格参考请进。',
   promoBadge:'新客首单',promoText:'30 秒试做套餐 49,800 日元起（不含税）',promoCta:'查看价格 →',
   navWorks:'作品样片',navServices:'服务内容',navFlow:'合作流程',navPricing:'价格',navFaq:'常见问题',navCta:'免费咨询',
+  marketLabel:'选择市场与货币（页面语言会同步切换）',railWhy:'核心优势',railContact:'联系咨询',dirMenu:'目录',
   heroBadge:'面向日本社媒广告 · AI 短视频制作',
   heroTitle:'让商品图，变成<span class="hl">让人停下手指</span>的短视频。',
   heroDesc:'把商品实拍素材和生成式 AI 结合，一站式完成 Instagram、TikTok、YouTube Shorts 等平台的广告短视频——策划、剪辑、日语字幕到封面图都包。默认 15 秒，时长按投放平台和卖点灵活调整。',
@@ -846,6 +955,7 @@ en:{
   ogDesc:'Short social ads built from product photos and generative AI. See self-initiated samples and transparent pricing.',
   promoBadge:'First order',promoText:'30-second trial from ¥49,800 (excl. tax)',promoCta:'See pricing →',
   navWorks:'Samples',navServices:'Services',navFlow:'Process',navPricing:'Pricing',navFaq:'FAQ',navCta:'Get a quote',
+  marketLabel:'Choose your market — language switches with currency',railWhy:'Why us',railContact:'Contact',dirMenu:'Menu',
   heroBadge:'AI SHORT-FORM VIDEO FOR JAPAN’S SOCIAL FEEDS',
   heroTitle:'Product photos in. <span class="hl">Thumb-stopping ads</span> out.',
   heroDesc:'We blend real product footage with generative AI to craft short ads for Instagram, TikTok and YouTube Shorts — concept, edit, Japanese subtitles and thumbnails handled end to end. Fifteen seconds by default, cut to fit each placement and message.',
@@ -1055,26 +1165,39 @@ function updateJsonLdPrice(){
   var el=document.querySelector('script[type="application/ld+json"]');if(!el)return;
   try{var j=JSON.parse(el.textContent);j.priceRange=curCfg().range;el.textContent=JSON.stringify(j);}catch(e){}
 }
-function resolveCur(l){
+/* 语言与币种 1:1 绑定为「市场」：中→CNY / EN→USD / 日→JPY，顺序与顶部语言一致 */
+const CUR_TO_LANG={JPY:'ja',USD:'en',CNY:'zh'};
+function detectMarket(){
   try{
-    var p=new URLSearchParams(location.search).get('cur');
-    if(p&&CUR_ORDER.indexOf(p.toUpperCase())>=0)return p.toUpperCase();
-    if(localStorage.getItem('av_cur_manual')==='1'){
-      var s=localStorage.getItem('av_show_cur');
-      if(s&&CUR_ORDER.indexOf(s)>=0)return s;
-    }
+    var q=new URLSearchParams(location.search);
+    var l=q.get('lang');
+    if(l&&I18N[l])return l;
+    var c=q.get('cur');
+    if(c&&CUR_TO_LANG[c.toUpperCase()])return CUR_TO_LANG[c.toUpperCase()];
+    var sl=localStorage.getItem('av_show_lang');
+    if(sl&&I18N[sl])return sl;
+    var sc=localStorage.getItem('av_show_cur');   /* 兼容旧版单独记忆的币种 */
+    if(sc&&CUR_TO_LANG[sc.toUpperCase()])return CUR_TO_LANG[sc.toUpperCase()];
   }catch(e){}
-  return DEFAULT_CUR[l]||'JPY';
+  return 'ja';
 }
-function setCur(c){
-  if(CUR_ORDER.indexOf(c)<0)return;
-  CUR=c;
+function setMarket(l){
+  if(!I18N[l])l='ja';
+  LANG=l;
+  CUR=DEFAULT_CUR[l]||'JPY';
   try{
-    localStorage.setItem('av_show_cur',c);
-    localStorage.setItem('av_cur_manual','1');
-    var u=new URL(location.href);u.searchParams.set('cur',c);history.replaceState(null,'',u.toString());
+    localStorage.setItem('av_show_lang',l);
+    localStorage.setItem('av_show_cur',CUR);
+    var u=new URL(location.href);
+    u.searchParams.set('lang',l);u.searchParams.set('cur',CUR);
+    history.replaceState(null,'',u.toString());
   }catch(e){}
-  renderPricing();syncMailLinks();
+  renderStatic();
+  renderChips();renderStats();renderMarquee();renderServices();renderWhy();renderFlow();renderPricing();renderFaq();renderContactList();renderFooter();
+  renderRail();
+  renderGallery();
+  syncMailLinks();
+  observeReveals(document);
 }
 
 /* ── helpers ── */
@@ -1201,7 +1324,7 @@ function planCard(p){
 function renderPricing(){
   var d=t();
   var pt=$('[data-i18n="priceTitle"]');if(pt)pt.textContent=curTitle();
-  $$('#curSwitch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-c')===CUR);});
+  $$('#curSwitch button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===LANG);});
   $('#priceGrid').innerHTML=d.plans.map(planCard).join('');
   var m=d.monthly;
   $('#priceMonthly').innerHTML=
@@ -1438,17 +1561,7 @@ function detectLang(){
   }catch(e){}
   return 'ja';
 }
-function setLang(l){
-  if(!I18N[l])l='ja';
-  LANG=l;
-  CUR=resolveCur(l);
-  try{localStorage.setItem('av_show_lang',l);var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.toString());}catch(e){}
-  renderStatic();
-  renderChips();renderStats();renderMarquee();renderServices();renderWhy();renderFlow();renderPricing();renderFaq();renderContactList();renderFooter();
-  renderGallery();
-  syncMailLinks();
-  observeReveals(document);
-}
+function setLang(l){return setMarket(l);}   /* 顶部语言切换 = 切换对应市场与币种 */
 
 /* ═══ Google Analytics 4（保持原有测量 ID） ═══ */
 const GA_ID='G-36PLZMM0JV';
@@ -1500,8 +1613,71 @@ const ANALYTICS_URL='https://aivista-analytics.aivista.workers.dev';
   }catch(e){ window.avPost({event:'page_view',page:'showcase'}); }
 })();
 
+/* ── side directory：桌面金色目录轨 + 移动全屏目录 + 顶部进度线 ── */
+const RAIL_ITEMS=[
+  {id:'works',no:'01',label:'navWorks'},
+  {id:'services',no:'02',label:'navServices'},
+  {id:'why',no:'03',label:'railWhy'},
+  {id:'flow',no:'04',label:'navFlow'},
+  {id:'pricing',no:'05',label:'navPricing'},
+  {id:'faq',no:'06',label:'navFaq'},
+  {id:'contact',no:'07',label:'railContact'}
+];
+var railActiveId='works';
+function renderRail(){
+  var d=t();
+  $('#srList').innerHTML=RAIL_ITEMS.map(function(it){
+    return '<li><a class="sr-item" href="#'+it.id+'" data-target="'+it.id+'"><span class="sr-no">'+it.no+'</span><span class="sr-label">'+esc(d[it.label]||it.id)+'</span></a></li>';
+  }).join('');
+  $('#dirList').innerHTML=RAIL_ITEMS.map(function(it){
+    return '<li><a href="#'+it.id+'" data-target="'+it.id+'"><span class="d-no">'+it.no+'</span><span class="d-label">'+esc(d[it.label]||it.id)+'</span></a></li>';
+  }).join('');
+  syncRailActive(railActiveId);
+}
+function syncRailActive(id){
+  if(!id)return;
+  railActiveId=id;
+  $$('#srList .sr-item,#dirList a').forEach(function(a){
+    var on=a.getAttribute('data-target')===id;
+    a.classList.toggle('active',on);
+    if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+  });
+}
+function initSideRail(){
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting)syncRailActive(en.target.id);});
+    },{rootMargin:'-38% 0px -55% 0px'});
+    RAIL_ITEMS.forEach(function(it){var el=document.getElementById(it.id);if(el)io.observe(el);});
+  }
+  var bar=$('#scrollProgressBar'),ticking=false;
+  function paint(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    var p=max>0?h.scrollTop/max:0;
+    if(bar)bar.style.transform='scaleX('+Math.min(1,Math.max(0,p)).toFixed(4)+')';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;requestAnimationFrame(paint);
+  },{passive:true});
+  paint();
+  var fab=$('#dirFab'),ov=$('#dirOverlay'),closeBtn=$('#dirClose');
+  function openOv(){ov.classList.add('show');document.body.style.overflow='hidden';setTimeout(function(){try{closeBtn.focus();}catch(e){}},140);}
+  function closeOv(){ov.classList.remove('show');document.body.style.overflow='';}
+  if(fab)fab.addEventListener('click',openOv);
+  if(closeBtn)closeBtn.addEventListener('click',closeOv);
+  if(ov)ov.addEventListener('click',function(e){
+    if(e.target===ov)closeOv();
+    var a=e.target.closest&&e.target.closest('#dirList a');
+    if(a)closeOv();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&ov.classList.contains('show'))closeOv();});
+  window.addEventListener('resize',function(){if(window.innerWidth>1024&&ov&&ov.classList.contains('show'))closeOv();});
+}
+
 /* ── boot：先渲染静态三语，数据到达后渲染作品 ── */
-setLang(detectLang());
+initSideRail();
+setMarket(detectMarket());
 fetch('./showcase-data.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;})
   .then(function(d){DATA=d;renderStats();renderGallery();})
   .catch(function(){DATA={samples:[]};renderStats();renderGallery();});
