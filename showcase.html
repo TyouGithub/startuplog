@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#0B0D13"/>
-<meta name="description" content="AIVISTA — 商品写真からSNS広告用ショート動画を制作。生成AI×実写、15秒から。日本語字幕・縦型9:16/横型16:9対応。"/>
+<meta name="description" content="AIVISTA — 商品写真からSNS広告用ショート動画を制作。生成AI×実写、15秒から。中国語・英語・日本語・韓国語字幕、縦型9:16/横型16:9対応。"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="AIVISTA"/>
 <meta property="og:title" content="AIVISTA · 商品写真を、指が止まるショート動画へ。"/>
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./icon180.png?v=20261221-064"/>
 <link rel="icon" type="image/png" sizes="192x192" href="./icon192.png?v=20261221-064"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"AIVISTA","email":"aivista.business@gmail.com","url":"https://tyougithub.github.io/startuplog/showcase.html","areaServed":["JP","US","GB","CA","AU","CN"],"knowsLanguage":["ja","zh","en"],"priceRange":"JPY 29,800 - 248,000","description":"AI-assisted short social-ad video production for brands in Japan, English-speaking markets and Chinese cross-border sellers: product photos to vertical/horizontal ads with Japanese, English or Chinese subtitles. Pricing in JPY, USD and CNY."}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"AIVISTA","email":"aivista.business@gmail.com","url":"https://tyougithub.github.io/startuplog/showcase.html","areaServed":["CN","US","GB","CA","AU","JP","KR"],"knowsLanguage":["zh","en","ja","ko"],"priceRange":"JPY 29,800 - 248,000","description":"AI-assisted short social-ad video production for brands in China, English-speaking markets, Japan and Korea: product photos to vertical/horizontal ads with Chinese, English, Japanese or Korean subtitles. Pricing in CNY, USD, JPY and KRW."}
 </script>
 <style>
 :root{
@@ -27,8 +27,8 @@
   --gold:#B08D57;--gold-2:#D3B57E;--gold-3:#E7D3A3;
   --gold-grad:linear-gradient(115deg,#B08D57 0%,#E7D3A3 48%,#C9A86A 78%,#9C7A48 100%);
   --line:rgba(22,24,29,.10);--line-2:rgba(22,24,29,.06);--line-d:rgba(247,244,238,.12);
-  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Songti SC","Noto Serif JP",Georgia,"Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Songti SC","Noto Serif JP","AppleMyungjo","Noto Serif KR","Batang",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   --max:1200px;--ease:cubic-bezier(.22,.61,.36,1);
   --r-lg:22px;--r:16px;--r-sm:11px;--pill:999px;
   --shadow:0 30px 70px -34px rgba(20,22,26,.38);
@@ -37,6 +37,8 @@
 html{scroll-behavior:smooth}
 html[lang^="zh"]{--serif:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;--sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif}
 html[lang^="zh"] h1,html[lang^="zh"] h2,html[lang^="zh"] h3,.zh-heavy{font-weight:600}
+html[lang^="ko"]{--serif:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;--sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif}
+html[lang^="ko"] h1,html[lang^="ko"] h2,html[lang^="ko"] h3{font-weight:700;letter-spacing:-.012em;word-break:keep-all}
 body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(110% 60% at 50% -8%,rgba(176,141,87,.07),transparent 60%)}
 img{max-width:100%;display:block}
@@ -545,6 +547,8 @@ footer{background:#07080B;color:#C9C6BF;padding:76px 0 40px;position:relative;z-
         <button data-l="en" onclick="setLang('en')">EN<i class="lc">USD</i></button>
         <span class="sep"></span>
         <button data-l="ja" class="on" onclick="setLang('ja')">日<i class="lc">JPY</i></button>
+        <span class="sep"></span>
+        <button data-l="ko" onclick="setLang('ko')">한<i class="lc">KRW</i></button>
       </div>
       <a class="btn btn-dark btn-sm cta-top js-mail" data-i18n="navCta" data-track="header_cta">無料相談</a>
     </div>
@@ -632,6 +636,7 @@ footer{background:#07080B;color:#C9C6BF;padding:76px 0 40px;position:relative;z-
         <button type="button" data-m="zh" onclick="setMarket('zh')"><span class="mkt-lang">中文</span><span class="mkt-cur">CNY ¥</span></button>
         <button type="button" data-m="en" onclick="setMarket('en')"><span class="mkt-lang">English</span><span class="mkt-cur">USD $</span></button>
         <button type="button" data-m="ja" onclick="setMarket('ja')"><span class="mkt-lang">日本語</span><span class="mkt-cur">JPY ¥</span></button>
+        <button type="button" data-m="ko" onclick="setMarket('ko')"><span class="mkt-lang">한국어</span><span class="mkt-cur">KRW ₩</span></button>
       </div>
       <div class="price-grid" id="priceGrid"></div>
       <div class="monthly rv" id="priceMonthly"></div>
@@ -762,9 +767,9 @@ footer{background:#07080B;color:#C9C6BF;padding:76px 0 40px;position:relative;z-
 
 <script>
 /* ════════════════════════════════════════════════════════════
-   AIVISTA Showcase — trilingual landing page
+   AIVISTA Showcase — quadrilingual landing page (zh / en / ja / ko)
    数据仍由 showcase-data.json（工作台一键发布）驱动；
-   CURATED 仅按 vimeoId 补充三语精选文案，不改变发布开关逻辑。
+   CURATED 仅按 vimeoId 补充四语精选文案，不改变发布开关逻辑。
    ════════════════════════════════════════════════════════════ */
 const EMAIL='aivista.business@gmail.com';
 
@@ -791,24 +796,24 @@ const ICONS={
 
 /* 按 vimeoId 补充的三语精选文案（仅文案；是否展示仍由 showcase-data.json 决定） */
 const CURATED={
-  '1256539933':{cat:{ja:'生活雑貨・チタンタンブラー',zh:'生活好物 · 钛杯',en:'Lifestyle / Titanium Tumbler'},
-    title:{ja:'虹色チタンカップのある朝',zh:'彩虹钛杯的清晨',en:'A Rainbow Titanium Morning'},
-    catch:{ja:'虹色に輝く純チタンマグの質感をマクロで捉え、朝のアイスドリンク、ギフト、友人とのガーデンティーまで。暮らしに寄り添う名脇役として商品の魅力を描きます。',zh:'用微距拍出彩虹纯钛杯的锤纹与光泽，从清晨一杯冰饮、送礼心意到闺蜜花园茶聚，让杯子成为生活里的颜值担当。',en:'Macro shots of an iridescent pure-titanium mug move from an iced morning drink to gifting and a garden tea with friends—a small daily luxury.'}},
-  '1256673085':{cat:{ja:'家電・暖房機',zh:'家电 · 取暖器',en:'Home Appliance / Heater'},
-    title:{ja:'猫と過ごす、あたたかな冬リビング',zh:'有猫陪伴的暖冬客厅',en:'A Warm Winter Room with the Cat'},
-    catch:{ja:'ラグドール猫と暮らす冬のリビングで、速暖・安全・静音といった暖房機の特長を、読書やスキンケア、就寝前の日常シーンに溶け込ませて伝えます。',zh:'以布偶猫和女生的冬日客厅为主线，把速热、安全断电、静音柔光等取暖器卖点，融进阅读、护肤和入睡的日常，温暖不硬广。',en:'A ragdoll cat and a cozy living room turn a heater’s fast warmth, safety and quiet operation into everyday moments of reading, skincare and sleep.'}},
-  '1256674098':{cat:{ja:'食品・カップ麺',zh:'食品 · 速食面叶',en:'Food / Cup Noodles'},
-    title:{ja:'帰省の食卓の、すっぱうまい一杯',zh:'回家餐桌上的那碗酸汤面',en:'A Taste of Coming Home'},
-    catch:{ja:'オフィスから新幹線での帰省、母と娘のキッチン、一家の食卓へ。カップ麺を「帰りたくなる味」として描き、湯気と麺の接写で食欲と情緒を両立しました。',zh:'从职场午餐、高铁归途到妈妈的厨房和团圆饭桌，把一杯酸汤面叶写成“想家的味道”，用热气腾腾的特写同时勾起食欲与情绪。',en:'From an office lunch to the high-speed train home and the family table, cup noodles become the flavor of reunion, with steaming close-ups that deliver appetite and emotion.'}},
-  '1256667856':{cat:{ja:'コスメ・フレグランス',zh:'美妆 · 香水',en:'Beauty / Fragrance'},
-    title:{ja:'上海の街を花で染める香りの旅',zh:'把上海染成花海的香气之旅',en:'A Scent That Turns Shanghai in Bloom'},
-    catch:{ja:'外灘・外白渡橋・陸家嘴の摩天楼を生成AIの花々で彩り、白い服の女性が街を歩く映画のようなブランドフィルム。香りの世界観を映像化します。',zh:'在外滩、外白渡桥和陆家嘴天际线上，用 AI 花海特效让整座城市绽放，跟随白衣女主的脚步，完成一支电影感香水品牌短片。',en:'The Bund, Waibaidu Bridge and the Lujiazui skyline burst into generative flowers as a woman in white walks through a cinematic fragrance brand film.'}},
-  '1256684956':{cat:{ja:'ペット用品・自動給水器',zh:'宠物用品 · 智能饮水机',en:'Pet Gear / Water Fountain'},
-    title:{ja:'愛犬が水を飲む、その瞬間に',zh:'金毛低头喝水的那一刻',en:'The Moment Your Dog Drinks'},
-    catch:{ja:'ゴールデンレトリバーの飲水クローズアップと、月のような注ぎ口から流れる水のマクロで、ペット用自動給水器の清潔さとデザインを伝えます。',zh:'用金毛饮水的近距离特写和月牙出水口的水流微距，把宠物智能饮水机的洁净流动感与家居设计质感，直接拍给养宠人看。',en:'An intimate golden-retriever drinking close-up and macro shots of the crescent spout bring out the cleanliness, motion and design of a pet water fountain.'}},
-  '1256686252':{cat:{ja:'家電・洗濯機',zh:'家电 · 洗烘一体机',en:'Home Appliance / Washer'},
-    title:{ja:'一滴の油ジミから始まる洗濯ドラマ',zh:'从一滴红油开始的洗衣小故事',en:'A Mini Drama from One Sauce Stain'},
-    catch:{ja:'宅配麺を食べてセーターに付いた赤いシミをきっかけに、水流・洗浄・護色・静音・香り仕上げまでを物語仕立てで展開。家電の機能を感情移入できる演出で見せます。',zh:'女生宅家吃面、猫咪上桌，红油意外溅上毛衣——以此为开场，把洗涤、护色、去污、减震到蒸汽蓬松留香，编成一支有惊无险的洗衣短片。',en:'A chili-oil stain on a cozy sweater sparks a story—wash action, color care, stain lift, quiet spin and steam freshness—turning washer features into a story viewers follow.'}}
+  '1256539933':{cat:{ja:'生活雑貨・チタンタンブラー',zh:'生活好物 · 钛杯',en:'Lifestyle / Titanium Tumbler',ko:'생활용품 · 티타늄 텀블러'},
+    title:{ja:'虹色チタンカップのある朝',zh:'彩虹钛杯的清晨',en:'A Rainbow Titanium Morning',ko:'무지갯빛 티타늄 컵이 있는 아침'},
+    catch:{ja:'虹色に輝く純チタンマグの質感をマクロで捉え、朝のアイスドリンク、ギフト、友人とのガーデンティーまで。暮らしに寄り添う名脇役として商品の魅力を描きます。',zh:'用微距拍出彩虹纯钛杯的锤纹与光泽，从清晨一杯冰饮、送礼心意到闺蜜花园茶聚，让杯子成为生活里的颜值担当。',en:'Macro shots of an iridescent pure-titanium mug move from an iced morning drink to gifting and a garden tea with friends—a small daily luxury.',ko:'무지갯빛으로 빛나는 순티타늄 머그의 질감을 매크로로 담아, 아침 아이스드링크부터 선물, 친구와의 가든 티까지. 일상 곁을 지키는 조연으로 상품의 매력을 그립니다.'}},
+  '1256673085':{cat:{ja:'家電・暖房機',zh:'家电 · 取暖器',en:'Home Appliance / Heater',ko:'가전 · 온풍기'},
+    title:{ja:'猫と過ごす、あたたかな冬リビング',zh:'有猫陪伴的暖冬客厅',en:'A Warm Winter Room with the Cat',ko:'고양이와 함께하는 따뜻한 겨울 거실'},
+    catch:{ja:'ラグドール猫と暮らす冬のリビングで、速暖・安全・静音といった暖房機の特長を、読書やスキンケア、就寝前の日常シーンに溶け込ませて伝えます。',zh:'以布偶猫和女生的冬日客厅为主线，把速热、安全断电、静音柔光等取暖器卖点，融进阅读、护肤和入睡的日常，温暖不硬广。',en:'A ragdoll cat and a cozy living room turn a heater’s fast warmth, safety and quiet operation into everyday moments of reading, skincare and sleep.',ko:'랙돌 고양이와 사는 겨울 거실에서 빠른 난방·안전·저소음이라는 온풍기의 장점을 독서·스킨케어·취침 전 일상 장면에 녹여 전합니다.'}},
+  '1256674098':{cat:{ja:'食品・カップ麺',zh:'食品 · 速食面叶',en:'Food / Cup Noodles',ko:'식품 · 컵면'},
+    title:{ja:'帰省の食卓の、すっぱうまい一杯',zh:'回家餐桌上的那碗酸汤面',en:'A Taste of Coming Home',ko:'귀성길 식탁의 새콤하고 든든한 한 그릇'},
+    catch:{ja:'オフィスから新幹線での帰省、母と娘のキッチン、一家の食卓へ。カップ麺を「帰りたくなる味」として描き、湯気と麺の接写で食欲と情緒を両立しました。',zh:'从职场午餐、高铁归途到妈妈的厨房和团圆饭桌，把一杯酸汤面叶写成“想家的味道”，用热气腾腾的特写同时勾起食欲与情绪。',en:'From an office lunch to the high-speed train home and the family table, cup noodles become the flavor of reunion, with steaming close-ups that deliver appetite and emotion.',ko:'사무실에서 신칸센 귀성길, 어머니와 딸의 부엌, 온 가족의 식탁까지. 컵면을 「돌아가고 싶은 맛」으로 그리며 김이 모락모락 나는 면 클로즈업으로 식욕과 정서를 동시에 담았습니다.'}},
+  '1256667856':{cat:{ja:'コスメ・フレグランス',zh:'美妆 · 香水',en:'Beauty / Fragrance',ko:'뷰티 · 프래그런스'},
+    title:{ja:'上海の街を花で染める香りの旅',zh:'把上海染成花海的香气之旅',en:'A Scent That Turns Shanghai in Bloom',ko:'상하이의 거리를 꽃으로 물들이는 향기 여행'},
+    catch:{ja:'外灘・外白渡橋・陸家嘴の摩天楼を生成AIの花々で彩り、白い服の女性が街を歩く映画のようなブランドフィルム。香りの世界観を映像化します。',zh:'在外滩、外白渡桥和陆家嘴天际线上，用 AI 花海特效让整座城市绽放，跟随白衣女主的脚步，完成一支电影感香水品牌短片。',en:'The Bund, Waibaidu Bridge and the Lujiazui skyline burst into generative flowers as a woman in white walks through a cinematic fragrance brand film.',ko:'와이탄·와이바이두교·루자이쭈이 고층 빌딩을 생성 AI의 꽃으로 물들이고, 흰 옷의 여성이 거리를 걷는 영화 같은 브랜드 필름. 향의 세계관을 영상으로 구현합니다.'}},
+  '1256684956':{cat:{ja:'ペット用品・自動給水器',zh:'宠物用品 · 智能饮水机',en:'Pet Gear / Water Fountain',ko:'반려용품 · 자동 급수기'},
+    title:{ja:'愛犬が水を飲む、その瞬間に',zh:'金毛低头喝水的那一刻',en:'The Moment Your Dog Drinks',ko:'반려견이 물을 마시는 그 순간'},
+    catch:{ja:'ゴールデンレトリバーの飲水クローズアップと、月のような注ぎ口から流れる水のマクロで、ペット用自動給水器の清潔さとデザインを伝えます。',zh:'用金毛饮水的近距离特写和月牙出水口的水流微距，把宠物智能饮水机的洁净流动感与家居设计质感，直接拍给养宠人看。',en:'An intimate golden-retriever drinking close-up and macro shots of the crescent spout bring out the cleanliness, motion and design of a pet water fountain.',ko:'골든리트리버의 음수 클로즈업과 달 모양 주수구에서 흐르는 물의 매크로로, 반려동물 자동 급수기의 청결함과 디자인을 전합니다.'}},
+  '1256686252':{cat:{ja:'家電・洗濯機',zh:'家电 · 洗烘一体机',en:'Home Appliance / Washer',ko:'가전 · 세탁기'},
+    title:{ja:'一滴の油ジミから始まる洗濯ドラマ',zh:'从一滴红油开始的洗衣小故事',en:'A Mini Drama from One Sauce Stain',ko:'기름 한 방울에서 시작된 세탁 드라마'},
+    catch:{ja:'宅配麺を食べてセーターに付いた赤いシミをきっかけに、水流・洗浄・護色・静音・香り仕上げまでを物語仕立てで展開。家電の機能を感情移入できる演出で見せます。',zh:'女生宅家吃面、猫咪上桌，红油意外溅上毛衣——以此为开场，把洗涤、护色、去污、减震到蒸汽蓬松留香，编成一支有惊无险的洗衣短片。',en:'A chili-oil stain on a cozy sweater sparks a story—wash action, color care, stain lift, quiet spin and steam freshness—turning washer features into a story viewers follow.',ko:'배달 면을 먹다 스웨터에 묻은 붉은 얼룩을 계기로 물살·세정·색상 보호·저소음·향기 마무리까지 이야기 형식으로 전개. 가전 기능을 감정이입되는 연출로 보여줍니다.'}}
 };
 
 /* 手選びした決定的フレーム（showcase-thumbs/）。未設定IDはVimeo oEmbedサムネにフォールバック */
@@ -825,7 +830,7 @@ const I18N={
 ja:{
   htmlLang:'ja',
   metaTitle:'AIVISTA｜商品写真を動くSNS広告に。AIショート動画制作（日本語字幕・縦横対応）',
-  metaDesc:'商品写真からSNS広告用ショート動画を制作。生成AI×実写、15秒から。企画・編集・日本語字幕・サムネイルまで一貫対応。料金はJPY・USD・CNYの3通貨に対応し、15秒プラン29,800円／$229／1,480元〜、初回お試しもご用意。',
+  metaDesc:'商品写真からSNS広告用ショート動画を制作。生成AI×実写、15秒から。企画・編集・日本語字幕・サムネイルまで一貫対応。料金はCNY・USD・JPY・KRWの4通貨に対応し、15秒プラン1,480元／$229／29,800円／290,000ウォン〜、初回お試しもご用意。',
   ogTitle:'AIVISTA · 商品写真を、指が止まるショート動画へ。',
   ogDesc:'商品写真と生成AIで、SNS広告用のショート動画を制作します。制作サンプル・料金の目安はこちら。',
   promoBadge:'初回限定',promoText:'30秒お試しプラン ¥49,800〜（税別）',promoCta:'料金を見る →',
@@ -859,7 +864,7 @@ ja:{
     {icon:'photo',t:'商品写真だけで始められる',d:'撮影やサンプル送付は不要。高解像度の商品写真・ロゴ・既存の動画素材を送るだけで、制作を始められます。'},
     {icon:'spark',t:'AI × 実写のハイブリッド制作',d:'生成AIで背景・演出・人物カットを補い、商品の質感は実写素材で忠実に表現。コストと納期を抑えながら完成度を高めます。'},
     {icon:'shield',t:'商品の見た目を変えない',d:'商品の形状・色・ロゴ・包装は変更しません。ブランドの世界観を保ったまま、背景と演出だけを彩ります。'},
-    {icon:'language',t:'日本語の企画・字幕',d:'日本のSNS文化と購買心理に合う構成・コピー・字幕を制作。やり取りは日本語のほか中国語・英語でも可能です。'},
+    {icon:'language',t:'日本語の企画・字幕',d:'日本のSNS文化と購買心理に合う構成・コピー・字幕を制作。やり取りは中国語・英語・日本語・韓国語に対応します。'},
     {icon:'receipt',t:'明確な料金と修正回数',d:'価格・修正回数・納期を着手前に明示。追加費用が膨らみにくく、安心して発注いただけます。'},
     {icon:'clock',t:'小ロット・短納期に対応',d:'初稿は7営業日が目安。1本からのスポット制作も、月次で8本程度を納める継続契約にも対応します。'}
   ],
@@ -890,13 +895,13 @@ ja:{
     {q:'納期はどのくらいですか？',a:'絵コンテ確定後、初稿は7営業日、修正を含めた最終納品は10営業日程度が目安です。本数や構成の複雑さで前後するため、ご希望の納期がある場合は事前にお知らせください。短納期も可能な限り調整します。'},
     {q:'修正回数と追加料金を教えてください。',a:'プランごとに修正回数を明記しています（ライト1回、スタンダード2回など）。フィードバックはまとめて1回としてカウントします。所定回数を超える修正は本体価格の15% / 回（最低5,000円）、脚本や方向性の変更は別途お見積りとなります。'},
     {q:'支払い方法と請求書について教えてください。',a:'発注時に50%、完成確認後に残金50%をお支払いいただきます。JPY・USDはWiseの送金リンク（受取人登録不要・30日間有効）またはSWIFT等の銀行送金、CNYはAlipay（支付宝）・WeChat Pay（微信支付）・中国国内銀行振込に対応。JPY/USDは税別（日本の消費税不課税・インボイス不可）、CNYは税込で增值税普通发票（数電普票・1%）を発行できます。'},
-    {q:'日本のSNS運用に詳しくなくても大丈夫ですか？',a:'掲載媒体・ターゲット・商品の強みをヒアリングし、日本のSNS文脈に合う構成・コピー・字幕をご提案します。日本語のほか、中国語・英語でのやり取りも可能です。'},
+    {q:'日本のSNS運用に詳しくなくても大丈夫ですか？',a:'掲載媒体・ターゲット・商品の強みをヒアリングし、日本のSNS文脈に合う構成・コピー・字幕をご提案します。やり取りは中国語・英語・日本語・韓国語に対応します。'},
     {q:'商用利用や著作権はどうなりますか？',a:'納品動画は広告出稿・SNS投稿・ECページなどで商用利用いただけます。提供いただく商品素材・ロゴ・ブランドコンテンツの権利は、お客様側でご確認ください。BGMは商用利用可能な素材を使用します。AI生成コンテンツの権利は地域により異なり、第三者権利の完全な非侵害を保証するものではありません。'}
   ],
   contactTitle:'まずは商品写真を1枚、送ってみませんか。',
   contactLead:'ご希望の尺・掲載媒体・素材の有無をお知らせいただければ、無料でお見積りします。初回限定のお試しプランもご利用いただけます。',
   contactCta:'メールで無料相談する',contactCopy:'メールアドレスをコピー',copied:'メールアドレスをコピーしました',
-  contactMeta:'日本語・中国語・英語で対応 ｜ 上海よりオンラインで完結',
+  contactMeta:'中国語・英語・日本語・韓国語で対応 ｜ 上海よりオンラインで完結',
   contactCardTitle:'メールに書くとスムーズな内容',
   contactList:['商品・サービス名（写真を添付）','希望の尺・本数','掲載媒体（Instagram / TikTok / YouTube Shorts など）','素材の有無（商品写真・ロゴ・既存動画）','希望納期・ご予算感（任意）'],
   footMenuTitle:'メニュー',footSvcTitle:'サービス',footContactTitle:'お問い合わせ',footMailCta:'メールで相談する →',
@@ -917,7 +922,7 @@ ja:{
 zh:{
   htmlLang:'zh-CN',
   metaTitle:'AIVISTA｜把商品图做成会卖货的短视频 · 日本社媒广告 AI 视频制作',
-  metaDesc:'用商品实拍图加生成式 AI，制作 Instagram/TikTok/YouTube Shorts 日本社媒广告短视频。策划、剪辑、日语/英语/中文字幕、封面图一站式；支持日元、美元、人民币三币报价，15 秒套餐 29,800 日元 / $229 / 1,480 元起，并设新客试做价。',
+  metaDesc:'用商品实拍图加生成式 AI，制作 Instagram/TikTok/YouTube Shorts/Naver Clip 社媒广告短视频。策划、剪辑、中文/英语/日语/韩语字幕、封面图一站式；支持人民币、美元、日元、韩元四币参考报价，15 秒套餐 1,480 元 / $229 / 29,800 日元 / 290,000 韩元起，并设新客试做价。',
   ogTitle:'AIVISTA · 让商品图，变成让人停下手指的短视频。',
   ogDesc:'商品图 + 生成式 AI，做出能直接投放的日本社媒短视频。作品样片与价格参考请进。',
   promoBadge:'新客首单',promoText:'30 秒试做套餐 49,800 日元起（不含税）',promoCta:'查看价格 →',
@@ -951,7 +956,7 @@ zh:{
     {icon:'photo',t:'只需商品图即可开工',d:'不用寄样、不用安排拍摄，发来高清商品图、Logo 和现有素材，就可以开始制作。'},
     {icon:'spark',t:'AI + 实拍混合制作',d:'用生成式 AI 补充背景、演出和人物镜头，商品质感仍以实拍素材为准，兼顾成本、速度与完成度。'},
     {icon:'shield',t:'商品外观严格保留',d:'不改动商品的形状、颜色、Logo 和包装，在保持品牌调性的前提下，只在背景、光影和演出上做创意。'},
-    {icon:'language',t:'日语策划与字幕',d:'按日本社媒的表达习惯和消费心理设计结构、文案与字幕；除日语外，也支持中文、英文沟通。'},
+    {icon:'language',t:'日语策划与字幕',d:'按日本社媒的表达习惯和消费心理设计结构、文案与字幕；沟通支持中文、英语、日语、韩语。'},
     {icon:'receipt',t:'价格与修改规则透明',d:'开工前写清价格、修改次数和周期，避免中途不断加钱，合作更安心。'},
     {icon:'clock',t:'小单也接、交付快',d:'初稿通常 7 个工作日；一条起做，也支持每月 8 条左右的稳定包月合作。'}
   ],
@@ -982,13 +987,13 @@ zh:{
     {q:'多久可以交付？',a:'分镜确认后，初稿通常 7 个工作日，含修改的最终交付约 10 个工作日；具体随条数和难度变化，有明确交期请提前告知，加急会尽量协调。'},
     {q:'修改次数和额外费用怎么算？',a:'每个套餐都写明包含次数（轻量版 1 次、标准版 2 次等）。请把反馈汇总后一次性提出，一轮集中反馈计为 1 次；超出次数按制作费 15% / 次（最低 5,000 日元）收费，脚本或方向变更另行报价。'},
     {q:'怎么付款？能开发票吗？',a:'下单时支付 50%，确认成片后支付剩余 50%。日元、美元支持 Wise 付款链接（对方免注册、链接 30 天有效）及 SWIFT 等银行电汇；人民币支持支付宝、微信支付与国内银行转账。日元/美元为不含税价（日本消费税不课税、无法开具日本合格发票）；人民币为含税价，可开具 1% 增值税普通发票（数电普票）。'},
-    {q:'不懂日本社媒运营怎么办？',a:'我们会先了解投放平台、目标人群和商品卖点，再给出符合日本社媒语境的结构、日语文案和字幕建议；全程也可以直接用中文沟通。'},
+    {q:'不懂日本社媒运营怎么办？',a:'我们会先了解投放平台、目标人群和商品卖点，再给出符合日本社媒语境的结构、日语文案和字幕建议；沟通支持中文、英语、日语、韩语。'},
     {q:'成片可以商用吗？版权如何处理？',a:'交付成片可用于广告投放、社媒发布和电商页面等商业用途。请确保提供的商品素材、Logo 和品牌内容拥有合法使用权；BGM 使用可商用授权素材。AI 生成内容的版权规则因地区而异，我们不对第三方权利的完全无侵害作出担保。'}
   ],
   contactTitle:'先发来一张商品图，看看能做成什么样。',
   contactLead:'告诉我们期望时长、投放平台和素材情况，即可免费获得报价；新客首单还可使用试做套餐。',
   contactCta:'发邮件免费咨询',contactCopy:'复制邮箱地址',copied:'邮箱地址已复制',
-  contactMeta:'支持日语 · 中文 · 英语 ｜ 上海线上协作，全程无需见面',
+  contactMeta:'中文 · English · 日本語 · 한국어 均可沟通 ｜ 上海线上协作，全程无需见面',
   contactCardTitle:'邮件里写上这些，沟通更快',
   contactList:['商品 / 服务名称（可直接附图）','期望时长与条数','投放平台（Instagram / TikTok / YouTube Shorts 等）','现有素材（商品图 · Logo · 视频）','期望交期与预算（可选）'],
   footMenuTitle:'菜单',footSvcTitle:'服务',footContactTitle:'联系',footMailCta:'发邮件咨询 →',
@@ -1009,7 +1014,7 @@ zh:{
 en:{
   htmlLang:'en',
   metaTitle:'AIVISTA · Product Photos into Thumb-stopping Social Ads | AI Video for Japan',
-  metaDesc:'Turn product photos into short ads for Instagram, TikTok and YouTube Shorts with generative AI and real footage. Concept, edit, subtitles and thumbnails included. JPY, USD and CNY pricing; 15s from ¥29,800 / $229 / ¥1,480, with a first-order 30s trial.',
+  metaDesc:'Turn product photos into short ads for Instagram, TikTok, YouTube Shorts and Naver Clip with generative AI and real footage. Concept, edit, Chinese/English/Japanese/Korean subtitles and thumbnails included. CNY, USD, JPY and KRW pricing; 15s from ¥1,480 / $229 / ¥29,800 / ₩290,000, with a first-order 30s trial.',
   ogTitle:'AIVISTA · Product photos in. Thumb-stopping ads out.',
   ogDesc:'Short social ads built from product photos and generative AI. See self-initiated samples and transparent pricing.',
   promoBadge:'First order',promoText:'30-second trial from ¥49,800 (excl. tax)',promoCta:'See pricing →',
@@ -1043,7 +1048,7 @@ en:{
     {icon:'photo',t:'Start with photos only',d:'No shipping or shoot needed — send high-resolution product images, a logo and any existing clips to kick off.'},
     {icon:'spark',t:'Hybrid AI × live-action',d:'Generative AI builds backgrounds, scenes and people shots while product texture stays grounded in real footage, keeping cost and speed down.'},
     {icon:'shield',t:'Your product stays unchanged',d:'Shape, color, logo and packaging are preserved exactly; creative changes stay in backgrounds, lighting and staging.'},
-    {icon:'language',t:'Japan-ready storytelling',d:'Hooks, scripts and captions tuned to Japanese social culture. Communicate in Japanese, Chinese or English.'},
+    {icon:'language',t:'Japan-ready storytelling',d:'Hooks, scripts and captions tuned to Japanese social culture. Communicate in Chinese, English, Japanese or Korean.'},
     {icon:'receipt',t:'Clear price & revisions',d:'Price, revision count and timeline are agreed before production, so costs never drift.'},
     {icon:'clock',t:'Fast, from one video',d:'First cut in around 7 business days. One-off videos and monthly retainers of roughly eight videos are both welcome.'}
   ],
@@ -1074,13 +1079,13 @@ en:{
     {q:'How long does production take?',a:'The first cut is usually ready in 7 business days after storyboard approval, with final delivery around 10 business days including revisions. Volume and complexity can shift the schedule; tell us your deadline and we will do our best to accommodate rush requests.'},
     {q:'How do revisions and extra charges work?',a:'Each plan includes a fixed number of revisions (1 for Light, 2 for Standard, etc.). Please consolidate feedback into one round, which counts as one revision. Extra rounds cost 15% of the base price each (min. ¥5,000); script or direction changes are quoted separately.'},
     {q:'How do I pay, and can I get an invoice?',a:'50% is due on order and the remaining 50% after final approval. For JPY and USD we accept Wise payment links (no payer registration; valid for 30 days) and SWIFT/bank wire; for CNY, Alipay, WeChat Pay and domestic Chinese bank transfer. JPY/USD prices are tax-exclusive (no Japanese consumption tax or qualified invoice); CNY prices are tax-inclusive and a 1% Chinese VAT ordinary e-invoice can be issued.'},
-    {q:'We don’t know Japanese social media well — is that okay?',a:'We align on placement, audience and product strengths first, then propose structure, Japanese copy and subtitles tuned to local feeds. You can communicate in Chinese or English throughout.'},
+    {q:'We don’t know Japanese social media well — is that okay?',a:'We align on placement, audience and product strengths first, then propose structure, Japanese copy and subtitles tuned to local feeds. You can communicate throughout in Chinese, English, Japanese or Korean.'},
     {q:'Can I use the videos commercially? Who owns the rights?',a:'Delivered films can be used for paid ads, social posts and e-commerce pages. Please ensure you own or hold the rights to the product materials, logos and brand content you provide; BGM is sourced from commercially usable libraries. AI copyright rules vary by region, and we do not guarantee complete non-infringement of third-party rights.'}
   ],
   contactTitle:'Send one product photo. See what it can become.',
   contactLead:'Tell us the desired length, placement and available materials for a free quote — or start with the first-order trial.',
   contactCta:'Get a free quote by email',contactCopy:'Copy email address',copied:'Email address copied',
-  contactMeta:'Japanese · Chinese · English ｜ Fully remote from Shanghai',
+  contactMeta:'Chinese · English · Japanese · Korean ｜ Fully remote from Shanghai',
   contactCardTitle:'What to include for a fast reply',
   contactList:['Product / service name (attach photos)','Desired length and number of videos','Placement (Instagram / TikTok / YouTube Shorts, etc.)','Available materials (photos, logo, footage)','Timeline and budget range (optional)'],
   footMenuTitle:'MENU',footSvcTitle:'SERVICES',footContactTitle:'CONTACT',footMailCta:'Email us →',
@@ -1096,6 +1101,98 @@ en:{
     planBody:['Preferred plan: {plan}',''],
     planName:{LIGHT:'Light 15s (from ¥29,800)',FIRST:'First-order trial 30s (from ¥49,800)',STANDARD:'Standard 30s (from ¥59,800)',PREMIUM:'Premium (from ¥98,000)',MONTHLY:'Monthly retainer (from ¥248,000/month)'}
   }
+},
+
+ko:{
+  htmlLang:'ko',
+  metaTitle:'AIVISTA｜상품 사진을 멈칫하게 만드는 SNS 광고 영상으로 · AI 숏폼 제작（한국어 자막·세로/가로）',
+  metaDesc:'상품 사진과 생성 AI로 Instagram·TikTok·YouTube Shorts·네이버 클립용 SNS 광고 숏폼을 제작합니다. 기획·편집·한국어 자막·썸네일까지 원스톱. 15초 290,000원〜, 첫 주문 체험가 490,000원부터.',
+  ogTitle:'AIVISTA · 상품 사진이, 손이 멈추는 광고 영상으로.',
+  ogDesc:'상품 사진과 생성 AI로 SNS 광고용 숏폼을 만듭니다. 제작 샘플과 요금 기준은 이쪽에서.',
+  promoBadge:'첫 주문 한정',promoText:'30초 체험 플랜 490,000원〜（부가세 별도）',promoCta:'요금 보기 →',
+  navWorks:'제작 샘플',navServices:'서비스',navFlow:'제작 흐름',navPricing:'요금',navFaq:'FAQ',navCta:'무료 상담',
+  marketLabel:'시장과 통화를 선택하면 언어도 함께 전환됩니다',railWhy:'강점',railContact:'문의하기',dirMenu:'목차',
+  mailMTitle:'이메일로 무료 상담',mailMSub:'사용하시는 메일 방식으로 작성 창을 엽니다. 제목과 본문이 미리 입력되어 있습니다.',mailMApp:'메일 앱으로 열기',mailMGmail:'Gmail로 열기',mailMOutlook:'Outlook.com으로 열기',mailMCopy:'복사',mailMDone:'복사됨',mailMSubject:'제목',mailMNote:'Gmail / Outlook은 브라우저에 로그인된 계정으로 열립니다.',
+  heroBadge:'한국·일본 SNS 광고를 위한 AI 숏폼 영상 제작',
+  heroTitle:'상품 사진을, <span class="hl">손이 멈추는 광고</span>로.',
+  heroDesc:'실제 상품 소재와 생성 AI를 결합해 Instagram·TikTok·YouTube Shorts·네이버 클립 등 SNS 광고용 숏폼을 기획부터 편집, 한국어 자막까지 한 번에 제작합니다. 15초를 기본으로 게재 위치와 목적에 맞춰 길이를 조정합니다.',
+  heroCta1:'무료 견적 받기',heroCta2:'제작 샘플 보기',
+  heroChips:['상품 사진만으로 시작','초안 영업일 7일','수정 횟수 사전 명시','한국어 자막·세로/가로'],
+  heroStats:[{dyn:'works',l:'개의 자체 제작 샘플'},{n:'7',l:'영업일 만에 초안 납품'},{n:'15s〜',l:'프로젝트에 맞춰 길이 조정'},{n:'9:16 / 16:9',l:'세로형·가로형 대응'}],
+  marquee:['Instagram Reels','YouTube Shorts','TikTok','네이버 클립','네이버 스마트스토어','쿠팡 상품페이지','상품 LP','브랜드 필름'],
+  worksKicker:'WORKS',worksTitle:'제작 샘플',
+  worksSub:'아래 영상은 모두 AIVISTA가 자체 기획·제작한 샘플입니다. 생활용품·가전·식품·뷰티·반려동물 용품 등 다양한 상품군의 연출을 확인하실 수 있습니다. 클라이언트 프로젝트는 허락된 범위에서만 공개합니다.',
+  workCount:'총 {n}편',sampleTag:'자체 제작',
+  worksNote:'※ 게재된 영상은 모두 자체 제작한 제작 샘플이며, 특정 실제 상품·클라이언트의 광고 실적이 아닙니다. 인물 컷은 생성 AI가 만든 것으로 실존 인물이 아닙니다.',
+  emptyTitle:'공개된 샘플이 아직 없습니다',emptyDesc:'샘플이 공개되면 이곳에 표시됩니다.',emptyCta:'문의하기',
+  skel:6,
+  svcKicker:'SERVICE',svcTitle:'제작 내용',
+  svcSub:'상품 사진이나 보유하신 실사 소재를 바탕으로 기획·구성부터 영상 생성, 편집, 자막, 썸네일까지 원스톱으로 대응합니다.',
+  svcItems:[
+    {icon:'film',t:'SNS 광고용 숏폼 영상 기획·제작',d:'생성 AI를 활용한 SNS 광고용 숏폼을 기획·제작합니다(15초 기본, 프로젝트에 따라 길이 조정). 목적에 맞는 구성·콘티부터 BGM·자막까지 완성합니다.',chips:['15초〜','구성·콘티','BGM / 효과음']},
+    {icon:'ratio',t:'세로 9:16·가로 16:9 대응 및 납품',d:'세로 9:16과 가로 16:9로 납품합니다. Instagram Reels·TikTok·YouTube Shorts·네이버 클립·스마트스토어·쿠팡 상품페이지 등 게재처에 맞는 화면비와 인코딩으로 전달합니다.',chips:['9:16 세로','16:9 가로','1:1 정사각']},
+    {icon:'captions',t:'한국어 자막(SRT)과 썸네일 제작',d:'한국 SNS 문맥에 맞는 자연스러운 한국어 자막과 자막 디자인, 클릭을 의식한 썸네일을 세트로 제작하고 SRT 파일도 함께 납품합니다. 중국어·영어·일본어 자막도 가능합니다.',chips:['SRT 납품','한국어 자막','썸네일']}
+  ],
+  svcExtraLabel:'그 외 대응 가능',
+  svcExtras:['상품 소개·프로모션 영상','브랜드·기업 소개 영상','이커머스 상품페이지용 영상','생활용품·가전·식품·뷰티·반려용품'],
+  whyKicker:'STRENGTH',whyTitle:'AIVISTA가 선택받는 이유',whySub:'',
+  whyItems:[
+    {icon:'photo',t:'상품 사진만으로 시작',d:'촬영이나 샘플 발송이 필요 없습니다. 고해상도 상품 사진·로고·기존 영상 소재를 보내주시면 바로 제작을 시작합니다.'},
+    {icon:'spark',t:'AI × 실사 하이브리드 제작',d:'생성 AI로 배경·연출·인물 컷을 보완하고 상품 질감은 실사 소재로 충실히 표현해, 비용과 납기를 줄이면서 완성도를 높입니다.'},
+    {icon:'shield',t:'상품의 모습을 바꾸지 않습니다',d:'상품의 형태·색상·로고·포장은 변경하지 않습니다. 브랜드 세계관을 유지한 채 배경과 연출만 더합니다.'},
+    {icon:'language',t:'한국어 자막과 일본 시장 기획',d:'한국 SNS 문화와 구매 심리에 맞는 구성·카피·자막을 제작합니다. 일본 시장 전문 기획과 일본어 자막이 강점이며, 소통은 중국어·영어·일본어·한국어를 지원합니다.'},
+    {icon:'receipt',t:'투명한 요금과 수정 횟수',d:'가격·수정 횟수·납기를 착수 전에 명시합니다. 추가 비용이 불어나지 않아 안심하고 발주하실 수 있습니다.'},
+    {icon:'clock',t:'소량·단납기 대응',d:'초안은 영업일 7일이 기준입니다. 1편 단발 제작부터 월 8편 내외의 계속 계약까지 대응합니다.'}
+  ],
+  flowKicker:'PROCESS',flowTitle:'이용 흐름',flowSub:'문의부터 납품까지 모든 과정이 온라인으로 완결됩니다.',
+  flowSteps:[
+    {t:'문의하기',d:'이메일로 상품, 희망 길이, 소재 보유 여부를 알려주세요.'},
+    {t:'히어링·견적',d:'목적·타깃·게재 매체를 확인하고 14일간 유효한 견적을 드립니다.'},
+    {t:'구성·콘티 확인',d:'영상 흐름·자막·연출을 사전에 맞추고 방향을 확정합니다.'},
+    {t:'제작·초안',d:'콘티 확정 후 영업일 7일을 기준으로 초안을 납품합니다.'},
+    {t:'피드백·수정',d:'플랜에 정해진 횟수 내에서 수정합니다. 피드백은 한 번에 모아 1회로 카운트합니다.'},
+    {t:'납품',d:'본편·한국어 SRT 자막·썸네일을 매체별 규격으로 납품합니다. 계속 발주도 환영합니다.'}
+  ],
+  priceKicker:'PRICE',priceTitle:'제작 요금 안내（부가세 별도）',
+  priceSub:'길이·편수·구성·소재에 따라 가격은 달라집니다. 아래는 기준가이며, 요구사항 확인 후 정식 견적을 제시합니다.',
+  plans:[
+    {id:'LIGHT',name:'LIGHT 라이트',len:'15초 플랜',price:'290,000',unit:'원〜',desc:'부담 없이 한 편부터 SNS 광고를 테스트하고 싶은 분께.',feats:['15초 / 단일 화면비','고객 소재 기반 편집','한국어 자막·BGM 포함','수정 1회까지'],cta:'라이트 상담'},
+    {id:'FIRST',name:'FIRST 첫 주문 체험',len:'30초 플랜',price:'490,000',unit:'원〜',badge:'첫 주문 1편 한정',badgeCls:'badge-first',desc:'첫 발주 고객 전용. 30초 정식 구성을 체험가로.',feats:['30초 이내 / 단일 화면비','수정 1회까지','내레이션 없음','2편부터 정상가'],cta:'첫 주문가로 체험'},
+    {id:'STANDARD',name:'STANDARD 스탠다드',len:'30초 플랜',price:'590,000',unit:'원〜',badge:'인기',badgeCls:'badge-hot',hot:true,desc:'가성비 밸런스가 좋은 주력 플랜입니다.',feats:['30초 / 단일 화면비','5~8컷 구성','한국어 자막·BGM 포함','수정 2회까지'],cta:'스탠다드 상담'},
+    {id:'PREMIUM',name:'PREMIUM 프리미엄',len:'30~60초',price:'980,000',unit:'원〜',desc:'복잡한 연출과 인물 장면이 포함된 완성도 높은 한 편에.',feats:['30~60초','스크립트 기반 복잡한 구성','수정 2회까지','내용에 따라 개별 견적'],cta:'프리미엄 상담'}
+  ],
+  monthly:{name:'MONTHLY 월간 계속 플랜',price:'2,480,000',unit:'원〜 / 월',desc:'매월 SNS 게시·광고 운영에 맞춰 톤을 통일한 8편을 납품합니다.',feats:['15초 × 월 8편','통일된 톤·편당 수정 1회','편수·길이 협의 가능'],cta:'월간 플랜 상담'},
+  priceNotes:null,
+  faqKicker:'FAQ',faqTitle:'자주 묻는 질문',faqSub:'궁금한 점은 이메일로 편하게 문의해 주세요. 이곳에 없는 내용도 영업일 기준 빠르게 답변드립니다.',
+  faqItems:[
+    {q:'필요한 소재는 무엇인가요?',a:'고해상도 상품 사진(흰 배경·사용 장면이 있으면 더 좋습니다), 로고, 브랜드 컬러, 참고하고 싶은 영상을 준비해 주세요. 실사 영상 소재가 있으면 표현 폭이 넓어집니다. 촬영이나 상품 발송은 필요 없습니다.'},
+    {q:'전부 AI로 만드나요? 인물은 실존인물인가요?',a:'배경·연출·인물 컷에 생성 AI를 활용하고 상품 질감은 실사 소재를 우선하는 하이브리드 제작입니다. 화면에 등장하는 인물은 모두 생성 AI가 만든 것으로 실존 인물이 아닙니다.'},
+    {q:'상품 색이나 형태, 로고가 바뀌지 않나요?',a:'변경하지 않습니다. 상품의 형태·색상·로고·포장을 충실히 유지하고, 변화는 배경·조명·연출 범위로 한정합니다.'},
+    {q:'납기는 어느 정도인가요?',a:'콘티 확정 후 초안은 영업일 7일, 수정을 포함한 최종 납품은 영업일 10일 정도가 기준입니다. 편수와 구성 복잡도에 따라 달라지므로 희망 납기가 있으면 사전에 알려주세요. 단납기도 최대한 조정합니다.'},
+    {q:'수정 횟수와 추가 비용을 알려주세요.',a:'플랜별로 수정 횟수를 명시합니다(라이트 1회, 스탠다드 2회 등). 피드백은 모아서 한 번에 주시면 1회로 카운트합니다. 정해진 횟수를 넘는 수정은 본체 가격의 15% / 회(최소 50,000원), 스크립트나 방향성 변경은 별도 견적입니다.'},
+    {q:'결제 방법과 세금계산서는 어떻게 되나요?',a:'발주 시 50%, 완성 확인 후 잔금 50%를 결제합니다. 한국 고객은 USD 기준 Wise 결제 링크(카드·해외 송금 가능, 수취인 등록 불필요·30일 유효) 또는 SWIFT 해외 송금을 이용하실 수 있으며, 결제 시 Wise가 원화로 자동 환전합니다. 페이지의 원화(KRW)는 시장 기준 표시가이며 실제 청구·정산은 USD로 진행됩니다. 해외 프리랜서 사업자 특성상 한국 세금계산서 발행은 어렵고 인보이스(INVOICE)와 계약서를 제공합니다.'},
+    {q:'한국 SNS 운영을 잘 몰라도 괜찮나요?',a:'게재 매체·타깃·상품 강점을 히어링한 뒤 한국 SNS 문맥에 맞는 구성·카피·자막을 제안합니다. 일본 시장 진출을 함께 준비하시는 경우 일본어 기획·자막도 가능하며, 소통은 중국어·영어·일본어·한국어를 지원합니다.'},
+    {q:'상업 이용과 저작권은 어떻게 되나요?',a:'납품 영상은 광고 출고·SNS 게시·이커머스 페이지 등에 상업 이용하실 수 있습니다. 제공해 주시는 상품 소재·로고·브랜드 콘텐츠의 권리는 고객 측에서 확인해 주세요. BGM은 상업 이용 가능한 소재를 사용합니다. AI 생성 콘텐츠의 권리는 지역마다 다르며, 제3자 권리의 완전한 비침해를 보증하지는 않습니다.'}
+  ],
+  contactTitle:'먼저 상품 사진 한\u00A0장을 보내주시겠어요.',
+  contactLead:'희망 길이·게재 매체·소재 보유 여부를 알려주시면 무료로 견적해 드립니다. 첫 주문 한정 체험 플랜도 이용하실 수 있습니다.',
+  contactCta:'이메일로 무료 상담',contactCopy:'이메일 주소 복사',copied:'이메일 주소가 복사되었습니다',
+  contactMeta:'중국어 · 영어 · 일본어 · 한국어 지원 ｜ 상하이에서 온라인으로 진행',
+  contactCardTitle:'메일에 적어주시면 빠릅니다',
+  contactList:['상품·서비스명（사진 첨부 가능）','희망 길이와 편수','게재 매체（Instagram / TikTok / YouTube Shorts / 네이버 클립 등）','보유 소재（상품 사진·로고·기존 영상）','희망 납기와 예산（선택）'],
+  footMenuTitle:'메뉴',footSvcTitle:'서비스',footContactTitle:'문의',footMailCta:'이메일로 상담 →',
+  footDesc:'실제 상품 소재와 생성 AI로 한국·일본 SNS 광고용 숏폼을 제작합니다. 기획·편집·한국어 자막까지 원스톱.',
+  footSample:'게재된 영상은 모두 자체 제작한 제작 샘플입니다.',
+  footAi:'생성 AI는 배경·연출과 인물 컷에 필요에 따라 사용합니다(실존 인물이 아닌 생성된 인물입니다). 상품의 형태·색상·로고·포장은 변경하지 않습니다.',
+  privacyNote:'이 사이트는 접속 현황을 익명으로 집계하기 위해 Google Analytics를 사용합니다. 개인을 식별할 수 있는 정보는 저장하지 않습니다.',
+  mbarPrice:'<b>첫 주문 490,000원〜</b>30초 체험·부가세 별도',mbarCta:'무료 상담',
+  mail:{
+    subject:'【AIVISTA】영상 제작 문의',
+    body:['AIVISTA 담당자님께','','SNS 광고용 영상 제작에 대해 아래와 같이 문의합니다.','','· 상품·서비스명:','· 희망 길이·편수:','· 게재 매체: Instagram / TikTok / YouTube Shorts / 네이버 클립 / 기타（　）','· 보유 소재: 상품 사진 / 로고 / 기존 영상 / 없음','· 희망 납기:','· 예산감:','','참고 영상이나 상품 사진이 있으면 첨부하거나 링크를 보내주세요.','','감사합니다.'],
+    planSubject:'【AIVISTA】{plan} 문의',
+    planBody:['희망 플랜: {plan}',''],
+    planName:{LIGHT:'라이트 15초 플랜（290,000원〜）',FIRST:'첫 주문 체험 30초（490,000원〜）',STANDARD:'스탠다드 30초（590,000원〜）',PREMIUM:'프리미엄（980,000원〜）',MONTHLY:'월간 계속 플랜（2,480,000원〜/월）'}
+  }
 }
 };
 
@@ -1103,12 +1200,14 @@ let LANG='ja', DATA=null;
 
 /* ═══ 多币种价目（2026-12-21 确认：JPY 现行牌价 / USD 首发价 / CNY 出海含税价；不做国内走量低价线） ═══ */
 let CUR='JPY';
-const CUR_ORDER=['JPY','USD','CNY'];
-const DEFAULT_CUR={ja:'JPY',en:'USD',zh:'CNY'};
+/* 顺序与顶部/价格区切换器一致：中 CNY → EN USD → 日 JPY → 한 KRW */
+const CUR_ORDER=['CNY','USD','JPY','KRW'];
+const DEFAULT_CUR={zh:'CNY',en:'USD',ja:'JPY',ko:'KRW'};
 const PRICE_BOOK={
-  JPY:{sym:'¥',amount:{LIGHT:'29,800',FIRST:'49,800',STANDARD:'59,800',PREMIUM:'98,000',MONTHLY:'248,000'},range:'JPY 29,800 - 248,000'},
+  CNY:{sym:'¥',amount:{LIGHT:'1,480',FIRST:'2,480',STANDARD:'2,980',PREMIUM:'4,980',MONTHLY:'11,800'},range:'CNY 1,480 - 11,800'},
   USD:{sym:'$',amount:{LIGHT:'229',FIRST:'379',STANDARD:'449',PREMIUM:'799',MONTHLY:'1,899'},range:'USD 229 - 1,899'},
-  CNY:{sym:'¥',amount:{LIGHT:'1,480',FIRST:'2,480',STANDARD:'2,980',PREMIUM:'4,980',MONTHLY:'11,800'},range:'CNY 1,480 - 11,800'}
+  JPY:{sym:'¥',amount:{LIGHT:'29,800',FIRST:'49,800',STANDARD:'59,800',PREMIUM:'98,000',MONTHLY:'248,000'},range:'JPY 29,800 - 248,000'},
+  KRW:{sym:'',amount:{LIGHT:'290,000',FIRST:'490,000',STANDARD:'590,000',PREMIUM:'980,000',MONTHLY:'2,480,000'},range:'KRW 290,000 - 2,480,000'}
 };
 const CUR_I18N={
   ja:{
@@ -1126,11 +1225,18 @@ const CUR_I18N={
     mbar:{JPY:'<b>首单 {sym}{price} 起</b>30 秒试做 · 日元不含税',USD:'<b>首单 {sym}{price} 起</b>30 秒试做 · 美元不含税',CNY:'<b>首单 {sym}{price} 起</b>30 秒 · 人民币含税'}
   },
   en:{
-    unitPlan:{JPY:'JPY+',USD:'USD+',CNY:'CNY+'},
-    unitMonth:{JPY:'JPY / mo',USD:'USD / mo',CNY:'CNY / mo'},
-    title:{JPY:'Pricing guide (JPY, excl. tax)',USD:'Pricing guide (USD, excl. tax)',CNY:'Pricing guide (CNY, tax incl.)'},
-    promo:{JPY:'30-second trial from {sym}{price} (JPY, excl. tax)',USD:'30-second trial from {sym}{price} (USD, excl. tax)',CNY:'30-second first-order plan from {sym}{price} (CNY, tax incl.)'},
-    mbar:{JPY:'<b>Trial {sym}{price}</b>30s · JPY excl. tax',USD:'<b>Trial {sym}{price}</b>30s · USD excl. tax',CNY:'<b>First order {sym}{price}</b>30s · CNY incl. tax'}
+    unitPlan:{JPY:'JPY+',USD:'USD+',CNY:'CNY+',KRW:'KRW+'},
+    unitMonth:{JPY:'JPY / mo',USD:'USD / mo',CNY:'CNY / mo',KRW:'KRW / mo'},
+    title:{JPY:'Pricing guide (JPY, excl. tax)',USD:'Pricing guide (USD, excl. tax)',CNY:'Pricing guide (CNY, tax incl.)',KRW:'Pricing guide (KRW reference, billed in USD)'},
+    promo:{JPY:'30-second trial from {sym}{price} (JPY, excl. tax)',USD:'30-second trial from {sym}{price} (USD, excl. tax)',CNY:'30-second first-order plan from {sym}{price} (CNY, tax incl.)',KRW:'30-second trial from {price} KRW (reference; billed in USD)'},
+    mbar:{JPY:'<b>Trial {sym}{price}</b>30s · JPY excl. tax',USD:'<b>Trial {sym}{price}</b>30s · USD excl. tax',CNY:'<b>First order {sym}{price}</b>30s · CNY incl. tax',KRW:'<b>Trial {price} KRW</b>30s · ref. price'}
+  },
+  ko:{
+    unitPlan:{KRW:'원〜'},
+    unitMonth:{KRW:'원〜 / 월'},
+    title:{KRW:'제작 요금 안내（KRW 기준가 · 실제 정산은 USD）'},
+    promo:{KRW:'30초 체험 플랜 {price}원〜（KRW 기준가 · USD 정산 · 부가세 별도）'},
+    mbar:{KRW:'<b>첫 주문 {price}원〜</b>30초 체험 · KRW 기준가'}
   }
 };
 const PRICE_NOTES={
@@ -1202,6 +1308,15 @@ const PRICE_NOTES={
       'Quotes are valid for 14 days, with 50% deposit and 50% on final approval via Alipay, WeChat Pay or domestic Chinese bank transfer; a contract and VAT ordinary e-invoice can be provided.',
       'Generative AI is used as needed for backgrounds, direction and human shots; the people shown are AI-generated, not real individuals. Product shape, color, logo and packaging are never altered.'
     ]
+  },
+  ko:{
+    KRW:[
+      '※ 표시 요금은 원화(KRW) 기준 참고가이며 부가세 별도입니다. 실제 청구·정산은 USD로 진행되며, Wise 결제 링크(카드·해외 송금 가능, 수취인 등록 불필요·30일 유효) 또는 SWIFT 해외 송금을 이용하실 수 있습니다. 결제 시 환전 환율과 송금·결제 수수료는 고객 부담입니다.',
+      '※ 첫 주문 체험가 490,000원은 첫 발주 1편에만 적용되며, 2편부터는 스탠다드 요금이 적용됩니다.',
+      '※ 수정은 플랜별로 정해진 횟수까지 가능합니다. 초과 수정은 본체 가격의 15% / 회(최소 50,000원)가 부과되며, 스크립트·방향성 변경은 별도 견적입니다.',
+      '※ 견적 유효기간은 14일입니다. 결제는 발주 시 50%, 완성 확인 후 잔금 50%입니다. 해외 프리랜서 사업자 특성상 한국 세금계산서 발행은 어렵고, 인보이스(INVOICE)와 계약서를 제공합니다.',
+      '※ 생성 AI는 배경·연출과 인물 컷에 필요에 따라 사용합니다(실존 인물이 아닌 생성된 인물입니다). 상품의 형태·색상·로고·포장은 변경하지 않습니다.'
+    ]
   }
 };
 function curCfg(){return PRICE_BOOK[CUR]||PRICE_BOOK.JPY;}
@@ -1225,8 +1340,22 @@ function updateJsonLdPrice(){
   var el=document.querySelector('script[type="application/ld+json"]');if(!el)return;
   try{var j=JSON.parse(el.textContent);j.priceRange=curCfg().range;el.textContent=JSON.stringify(j);}catch(e){}
 }
-/* 语言与币种 1:1 绑定为「市场」：中→CNY / EN→USD / 日→JPY，顺序与顶部语言一致 */
-const CUR_TO_LANG={JPY:'ja',USD:'en',CNY:'zh'};
+/* 语言与币种 1:1 绑定为「市场」，顺序与顶部切换器一致：中 CNY / EN USD / 日 JPY / 한 KRW */
+const CUR_TO_LANG={CNY:'zh',USD:'en',JPY:'ja',KRW:'ko'};
+/* 首次到访按浏览器语言识别：中文→中、日语→日、韩语→韩、其他全部→英 */
+function browserMarket(){
+  var list=[];
+  try{list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];}catch(e){list=['en'];}
+  for(var i=0;i<list.length;i++){
+    var x=String(list[i]||'').toLowerCase();
+    if(x.indexOf('zh')===0)return 'zh';
+    if(x.indexOf('ja')===0)return 'ja';
+    if(x.indexOf('ko')===0)return 'ko';
+    if(x.indexOf('en')===0)return 'en';
+  }
+  return 'en';
+}
+/* 优先级：URL 显式参数（分享链接）＞ 本机永久记忆（手动切换）＞ 浏览器语言 ＞ 英语 */
 function detectMarket(){
   try{
     var q=new URLSearchParams(location.search);
@@ -1239,10 +1368,10 @@ function detectMarket(){
     var sc=localStorage.getItem('av_show_cur');   /* 兼容旧版单独记忆的币种 */
     if(sc&&CUR_TO_LANG[sc.toUpperCase()])return CUR_TO_LANG[sc.toUpperCase()];
   }catch(e){}
-  return 'ja';
+  return browserMarket();
 }
 function setMarket(l){
-  if(!I18N[l])l='ja';
+  if(!I18N[l])l=browserMarket();
   LANG=l;
   CUR=DEFAULT_CUR[l]||'JPY';
   try{
@@ -1280,12 +1409,18 @@ const W_JA={'竖屏':'縦型','横屏':'横型','方形':'スクエア','竖版'
  '商品展示':'商品訴求','店铺宣传':'店舗訴求','季节促销':'季節販促','新商品':'新商品','新商品发布':'新商品発売',
  '化妆品':'コスメ','服装':'アパレル','家电':'家電',
  'AI 视频':'AI動画','AI视频':'AI動画','AI动画':'AIアニメーション','AI能力混剪':'AIショーケース','包装动画':'パッケージアニメーション','实拍+AI':'実写 + AI','実拍':'実写','实拍':'実写','真人剪辑':'実写編集','混剪':'ミックス編集','三维':'3DCG','3D':'3DCG','动画':'アニメーション'};
+const W_KO={'竖屏':'세로형','横屏':'가로형','方形':'정사각','竖版':'세로','横版':'가로',
+ '品牌广告':'브랜드 광고','产品广告':'제품 광고','汽车广告':'자동차 광고','食品包装展示':'식품 패키지','食品':'식품',
+ '商品展示':'상품 쇼케이스','店铺宣传':'매장 홍보','店舗訴求':'매장 홍보','季节促销':'시즌 프로모션','季節販促':'시즌 프로모션','新商品':'신제품','新商品发布':'신제품 출시','新商品発売':'신제품 출시',
+ '化妆品':'화장품','コスメ':'화장품','服装':'의류','アパレル':'의류','家电':'가전','家電':'가전',
+ 'AI 视频':'AI 영상','AI视频':'AI 영상','AI動画':'AI 영상','AI动画':'AI 애니메이션','AIアニメーション':'AI 애니메이션','AI能力混剪':'AI 쇼릴','AIショーケース':'AI 쇼릴','包装动画':'패키지 애니메이션','パッケージアニメーション':'패키지 애니메이션','实拍+AI':'실사 + AI','実写+AI':'실사 + AI',
+ '实拍':'실사','実拍':'실사','真人剪辑':'실사 편집','実写編集':'실사 편집','混剪':'몽타주','ミックス編集':'몽타주','三维':'3D','3D':'3D','3DCG':'3D','动画':'애니메이션','アニメーション':'애니메이션'};
 function trWord(w){
   var key=String(w||'').replace(/\s+/g,'').replace(/／/g,'/');
   var sec=key.match(/^(\d+)秒$/);
-  if(sec&&LANG!=='zh')return LANG==='en'?sec[1]+'s':sec[1]+'秒';
+  if(sec&&LANG!=='zh'){var unit={en:'s',ja:'秒',ko:'초'}[LANG]||'s';return sec[1]+unit;}
   if(LANG==='zh')return String(w||'').trim();
-  var dict=LANG==='ja'?W_JA:W_EN;
+  var dict=LANG==='ja'?W_JA:(LANG==='ko'?W_KO:W_EN);
   if(dict[key])return dict[key];
   for(var k in dict){if(key.indexOf(k)===0)return (dict[k]+' '+key.slice(k.length)).trim();}
   return String(w||'').trim();
@@ -1293,9 +1428,12 @@ function trWord(w){
 function fmtScene(s){return String(s||'').split(/[·・]/).map(function(x){return trWord(x.trim());}).filter(Boolean).join(' · ');}
 function fmtTool(s){return s?fmtScene(s):'';}
 function fmtType(tp){
-  if(tp==='AI生成')return LANG==='ja'?'AI生成':LANG==='zh'?'AI 生成':'AI Generated';
-  if(tp==='真人剪辑')return LANG==='ja'?'実写編集':LANG==='zh'?'真人剪辑':'Live-action';
-  return LANG==='ja'?'ハイブリッド':LANG==='zh'?'混合制作':'Hybrid';
+  var M={
+    'AI生成':{ja:'AI生成',zh:'AI 生成',ko:'AI 생성',en:'AI Generated'},
+    '真人剪辑':{ja:'実写編集',zh:'真人剪辑',ko:'실사 편집',en:'Live-action'}
+  };
+  if(M[tp])return M[tp][LANG]||M[tp].en;
+  return {ja:'ハイブリッド',zh:'混合制作',ko:'하이브리드',en:'Hybrid'}[LANG]||'Hybrid';
 }
 function durOf(scene){
   var m=String(scene||'').match(/(\d+)\s*秒/);
@@ -1666,17 +1804,8 @@ function observeReveals(root){
   $$('.rv:not(.in)',root||document).forEach(function(el){revealIO.observe(el);});
 }
 
-/* ── language ── */
-function detectLang(){
-  try{
-    var p=new URLSearchParams(location.search).get('lang');
-    if(p&&I18N[p])return p;
-    var saved=localStorage.getItem('av_show_lang');
-    if(saved&&I18N[saved])return saved;
-  }catch(e){}
-  return 'ja';
-}
-function setLang(l){return setMarket(l);}   /* 顶部语言切换 = 切换对应市场与币种 */
+/* ── language：顶部语言切换 = 切换对应市场与币种；识别/记忆逻辑统一走 detectMarket ── */
+function setLang(l){return setMarket(l);}
 
 /* ═══ Google Analytics 4（保持原有测量 ID） ═══ */
 const GA_ID='G-36PLZMM0JV';
