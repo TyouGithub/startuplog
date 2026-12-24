@@ -1,6 +1,6 @@
 // ── AIVISTA Workbench Service Worker ──
 // 每次发版同步更新 CACHE_VERSION（与 index.html 的 VER 一致）
-const CACHE_VERSION = '20261223-070';
+const CACHE_VERSION='20261224-100';
 const CACHE_NAME = `aivista-${CACHE_VERSION}`;
 
 // 核心资源：离线也能打开工作台
