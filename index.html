@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="manifest" href="./manifest.json?v=20261221-062"/>
 <script>
-var VER = '20261225-103';
+var VER = '20261225-104';
 (function(){ var u=new URL(location.href); if(u.searchParams.get('v')!==VER){u.searchParams.set('v',VER);location.replace(u.toString());} })();
 </script>
 <style>
@@ -1957,7 +1957,12 @@ async function ghFetch(){
     if(!r.ok)return 'error';
     const j=await r.json();
     let value=null;
-    try{const txt=unb64utf8(j.content||'');value=txt?JSON.parse(txt):null;}catch(e){value=null;}
+    try{
+      let txt='';
+      if(j.content && j.encoding==='base64'){txt=unb64utf8(j.content);}
+      else if(j.download_url){const rr=await fetch(j.download_url,{cache:'no-store',signal:c.signal});if(rr.ok)txt=await rr.text();}
+      value=txt?JSON.parse(txt):null;
+    }catch(e){value=null;}
     return {value,sha:j.sha||null};
   }catch(e){return 'timeout';}
 }
